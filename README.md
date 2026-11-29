@@ -57,7 +57,7 @@
 
 #### 4. 基础操作速记
 - **G键**：主菜单（兵种、传送、步话机、百科）
-- **右键成员用书**：效果同上
+- **右键冬战成员用书**：效果同上
 - **步话机指令**：在主菜单中点击预设消息（如“进攻D点！”“发现敌人！”）
 - **导弹发射**：手持导弹（如“空空导弹”），右键发射。
 - **干扰导弹**：右键干扰弹，你的上下左右前后会弹出几只鸡，导弹会追踪它们。
@@ -70,7 +70,7 @@
 
 #### 1. 战区与占领
 以我们的第一张地图**冬季战场（dz_djzc）**为例：
-- **四个战区**：A（冰湖北侧）、B（冰刺之地南侧）、C（雪原村庄中心）、D（CT家后方冰湖）。
+- **四个战区**：A（冰湖北侧）、B（冰刺之地南侧）、C（雪原村庄中心）、D（灯塔后方的空地）。
 - **占领规则**：
   - T方进入战区 → 增加占领进度；CT方进入 → 回顶进度。
   - 离开战区不重置进度（保留已占领比例）。
@@ -90,7 +90,7 @@
 |------|------|------|
 | **突击兵** | 近战兵（盾斧剑）、三叉戟兵（破盾戟） | 正面推进 |
 | **侦察兵** | 狙击手（大狙弓）、游骑兵（加速矛） | 远程压制/骚扰 |
-| **支援兵** | 防空兵（原版机枪+霰弹弩+地空导弹）、冈格尼尔（秒杀三叉戟） | 火力支援/辅助 |
+| **支援兵** | 防空兵（原版机枪+原版霰弹枪+地空导弹）、冈格尼尔（秒杀三叉戟+地空导弹） | 火力支援/辅助 |
 | **航空兵** | 立体机动装置（导弹+雷枪）、板载兵（就是你想的那个，不建议玩，因为这很疯狂） | 制空与奇袭 |
 
 - **条件限制**：航空兵在5杀后解锁；板载兵每人一局仅一次。
@@ -98,11 +98,11 @@
 #### 4. 导弹与空战
 - **导弹类型**：
   - 空空导弹：追踪敌方空中单位。
-  - 空地导弹：追踪地面单位。
+  - 空地导弹：追踪敌方地面单位。
 - **发射与干扰**：长按右键发射导弹；道具**干扰弹**会吸引导弹追踪，可用于欺骗。
 - **告警系统**：当敌方导弹进入100米内，**每0.5秒发出一次告警**。
 - **机场补给**：
-  - 己方机场停留30秒 → 获得4枚空空、8枚空地导弹。
+  - 己方机场停留30秒 → 获得4枚空空导弹、8枚空地导弹。
   - 接近敌方机场（<75米且有敌方单位）→ 机场自动发射地空导弹。
   - 机场设有 **弹射器**（绊线钩+命令方块），给予速度和漂浮效果，模拟现实中的弹射器。
 
@@ -116,7 +116,7 @@
 - **传送点**：包括战区、启动器、出生点、机场、队友身边等。
 - **条件限制**：
   - 只能传送到己方控制的区域。
-  - 地下（Y<40）可随意传送（用于配装中心）。
+  - 地下（Y<40）可随意传送（用于配装处和靶场）。
   - 传送到最近/随机队友。
 - **旧版传送器**：保留但已加警示标语，建议使用新版。
 
@@ -135,15 +135,15 @@
 - [ ] 迁移到 Minecraft 26.3
 - [x] 根据玩家所在队伍,自动修改盔甲纹饰颜色和盾牌物品
 - [x] 在代码中解耦游戏地图，并增加一个新地图
-- [ ] 加入地图边界检测系统，防止玩家迷路
+- [x] 加入地图边界检测系统，防止玩家迷路
 - [x] 重制航空兵的**雷枪**
 - [x] 性能优化
-- [ ] 小bug修复
+- [x] 小bug修复
+- [x] 新手教程
 
 1.1 【走向深蓝】（2027年Q1）
 - [ ] 海战系统！
 - [ ] BOT系统（第一版）
-- [ ] 新手教程
 - [ ] 修复因为适配26.3产生的BUG
 
 1.1.1 【无人智胜】（2027年Q2）
@@ -209,7 +209,7 @@
 
 #### 4. 基本操作速記
 - **G 鍵**：主選單（兵種、傳送、步話機、百科）
-- **右鍵成員用書**：效果同上
+- **右鍵冬戰成員用書**：效果同上
 - **步話機指令**：在主選單中點擊預設訊息（如「進攻 D 點！」、「發現敵人！」）
 - **飛彈發射**：手持飛彈（如「空對空飛彈」），右鍵發射。
 - **干擾飛彈**：右鍵干擾彈，你的上下左右前後會彈出幾隻雞，飛彈會追蹤牠們。
@@ -222,7 +222,7 @@
 
 #### 1. 戰區與佔領
 以我們的第一張地圖**冬季戰場（dz_djzc）**為例：
-- **四個戰區**：A（冰湖北側）、B（冰刺之地南側）、C（雪原村莊中心）、D（CT 家後方冰湖）。
+- **四個戰區**：A（冰湖北側）、B（冰刺之地南側）、C（雪原村莊中心）、D（燈塔後方的空地）。
 - **佔領規則**：
   - T 方進入戰區 → 增加佔領進度；CT 方進入 → 回頂進度。
   - 離開戰區不會重置進度（保留已佔領比例）。
@@ -242,7 +242,7 @@
 |------|------|------|
 | **突擊兵** | 近戰兵（盾斧劍）、三叉戟兵（破盾戟） | 正面推進 |
 | **偵察兵** | 狙擊手（大狙弓）、遊騎兵（加速矛） | 遠程壓制/騷擾 |
-| **支援兵** | 防空兵（原版機槍+霰彈弩+地對空飛彈）、岡格尼爾（秒殺三叉戟） | 火力支援/輔助 |
+| **支援兵** | 防空兵（原版機槍+原版霰彈槍+地對空飛彈）、岡格尼爾（秒殺三叉戟+地對空飛彈） | 火力支援/輔助 |
 | **航空兵** | 立體機動裝置（飛彈+雷槍）、板載兵（就是你想的那個，不建議玩，因為這很瘋狂） | 制空與奇襲 |
 
 - **條件限制**：航空兵在 5 殺後解鎖；板載兵每人每局僅限一次。
@@ -250,11 +250,11 @@
 #### 4. 飛彈與空戰
 - **飛彈類型**：
   - 空對空飛彈：追蹤敵方空中單位。
-  - 空對地飛彈：追蹤地面單位。
+  - 空對地飛彈：追蹤敵方地面單位。
 - **發射與干擾**：長按右鍵發射飛彈；道具**干擾彈**會吸引飛彈追蹤，可用於欺騙。
 - **警報系統**：當敵方飛彈進入 100 公尺內，**每 0.5 秒發出一次警報**。
 - **機場補給**：
-  - 己方機場停留 30 秒 → 獲得 4 枚空對空、8 枚空對地飛彈。
+  - 己方機場停留 30 秒 → 獲得 4 枚空對空飛彈、8 枚空對地飛彈。
   - 接近敵方機場（<75 公尺且有敵方單位）→ 機場自動發射地對空飛彈。
   - 機場設有 **彈射器**（絆線鉤+命令方塊），給予速度和漂浮效果，模擬現實中的彈射器。
 
@@ -268,7 +268,7 @@
 - **傳送點**：包括戰區、發射器、出生點、機場、隊友身邊等。
 - **條件限制**：
   - 只能傳送到己方控制的區域。
-  - 地下（Y<40）可隨意傳送（用於配裝中心）。
+  - 地下（Y<40）可隨意傳送（用於配裝處和靶場）。
   - 傳送到最近或隨機隊友。
 - **舊版傳送器**：保留但已加警示標語，建議使用新版。
 
@@ -287,15 +287,15 @@
 - [ ] 遷移到 Minecraft 26.3
 - [x] 根據玩家所屬隊伍，自動修改盔甲紋飾顏色和盾牌物品
 - [x] 在程式碼中解耦遊戲地圖，並增加一個新地圖
-- [ ] 加入地圖邊界檢測系統，防止玩家迷路
+- [x] 加入地圖邊界檢測系統，防止玩家迷路
 - [x] 重製航空兵的**雷槍**
 - [x] 效能優化
-- [ ] 小 bug 修復
+- [x] 小 bug 修復
+- [x] 新手教學
 
 1.1 【走向深藍】（2027 年 Q1）
 - [ ] 海戰系統！
 - [ ] BOT 系統（第一版）
-- [ ] 新手教學
 - [ ] 修復因適配 26.3 產生的 BUG
 
 1.1.1 【無人智勝】（2027 年 Q2）
@@ -361,7 +361,7 @@ Of course, borrowing his name was also used with GNOD728's permission. You are a
 
 #### 4. Basic Controls
 - **G**: main menu (classes, teleportation, Walkie-Talkie, and Encyclopedia)
-- **Right-click the Member Handbook**: same effect as pressing G
+- **Right-click the Dong's MC Warfare Member's Handbook**: same effect as pressing G
 - **Walkie-Talkie commands**: click preset messages in the main menu, such as “Attack the D point!” or “Enemy spotted!”
 - **Fire missiles**: hold a missile, such as an air-to-air missile, and right-click to launch it.
 - **Jamming missiles**: right-click the **jam egg**. Several chickens will appear around you, and the missile will track them.
@@ -374,7 +374,7 @@ Of course, borrowing his name was also used with GNOD728's permission. You are a
 
 #### 1. Points and Capture
 Using our first map, **Dong's MC Warfare (dz_djzc)**, as an example:
-- **Four points**: A (north of the ice lake), B (south of the Ice Spikes), C (the center of the snowy village), and D (the ice lake behind the CT base).
+- **Four points**: A (north of the ice lake), B (south of the Ice Spikes), C (the center of the snowy village), and D (the open area behind the lighthouse).
 - **Capture rules**:
   - T entering a point increases capture progress; CT entering restores progress.
   - Leaving a point does not reset its progress. The captured percentage is retained.
@@ -394,7 +394,7 @@ Using our first map, **Dong's MC Warfare (dz_djzc)**, as an example:
 |------|------|------|
 | **Assault** | Melee (shield, axe, and sword), Trident (shield-breaking trident) | Front-line assault |
 | **Recon** | Sniper (heavy sniper bow), Ranger (speed-boosting spear) | Long-range suppression and harassment |
-| **Support** | Anti-air (vanilla machine gun, shotgun crossbow, and surface-to-air missiles), Gungnir (one-hit-kill trident) | Fire support and assistance |
+| **Support** | Anti-air (vanilla machine gun, vanilla shotgun, and surface-to-air missiles), Gungnir (one-hit-kill trident and surface-to-air missile) | Fire support and assistance |
 | **Aviation** | 3D Maneuver Gear (missiles and lightning spear), Boarder (you know the one; not recommended because it is absolutely wild) | Air superiority and surprise attacks |
 
 - **Restrictions**: the Aviation class unlocks after five kills; each player may use the Boarder class only once per match.
@@ -402,11 +402,11 @@ Using our first map, **Dong's MC Warfare (dz_djzc)**, as an example:
 #### 4. Missiles and Air Combat
 - **Missile types**:
   - Air-to-air missiles: track airborne enemy units.
-  - Air-to-ground missiles: track ground units.
+  - Air-to-ground missiles: track enemy ground units.
 - **Launching and jamming**: hold right-click to launch a missile; the **jam egg** attracts incoming missiles and can be used as a decoy.
 - **Warning system**: when an enemy missile comes within 100 meters, a warning is issued **every 0.5 seconds**.
 - **Airfield resupply**:
-  - Stay at your team's airfield for 30 seconds → receive 4 air-to-air and 8 air-to-ground missiles.
+  - Stay at your team's airfield for 30 seconds → receive 4 air-to-air missiles and 8 air-to-ground missiles.
   - Approach an enemy airfield (within 75 meters and with an enemy unit present) → the airfield automatically launches surface-to-air missiles.
   - Airfields have **catapults** (tripwire hooks and command blocks) that grant Speed and Levitation, simulating a real aircraft catapult.
 
@@ -420,7 +420,7 @@ Using our first map, **Dong's MC Warfare (dz_djzc)**, as an example:
 - **Teleport destinations**: points, launchers, spawn points, airfields, teammates, and more.
 - **Restrictions**:
   - You can only teleport to areas controlled by your team.
-  - You can teleport freely underground (Y<40), which is intended for the loadout center.
+  - You can teleport freely underground (Y<40), which is intended for the loadout area and shooting range.
   - You can teleport to the nearest or a random teammate.
 - **Legacy Teleporter**: retained with a warning label; the new system is recommended.
 
@@ -439,15 +439,15 @@ Using our first map, **Dong's MC Warfare (dz_djzc)**, as an example:
 - [ ] Migrate to Minecraft 26.3
 - [x] Automatically update armor trim colors and shield items based on each player's team
 - [x] Decouple the game map from the code and add a new map
-- [ ] Add a map boundary detection system to prevent players from getting lost
+- [x] Add a map boundary detection system to prevent players from getting lost
 - [x] Rebuild the Air Force's **Thunder Spear**
 - [x] Performance optimization
-- [ ] Minor bug fixes
+- [x] Minor bug fixes
+- [x] Beginner tutorial
 
 1.1 [To the Deep Blue] (Q1 2027)
 - [ ] Naval combat system!
 - [ ] BOT system (first version)
-- [ ] Beginner tutorial
 - [ ] Fix bugs caused by adapting to 26.3
 
 1.1.1 [Unmanned Triumph] (Q2 2027)

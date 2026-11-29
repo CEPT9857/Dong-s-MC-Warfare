@@ -80,8 +80,7 @@
     "exit_action": {
         "label": {
             "translate": "djzc.dialog.common.next",
-            "fallback": "下一页",
-            "color": "aqua"
+            "fallback": "下一页"
         },
         "action": {
             "type": "show_dialog",

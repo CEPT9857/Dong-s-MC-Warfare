@@ -40,3 +40,7 @@ data merge storage djzc:map {tp_t_bzb:{x:-168,y:70,z:-823}}
 
 #向storage djzc:game中写入地图元数据
 data merge storage djzc:game {map_name:dz_djzc}
+
+execute as @a[team=CT] run spawnpoint @s -405 30 -809
+execute as @a[team=T] run spawnpoint @s -397 30 -809
+#重置出生点到配装处

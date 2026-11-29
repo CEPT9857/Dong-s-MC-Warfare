@@ -7,6 +7,14 @@ scoreboard players add @a[team=T] djzc.fight 1
 scoreboard players add @a[team=CT] djzc.fight 1
 scoreboard players set @a djzc.prepare 0
 
+function djzc444:game/game_starter_nodisplay with storage djzc:map c1
+function djzc444:game/game_starter_nodisplay with storage djzc:map c2
+function djzc444:game/game_starter_nodisplay with storage djzc:map c3
+function djzc444:game/game_starter_nodisplay with storage djzc:map d1
+function djzc444:game/game_starter_nodisplay with storage djzc:map d2
+function djzc444:game/game_starter_nodisplay with storage djzc:map d3
+#重置启动器盔甲架状态，防止BUG
+
 #抹除工具类成就
 advancement revoke @a from djzc444:tool/root
 
@@ -19,6 +27,6 @@ tellraw @a [{translate:"djzc.msg.end",fallback:"游戏已结束！",color:"green
 tellraw @a [{translate:"djzc.msg.play_again",fallback:"点此再玩一局",color:"red",hover_event:{action:"show_text",value:{translate:"djzc.msg.play_again.desc",fallback:"进入准备状态"}},click_event:{action:"run_command",command:"trigger djzc.prepare set 1"}}]
 
 #将准备情况显示在玩家列表中
-scoreboard objectives setdisplay list djzc.count_kill
+scoreboard objectives setdisplay list djzc.prepare
 
 schedule function djzc444:game/music_stop 10s replace

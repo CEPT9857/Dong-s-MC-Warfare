@@ -13,6 +13,7 @@ tag @s add bzb
 advancement grant @s only djzc444:fight/wea_bzb
 function djzc444:game/music_af
 playsound minecraft:entity.zombie.ambient player @a ~ ~ ~ 1000
+tellraw @s {translate:"djzc.msg.what_type_now",fallback:"当前的兵种是：%1$s",color:"green",with:[{translate:"djzc.type_bzb",fallback:"板载兵",color:aqua}]}
 #一阵强劲的音乐响起
 
 #发完装备、tag 就位后立刻同步一次，不等下一秒；second 仍在兜底

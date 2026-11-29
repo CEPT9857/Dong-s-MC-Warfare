@@ -18,6 +18,7 @@ function djzc444:weapon/wea_jam_egg
 function djzc444:tag_clear
 tag @s add AF
 tag @s add ltjd
+tellraw @s {translate:"djzc.msg.what_type_now",fallback:"当前的兵种是：%1$s",color:"green",with:[{translate:"djzc.type_ltjd",fallback:"航空兵",color:aqua}]}
 #tag相关操作
 
 function djzc444:game/music_af

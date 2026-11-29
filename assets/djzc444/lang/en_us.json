@@ -179,6 +179,7 @@
 	"djzc.map.dz_djzc.respawn_point1_t.desc": "Near point A",
 	"djzc.map.dz_djzc.respawn_point2_t": "T Spawn Point 2",
 	"djzc.map.dz_djzc.respawn_point2_t.desc": "Near point B",
+	"djzc.map.jc_basic.shooting_range_sign": "Aim at the target and fire!",
 	"djzc.map.jc_basic.exit": "Leave the shooting range",
 	"djzc.map.jc_basic.respawn_point1_ct": "CT Spawn Point 1",
 	"djzc.map.jc_basic.respawn_point1_ct.desc": "You all start at the spawn point",
@@ -599,6 +600,7 @@
 	"djzc.msg.rwr": "RWR Warning",
 	"djzc555.msg.load": "Dong's MC Warfare - Ray Detection System loaded successfully",
 	"djzc666.msg.load": "Dong's MC Warfare - Missile System loaded successfully",
+	"djzc888.load.msg": "Dong's MC Warfare - Map System loaded successfully",
 	"djzc.dialog.op.status_bar.missile_mode": "Missile Guidance Mode",
 	"djzc.dialog.op.status_bar.missile_mode.0": ": TP Guidance Mode",
 	"djzc.dialog.op.status_bar.missile_mode.1": ": Vector Guidance Mode",
@@ -629,5 +631,10 @@
 	"djzc.advancement.hyw": "What Does It Mean...",
 	"djzc.advancement.hyw.desc": "By all accounts, few people ever come here.",
 	"djzc.msg.no_clever": "Don't even think about using our magic Meowketools to win in one click, meow! I'll stab you, meow! I'll stab you, meow!",
-	"djzc.msg.no_clever_after": "I stabbed you, meow! Don't do that again, meow!"
+	"djzc.msg.no_clever_after": "I stabbed you, meow! Don't do that again, meow!",
+"djzc.map.jc_basic.enter": "Enter the shooting range",
+"djzc.msg.what_map_now": "The current map is: %1$s",
+	"djzc.msg.what_type_now": "Your current class is: %1$s",
+	"djzc.dialog.wiki.credits.whollowx": "Map beautification: WHollowX",
+	"djzc.dialog.wiki.credits.whollowx_model": "WHollowX's figurine"
 }

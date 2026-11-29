@@ -1,0 +1,1 @@
+$tellraw @a {"translate":"djzc.msg.what_map_now",fallback:"当前的地图是：%1$s","color":"green",with:[{"translate":"djzc.dialog.wiki.map_$(name).title","color":"aqua"}]}

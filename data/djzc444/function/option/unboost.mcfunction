@@ -1,21 +1,23 @@
 gamerule spawn_mobs true
-#禁止自然生物生成
+#启用自然生物生成
 gamerule spawn_patrols true
-#禁止巡逻队生成
+#启用巡逻队生成
 gamerule minecraft:spawn_wandering_traders true
-#禁止流浪商人生成
+#启用流浪商人生成
 gamerule spawn_phantoms true
-#禁止幻翼生成
+#启用幻翼生成
 gamerule spawn_monsters true
-#禁止怪物生成
+#启用怪物生成
 gamerule spawn_wardens true
-#禁止监守者生成
+#启用监守者生成
 gamerule mob_drops true
-#禁止生物掉落物
+#启用生物掉落物
 gamerule fire_spread_radius_around_player 128
-#禁止火焰扩散
+#启用火焰扩散
 gamerule spectators_generate_chunks true
-#禁止旁观者生成区块
+#启用旁观者生成区块
+gamerule tnt_explodes true
+#启用TNT爆炸
 
 scoreboard players set boost djzc.option 0
 #在计分板中，表明已经关闭boost

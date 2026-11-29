@@ -179,6 +179,7 @@
 	"djzc.map.dz_djzc.respawn_point1_t.desc": "在A點附近",
 	"djzc.map.dz_djzc.respawn_point2_t": "T出生點2",
 	"djzc.map.dz_djzc.respawn_point2_t.desc": "在B點附近",
+	"djzc.map.jc_basic.shooting_range_sign": "鎖定目標，精準打擊！",
 	"djzc.map.jc_basic.exit": "離開靶場",
 	"djzc.map.jc_basic.respawn_point1_ct": "CT出生點1",
 	"djzc.map.jc_basic.respawn_point1_ct.desc": "總之你們都在起始點",
@@ -599,6 +600,7 @@
 	"djzc.msg.rwr": "RWR告警",
 	"djzc555.msg.load": "冬季戰場-射線檢測系統載入成功",
 	"djzc666.msg.load": "冬季戰場-飛彈系統載入成功",
+	"djzc888.load.msg": "冬季戰場-地圖系統載入成功",
 	"djzc.dialog.op.status_bar.missile_mode": "飛彈導引模式",
 	"djzc.dialog.op.status_bar.missile_mode.0": ": TP導引模式",
 	"djzc.dialog.op.status_bar.missile_mode.1": ": 向量導引模式",
@@ -629,5 +631,10 @@
 	"djzc.advancement.hyw": "何意味……",
 	"djzc.advancement.hyw.desc": "按理來說，很少會有人來這裡",
 	"djzc.msg.no_clever": "不要想著用我們的神奇喵喵工具一鍵勝利喵！捅似你喵！捅似你喵！",
-	"djzc.msg.no_clever_after": "捅似你了喵！下次不要再這麼做了喵！"
+	"djzc.msg.no_clever_after": "捅似你了喵！下次不要再這麼做了喵！",
+"djzc.map.jc_basic.enter": "進入靶場",
+"djzc.msg.what_map_now": "目前的地圖是：%1$s",
+	"djzc.msg.what_type_now": "目前的兵種是：%1$s",
+	"djzc.dialog.wiki.credits.whollowx": "地圖美化：WHollowX",
+	"djzc.dialog.wiki.credits.whollowx_model": "WHollowX的手辦"
 }

@@ -27,9 +27,9 @@ data merge storage djzc:map {tp_d1:{x:-431,y:18,z:-754}}
 data merge storage djzc:map {tp_d2:{x:-431,y:22,z:-761}}
 data merge storage djzc:map {tp_d3:{x:-408,y:21,z:-763}}
 data merge storage djzc:map {tp_ct1:{x:-430,y:41,z:-709}}
-data merge storage djzc:map {tp_ct2:{x:-430,y:73,z:-709}}
+data merge storage djzc:map {tp_ct2:{x:-380,y:20,z:-762}}
 data merge storage djzc:map {tp_t1:{x:-434,y:41,z:-709}}
-data merge storage djzc:map {tp_t2:{x:-434,y:41,z:-709}}
+data merge storage djzc:map {tp_t2:{x:-380,y:20,z:-741}}
 #该地图没有空中出生点，映射到板载兵出生点
 data merge storage djzc:map {tp_af1:{x:-383,y:20,z:-764}}
 data merge storage djzc:map {tp_af2:{x:-387,y:20,z:-769}}
@@ -41,3 +41,7 @@ data merge storage djzc:map {tp_t_bzb:{x:-383,y:20,z:-737}}
 
 #向storage djzc:game中写入地图元数据
 data merge storage djzc:game {map_name:jc_basic}
+
+execute as @a[team=CT] run spawnpoint @s -405 30 -809
+execute as @a[team=T] run spawnpoint @s -397 30 -809
+#重置出生点到配装处

@@ -23,10 +23,25 @@
     "body": [
         {
             "type": "plain_message",
+            "width": 320,
+            "contents": [
+                {
+                "text": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+                "font": "minecraft:default"
+                },
+                {
+                    "text": "\uE007",
+                    "font": "djzc444:djzc_illustration"
+                }
+            ]
+        },
+        {
+            "type": "plain_message",
             "width": 420,
             "contents": {
                 "translate": "djzc.dialog.tutorial_gui3.body1",
-                "fallback": "准备表示你确认可以开始游戏；取消准备则相反。只有双方所有玩家都准备后，对局才会开始。"
+                "fallback": "战斗开始前，玩家列表中会显示所有玩家的准备状态。",
+                "color": "yellow"
             }
         },
         {
@@ -34,6 +49,14 @@
             "width": 420,
             "contents": {
                 "translate": "djzc.dialog.tutorial_gui3.body2",
+                "fallback": "准备表示你确认可以开始游戏；取消准备则相反。只有双方所有玩家都准备后，对局才会开始。"
+            }
+        },
+        {
+            "type": "plain_message",
+            "width": 420,
+            "contents": {
+                "translate": "djzc.dialog.tutorial_gui3.body3",
                 "fallback": "现在打开兵种选择，选一套装备到靶场试用。体验结束后，从靶场出口离开即可完成基础教程。",
                 "color": "white"
             }

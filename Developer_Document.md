@@ -8,8 +8,8 @@
 | --- | --- |
 | 数据包 | 冬季战场（Dong's MC Warfare） |
 | 当前文档对象 | 工作区当前代码 |
-| 版本名 | `1.0.7-1128-by-CE_PT`（CHANGELOG 已开条目，`end` 日期待补） |
-| Git HEAD | `72cd29c`（`1.0.7-1123-by-CE_PT`）；此后为未提交的工作区改动 |
+| 版本名 | `1.0.7-【升火待发】-RC3 for 1.21.11`（RC2 已提交，RC3 为当前工作区改动） |
+| Git HEAD | `2ac1071`（`1.0.7-【升火待发】-RC2 for 1.21.11`）；此后为未提交的工作区改动 |
 | Minecraft 版本 | Java 版 1.21.11 |
 | 数据包格式 | `min_format` `94.1`，`max_format` `101.1` |
 | 主要命名空间 | `djzc444` |
@@ -114,7 +114,7 @@ datapacks/djzc444/
 | `djzc444` | 主数据包，流程、占点、兵种、传送、对话框、武器、统计 |
 | `djzc555` | 射线检测。`game/lib_boom_single` 调 `raycast/ground`，`game/lib_rocket_fire` 调 `raycast/rocket`，`raycast/spawn_at_result` 生成落点标记 |
 | `djzc666` | 导弹武器、制导、近炸引信、扫描和配置。机场、兵种、管理菜单会调它的函数 |
-| `djzc777` | 新手教程，`djzc777:open` 开主页，`tutorial/start` 和 `tutorial/end` 控制实境教程 |
+| `djzc777` | 新手教程，主页 `tutorial/root` 由暂停菜单或各入口直接打开，`tutorial/start` 和 `tutorial/end` 控制实境教程 |
 | `djzc888` | 地图系统，`map_swich` 按 `djzc.map` 选 `dz_djzc` 或 `jc_basic`，地图 `main.mcfunction` 把战区、启动器、机场和传送点写进 `storage djzc:map` |
 
 ## 3. 接口约定
@@ -196,7 +196,7 @@ trigger <objective> set <value>
 | `djzc.tp` | 选传送目的地 | 编号见[5.1](#51-传送编号)，能不能去由对应 `tp/` 函数判 |
 | `djzc.ctmsg` | CT 步话机 | `1` 赞成、`2` 反对、`3` 冲锋、`4` 撤退、`5` 发现敌人、`6` 请求支援、`7` 掩护、`8` 彩蛋、`9-12` 进攻 A-D、`13-16` 防守 A-D |
 | `djzc.tmsg` | T 步话机 | 编号同上，由 `function/tmsg/` 里对应编号的函数处理 |
-| `djzc.option` | 成员用书和菜单操作 | `1-7` 侧边栏统计、`8` 统计菜单、`9` 加入 CT、`10` 加入 T、`11` 兵种选择、`12` 步话机、`13` 重新部署、`14` 中止个人音乐、`15` 成员用书、`16` 传送系统、`17` 兵种管理、`18` 地图选择；`100-105` 为新手教程按钮（见[7.5](#75-新手教程djzc777)），由 `djzc777:tutorial/option` 每 tick 消费。`19` 号段空闲 |
+| `djzc.option` | 成员用书和菜单操作 | `1-7` 侧边栏统计、`8` 统计菜单、`9` 加入 CT、`10` 加入 T、`11` 兵种选择、`12` 步话机、`13` 重新部署、`14` 中止个人音乐、`15` 成员用书、`16` 传送系统、`17` 兵种管理、`18` 地图选择；`100-108` 为新手教程按钮（见[7.5](#75-新手教程djzc777)），由 `djzc777:tutorial/option` 每 tick 消费。`19` 号段空闲 |
 | `djzc.eula` | 用户协议 | 点同意提交 `-1`，tick 处理成 `1` 并打开阵营选择。`1` 表示已同意 |
 | `djzc.map` | 地图选择 | `1` 冬季战场（`dz_djzc`）、`2` 教程-基础教程（`jc_basic`） |
 
@@ -221,7 +221,7 @@ trigger <objective> set <value>
 | `1` | `dz_djzc` | 冬季战场，第一张地图，带机场和空中出生点 |
 | `2` | `jc_basic` | 教程-基础教程，用于新手教程，也带机场和“空中出生点” |
 
-玩家交上来的 `djzc.map` 分值由 `djzc888:game_map_selection` 读走，写进虚拟玩家 `map djzc.map`，`djzc888:map_swich` 再按它加载地图配置。
+玩家交上来的 `djzc.map` 分值由 `djzc888:game_map_selection` 读走，写进虚拟玩家 `map djzc.map`，`djzc888:map_swich` 再按它加载地图配置。两张地图的 `main.mcfunction` 都会按队伍重置默认出生点到配装处（CT `(-405,30,-809)`、T `(-397,30,-809)`）。
 
 ### 5.3 Trigger 调用约束
 
@@ -282,7 +282,7 @@ trigger <objective> set <value>
 function djzc444:weapon/book_opbook
 ```
 
-它会打开动态管理菜单（`dialog/op_dialog`），里面有 Boost 开关 `djzc444:option/boost` / `unboost`，debug 开关 `scoreboard players set debug djzc.option 0|1`，强制启动和中止 `djzc444:game/start` / `end_custom`，和谐冬战开关 `do_harmony` / `no_harmony`（会改地图里的旗帜图案），导弹制导模式 `djzc666:option/do_missile_vector`（`missile_mode=1`）和 `do_missile_tp`（`missile_mode=0`），导弹目标判定 `do_track_predicate`（`track_type=1`）和 `do_track_tag`（`track_type=0`）。
+它会打开动态管理菜单（`dialog/op_dialog`），里面有 Boost 开关 `djzc444:option/boost` / `unboost`（boost 额外设 `gamerule tnt_explodes false` 防地图被炸坏，unboost 恢复 `true`），debug 开关 `scoreboard players set debug djzc.option 0|1`，强制启动和中止 `djzc444:game/start` / `end_custom`，和谐冬战开关 `do_harmony` / `no_harmony`（会改地图里的旗帜图案），导弹制导模式 `djzc666:option/do_missile_vector`（`missile_mode=1`）和 `do_missile_tp`（`missile_mode=0`），导弹目标判定 `do_track_predicate`（`track_type=1`）和 `do_track_tag`（`track_type=0`）。
 
 静态管理对话框 `djzc444:op` 也能用 `/dialog show @s djzc444:op` 直接开。它不显示实时状态栏，按钮行为和动态版一致。欢迎界面里给管理员提了这个入口。
 
@@ -310,9 +310,8 @@ function djzc444:weapon/book_opbook
 | `djzc444:wiki/wiki_type_intro` | 兵种介绍目录 | 百科主页、地图速览 |
 | `djzc444:wiki/wiki_type_jzb` 等 8 个页面 | 八个兵种介绍 | 兵种介绍目录 |
 | `djzc444:wiki/wiki_credits` | 制作人名单 | 百科主页 |
-| `djzc777:tutorial/root` | 新手教程主页 | `function djzc777:open`、暂停菜单 |
-| `djzc777:tutorial/tutorial_skip` | 教程跳过/入门选择 | 教程主页 |
-| `djzc777:tutorial/tutorial_a` / `b` | 实境教程提示页 | 首次进入 A/B 点区域（`unique_tick`，阶段 1/3） |
+| `djzc777:tutorial/root` | 新手教程主页 | 暂停菜单、EULA 同意、阵营选择页、百科、教程结束页，或 `trigger djzc.option set 106` |
+| `djzc777:tutorial/tutorial_a` / `b` | 实境教程提示页 | 进入 A/B 点区域（`unique_tick`，阶段 `1..3`） |
 | `djzc777:tutorial/tutorial_starter` | 启动器教学页 | 激活任意 C 点启动器（`C1/C2/C3=1`，阶段 5） |
 | `djzc777:tutorial/tutorial_c` | C 点占领教学页 | C123=3 全部激活、C 点开放占领（阶段 7） |
 | `djzc777:tutorial/tutorial_d` | D 点占领教学页 | 占领 D 点（`D=2`，阶段 9） |
@@ -366,8 +365,8 @@ function djzc444:weapon/book_opbook
 | `djzc444:option/boost`、`djzc444:option/unboost` | 开关 boost 模式 | 会改多项游戏规则，关之前建议备份 |
 | `djzc444:initialize` | 初始化存档 | 动很多游戏状态，不是常规重载入口，已有对局里别重复调 |
 | `djzc444:dialog/user_dialog`、`dialog/tp_dialog`、`dialog/op_dialog`、`dialog/manage_dialog`、`dialog/choose_dialog`、`dialog/map_dialog` | 打开对应动态对话框 | 要玩家当 `@s` 执行，会清理相关 `trigger` 分值 |
-| `djzc777:open` | 打开新手教程主页 | 要玩家当 `@s` 执行，显示 `djzc777:tutorial/root` |
-| `djzc777:tutorial/start`、`djzc777:tutorial/end` | 开始或结束实境教程 | 要玩家当 `@s` 执行，会改教程阶段分值、阵营、重生点和玩家位置，还依赖固定地图坐标 |
+| `djzc777:tutorial/start`、`djzc777:tutorial/end` | 开始或结束实境教程 | 要玩家当 `@s` 执行，会改教程阶段分值、阵营、重生点和玩家位置，还依赖固定地图坐标。开始页按钮现在走 `djzc.option=106` 而不是独立 `open` 函数 |
+| `djzc444:option/no_clever` | 防作弊：非教程地图误用一键占点 trigger 时扣 75 血并提示 | 由占点按钮在地图不符时转发；玩家死亡后额外提示并 `schedule clear` |
 | `djzc444:game/start`、`game/end_custom`、`game/end_ct`、`game/end_t` | 开始或结束一局 | 内部流程函数，直接调会动全局对局状态 |
 | `djzc444:game/game_flow`、`flow_begin`、`flow_a_b`、`flow_c_d`、`flow_end` | 对局流程状态机 | 占点、启动器或时钟触发 |
 | `djzc444:points/x_point`、`x_point_reset`、`x_occupy_by_t`、`x_occupy_by_ct` | 通用占点更新、复位与占领回调 | `x_occupy_by_ct` 目前没人调，属于预留 |
@@ -480,18 +479,19 @@ function djzc444:weapon/book_opbook
 
 ### 7.5 新手教程（`djzc777`）
 
-- 主页入口 `function djzc777:open`，以当前玩家 `@s` 显示 `djzc777:tutorial/root`。ESC 暂停菜单的 `pause_screen_actions` 也能开。
-- `function djzc777:tutorial/start` 在 `game=1`（对局进行中）时用 `return run tellraw` 提前拒绝，提示「对局进行中，暂时不能进入新手教程。」。否则切地图到 `jc_basic`（`map djzc.map=2` → `map_swich` → `game/start`），把玩家加进 T 队，`djzc777.tutorial=1`，重生点和位置设 `(-434, 41, -709)`，发 `type_fkb` 装备，并清掉出口弹窗防重复标记。它会切图、改阵营和装备，只开对话框的别调这个。
-- `function djzc777:tutorial/end` 用 `as @s` 直接把执行玩家 `djzc777.tutorial` 设 `-1`，按队伍设重生点并传到 T `(-397, 30, -809)` / CT `(-405, 30, -809)`，发「点此准备开一局」的 tellraw（点击交 `djzc.prepare=1`）。执行者必须是玩家。
-- `djzc777:load` 创建 dummy 目标 `djzc777.tutorial`。阶段值：`1`/`3`/`5`/`7`/`9` 是各触发前的等待态，弹窗后推进到偶数 `2`/`4`/`6`/`8`/`10`，按钮再 +1 进入下一等待态；`-1` 主动结束、`-2` 已看过出口结束页（防重复弹）。目标不是 `trigger`，别用 `/trigger` 交。
-- 阶段推进链（由 `djzc888:jc_basic/unique.mcfunction` 事件触发 + `unique_tick.mcfunction` 区域触发）：A/B 两页顺序自由——阶段 1 和 3 都能触发，用 `tutorial_a_seen` / `tutorial_b_seen` 两个 tag 记录已看过的页，先到先看、不重复弹。`show_a` / `show_b` 子函数一次完成弹窗、打 tag、阶段 +1（1→2 或 3→4），避免同 tick 内条件被前一条命令改掉；按钮 `advance` 统一 +1 并 `dialog clear`（2→3、4→5）。`start` 会清两个 tag 以便重播。之后是激活任意 C 启动器（5→6，`C1/C2/C3=1`）→ C123=3 全激活开放占领（7→8，`tutorial_c`）→ 占领 D 点 `D=2`（9→10，`tutorial_d`）。
-- 按钮走 `djzc.option` 的 `100-105` 号段，由 tick 里的 `djzc777:tutorial/option` 分发到 `option/` 六个子函数：`100` 一键占领 A（`T_SA=0`）、`101` 一键占领 B（`T_SB=0`）、`102` 进攻 C（广播步话机 `tmsg=11`）、`103` 进攻 D（广播 `tmsg=12` + `T_SC=0` 一键占领 C）、`104` 进入配装教学（传送 `(-380,20,-748)` → `advance` → 拉起 `tutorial_gui1`）、`105` 无视风险结束教程（`function djzc777:tutorial/end`）。一键占领靠把倒计时分数归零，交给每 tick 的 `x_point` 走正常占领流程，不绕过 gameflow。
+- 主页 `djzc777:tutorial/root` 由 ESC 暂停菜单的 `pause_screen_actions`、EULA 同意（`option/do_eula`）、阵营选择页、百科、教程结束页的「重播」直接打开；主页「开始新手教程」按钮交 `trigger djzc.option set 106`，由 `option` 分发到 `tutorial/start`。旧 `djzc777:open` 函数已删除。
+- `function djzc777:tutorial/start` 先清 `djzc.option`、把 `d_tip`（`djzc.time2`）归零，在 `game=1`（对局进行中）时 `return run function djzc777:tutorial/option/start_return`，由该函数清 trigger 并提示「对局进行中，暂时不能进入新手教程。」，避免刷屏。否则切地图到 `jc_basic`（`map djzc.map=2` → `map_swich`），把玩家加进 T 队，`djzc.tutorial=1`，清 `tutorial_a_seen` / `tutorial_b_seen` 两个 tag 允许重播，发 `type_fkb` 装备，然后 `game/start`，重生点和位置设 `(-434, 41, -709)`。它会切图、改阵营和装备，只开对话框的别调这个。
+- `function djzc777:tutorial/end` 用 `as @s` 把执行玩家 `djzc.tutorial` 设 `-1`，把地图切回冬季战场（`map djzc.map=1`，防止在教程地图开局），拉起 `djzc444:team_selection` 让玩家重新选阵营，再发「点此准备开一局」的 tellraw（点击交 `djzc.prepare=1`）。阵营选择按钮 107/108 走 `option/join_ct`、`join_t`，转发 `djzc.option=9/10` 并设好配装处重生点。执行者必须是玩家。
+- `djzc777:load` 创建 dummy 目标 `djzc.tutorial`。阶段值：`1`/`3`/`5`/`7`/`9` 是各触发前的等待态，弹窗后推进到偶数 `2`/`4`/`6`/`8`/`10`，按钮再 +1 进入下一等待态；`-1` 主动结束、`-2` 已看过出口结束页（防重复弹）。目标不是 `trigger`，别用 `/trigger` 交。
+- 阶段推进链（由 `djzc888:jc_basic/unique.mcfunction` 事件触发 + `unique_tick.mcfunction` 区域触发）：A/B 两页顺序自由——阶段 `1..3`（连续区间）都能触发，用 `tutorial_a_seen` / `tutorial_b_seen` 两个 tag 记录已看过的页，先到先看、不重复弹。`show_a` / `show_b` 子函数一次完成弹窗、打 tag、阶段 +1（1→2 或 3→4），避免同 tick 内条件被前一条命令改掉；按钮 `advance` 统一 +1 并 `dialog clear`（2→3、4→5）。`start` 会清两个 tag 以便重播。之后是激活任意 C 启动器（5→6，`C1/C2/C3=1`）→ C123=3 全激活开放占领（7→8，`tutorial_c`）→ 占领 D 点 `D=2`（9→10，`tutorial_d`）。
+- 按钮走 `djzc.option` 的 `100-108` 号段，由 tick 里的 `djzc777:tutorial/option` 分发到 `option/` 九个子函数（含 `106` 启动教程、`107`/`108` 阵营选择）：`100` 一键占领 A（`T_SA=0`）、`101` 一键占领 B（`T_SB=0`）、`102` 进攻 C（广播步话机 `tmsg=11`）、`103` 进攻 D（广播 `tmsg=12` + `T_SC=0` 一键占领 C）、`104` 进入配装教学（传送 `(-380,20,-748)` → `advance` → 拉起 `tutorial_gui1`）、`105` 无视风险结束教程（`function djzc777:tutorial/end`）。一键占领靠把倒计时分数归零，交给每 tick 的 `x_point` 走正常占领流程，不绕过 gameflow。
 - 注意 `advance` 内含 `dialog clear`，需要在 `dialog show` **之前**调用；`gui1` 曾因顺序颠倒导致新开的页面被立刻关掉。
 - 对话框 ID 全在 `tutorial/` 子目录下，路径带 `tutorial/` 前缀。主页 `tutorial/root`、实境提示 `tutorial_a`/`tutorial_b`/`tutorial_starter`/`tutorial_c`/`tutorial_d`、成员用书说明 `tutorial_gui1`/`gui2`/`gui3`、结束页 `tutorial_end`、进阶占位 `tutorial_advanced`。原 `tutorial_win`、`tutorial_choose` 已删除，分别由 `tutorial_d`、`tutorial_gui3` 的「兵种选择」按钮接替。
-- 三个成员用书说明页是 `multi_action`：从 `djzc444:userbook` 按语义复制来的按钮（加入CT/T、兵种选择、步话机、重新部署、中止音乐、准备/取消准备），有 tooltip 的只有 join_ct/join_t/redeploy 三项，与 userbook 严格一致；gui1/gui2 翻页按钮在 `exit_action`，gui3 的 `exit_action` 已移除、兵种选择按钮放 `actions`。
+- 三个成员用书说明页是 `multi_action`：从 `djzc444:userbook` 按语义复制来的按钮（加入CT/T、兵种选择、步话机、重新部署、中止音乐、准备/取消准备），有 tooltip 的只有 join_ct/join_t/redeploy 三项，与 userbook 严格一致；gui1/gui2 翻页按钮在 `exit_action`，gui3 的兵种选择按钮放在 `exit_action`，`actions` 只留翻页。
 - `tutorial_starter` 现有三段 body：`body1` 教激活（含 `%1$s` keybind）、`body2` 说可分几次转动展示框、`body3` 说找不到就看定位栏。教程页翻译键从 `djzc777.dialog.*` 改名并入 `djzc.dialog.*`，条目仍在 `assets/djzc777/lang/`；dialog fallback 与 zh_cn 值已逐键对齐（37 处一致）。
 - 出口区域检测在 `unique_tick.mcfunction`：任意玩家进入 `x=-388..-386,y=19,z=-749..-751` 弹 `tutorial_end` 并把该玩家阶段置 `-2`，`unless matches -2` 挡住每 tick 重复弹；重播时 `start` 把阶段重置为 1，下次经过还能再触发。
-- 未同时占领 A/B 点前（教程阶段 `1..4`），`height_under40` 谓词命中的玩家会被 `tellraw` 提示后传回教程起点 `(-434, 41, -709, -505, 0)`，文案键 `djzc.msg.tutorial.area_locked`（放在 djzc444 语言体系，两侧四语言）。A/B 点在 y=41–42 不受影响，C/D 点在 y=18–19 会被挡住；阶段到 5 以后不再拦。
+- 占领 A/B 点前（教程阶段 `0..4`），`height_under40` 谓词命中的玩家会被 `tellraw` 提示后传回教程起点 `(-434, 41, -709, -505, 0)`，文案键 `djzc.msg.tutorial.area_locked`（放在 djzc444 语言体系，两侧四语言）。A/B 点在 y=41–42 不受影响，C/D 点在 y=18–19 会被挡住；阶段到 5 以后不再拦。
+- 靶场另有独立限制：玩家在 `x=-394..-353,y=20..34,z=-777..-727` 且教程阶段 `0..10` 时，同样提示并传回 `(-403, 41, -735, -225, 42)`，防止教程途中直接跳进靶场出口逃课。阶段 11 起才放行进靶场。
 - 等待占领 D 点时（`djzc.tutorial=9`、T 队、人在 `x=-424,y=18,z=-759,dx=6,dy=2,dz=-6`），`unique_tick` 每 tick 调 `tutorial/d_wait`，用 `djzc.time2` 的虚拟玩家 `d_tip` 每 100 刻（5 秒）换一条 actionbar 提示，10 条覆盖约 50 秒后循环。计时在 `unique_tick` 里全局走一次，不随在场人数累加；`start` 会归零。提示文案用 `djzc.dialog.tutorial_d.wait1`–`wait10`，四语言都在 `assets/djzc777/lang/`。
 - 旧版 `djzc777:tutorial/ch01` 至 `ch08` 已删。`tutorial/start` 和 `tutorial/end` 仍用固定地图坐标，迁移地图前核传送点、阵营和兵种效果。进阶页目前只是占位。
 
@@ -502,6 +502,8 @@ function djzc444:weapon/book_opbook
 - `game/music_stop` 停所有玩家声音，`end_custom` 结束后 10 秒调度一次。`game/music_af` 停所有声音并播 `music.dragon`（空战曲）。
 - `tag_clear` 清当前玩家的 `GF`、`AF` 和八个兵种标签，兵种函数发装备前调。
 - `support/mechanic_wolf`、`support/allay_drone`、`support/swarm_drones`、`support/smoke` 是独立的手动支援工具函数，目前主要给开发测试或手动发放用，没接进主 tick 流程。
+- `djzc444:game/lib_anti_gf_wander` 是陆军界外惩罚：对不在本图地面战区内的玩家弹 `djzc.msg.tutorial.area_locked` 并 `damage @s 20`。由各地图的 `unique_second` 按需调用，当前 `djzc888:dz_djzc/unique_second` 用 `x=-486,y=-63,z=-936,dx=320,dy=400,dz=319` 且带 `GF` 标签判定界内。
+- `djzc444:second` 每秒调 `djzc888:second`，后者按 `map djzc.map=1` 转调 `dz_djzc/unique_second`。新增地图要接每秒检测就在这个链上补分支。
 - `game/lib_armor_sync` 是全场扫描，看玩家队伍和 `djzc444.armor_team`，不一致才调 `game/lib_armor_sync/ct` 或 `/t`。新发的白板 `quartz` 也会触发一次，装备和背包都看。两个函数用 `item_modifier` 把身上所有带 `trim` 的装备材料改成 `lapis`（CT）或 `redstone`（T）。`all_of_player` 的参数是物品谓词 `filter` 和目标 `modifier`，遍历背包、护甲、主手、副手、光标和合成格，盔甲和盾牌共用这一套。发放统一在 `type/armor`，发石英白板；`type/suit` 只负责按兵种挑部位，不再分 CT/T 两套。
 - 为免等满一秒，状态刚变的当刻会主动请求一次 `game/lib_armor_sync`：换队走 `option/do_join_ct`、`option/do_join_t`，发装备走八个 `type/type_*`（都放在加完兵种 tag 之后，否则盾牌会按错兵种换），切和谐模式走 `option/do_harmony`、`option/no_harmony`。请求的是同一个全场函数，不是单人版，一次会把在场所有人刷一遍。`second` 里那次保留作兜底，防漏调和手动给的白板。
 
@@ -519,7 +521,7 @@ function djzc444:weapon/book_opbook
 | `djzc.type` | 兵种选择、启用状态、预设及相关常量 | 内部状态 |
 | `djzc.r_click2`、`djzc.r_click3`、`djzc.r_click4`、`djzc.r_click5`、`djzc.r_click6`、`djzc.r_click7` | 物品使用行为检测 | 内部状态，由 `minecraft.used:*` 准则驱动。`r_click5` 轰炸指示器，`r_click6` 雷枪，`r_click4`（棕色鸡蛋）当前无读写方 |
 | `djzc.prepare`、`djzc.tp`、`djzc.type_choose`、`djzc.ctmsg`、`djzc.tmsg`、`djzc.eula`、`djzc.map` | 玩家输入 trigger | 交互入口，值域见[第 5 节](#5-玩家输入接口trigger) |
-| `djzc777.tutorial` | 新手教程阶段 | 普通 dummy。等待态 `1`/`3`/`5`/`7`/`9`，弹窗后偶数 `2`/`4`/`6`/`8`/`10`，按钮 +1 推进；`-1` 主动结束、`-2` 已看过出口结束页。不是玩家 trigger |
+| `djzc.tutorial` | 新手教程阶段 | 普通 dummy。等待态 `1`/`3`/`5`/`7`/`9`，弹窗后偶数 `2`/`4`/`6`/`8`/`10`，按钮 +1 推进；`-1` 主动结束、`-2` 已看过出口结束页。不是玩家 trigger |
 | `djzc.stat_*`、`djzc.count_*`、`djzc.fight*`、`djzc.CT`、`djzc.T`、`djzc.occupy` | 统计数据和对局记录 | 用于统计或展示，写入规则见[7.6](#76-统计与其他系统) |
 | `djzc.airport_ct`、`djzc.airport_t` | 机场补给倒计时 | 内部状态，由 `airport_x` 改 |
 | `djzc555.ray_*` | 射线检测参数与运行状态 | 内部状态。含 `ray_dist`、`ray_max`、`ray_type`、`ray_step`、`ray_particle`、`ray_sleep`（每步间隔 tick）、`ray_timer`（运行态倒计时）、`ray_uid`（关联施法者与 marker） |
@@ -618,8 +620,8 @@ function djzc444:weapon/book_opbook
 - 地图相关显示文本统一用 `djzc.map.<地图代码>.*`，例如 `djzc.map.dz_djzc.point_a`、`djzc.map.jc_basic.respawn_sky_ct`。
 - 百科地图页标题和简介用 `djzc.dialog.wiki.map_<地图代码>.title` / `.body1`。
 - 新增地图时一起补 `assets/djzc444/lang/*.json` 里的 `djzc.map.<code>.*` 键，`djzc.dialog.wiki.map_<code>.title` / `.body1` 键，`data/djzc444/dialog/wiki/wiki_map_<code>.json`，`wiki_map.json` 里的页面链接，以及 `djzc888:<code>/main.mcfunction` 和 `unique.mcfunction`。
-- 数据包内 `assets/djzc444/lang/` 提供备用翻译（当前 629 键 × 4 语言），`assets/minecraft/lang/` 另有 43 键 × 4 语言，配套资源包的 `assets/djzc444/lang/` 同为 629 键 × 4 语言（两侧逐字节一致）。对话框带 `fallback`，完整本地化还是得加载资源包。
-- 新手教程的翻译从 `djzc777.dialog.*` 改名并入通用体系，现为 `djzc.dialog.*`（教程页专属键），条目仍放在配套资源包的 `assets/djzc777/lang/`（57 键 × 4 语言）。`djzc777.load.msg`、`djzc777.tutorial.start.denied`、`djzc777.tutorial.end.complete` 三个键保留原命名空间不变。教程页 dialog 的 fallback 与 zh_cn 已对齐，改文案时两边一起维护。
+- 数据包内 `assets/djzc444/lang/` 提供备用翻译（当前 637 键 × 4 语言），`assets/minecraft/lang/` 另有 43 键 × 4 语言，配套资源包的 `assets/djzc444/lang/` 同为 637 键 × 4 语言（两侧内容逐键一致，行尾统一为 LF）。对话框带 `fallback`，完整本地化还是得加载资源包。
+- 新手教程的翻译从 `djzc777.dialog.*` 改名并入通用体系，现为 `djzc.dialog.*`（教程页专属键），条目仍放在配套资源包的 `assets/djzc777/lang/`（58 键 × 4 语言）。`djzc777.load.msg`、`djzc777.tutorial.start.denied`、`djzc777.tutorial.end.complete` 三个键保留原命名空间不变。教程页 dialog 的 fallback 与 zh_cn 已对齐，改文案时两边一起维护。
 
 ### 8.9 实测注意事项
 
@@ -667,9 +669,9 @@ function djzc444:weapon/book_opbook
 
 | 目录 | 用途 | 当前键数 |
 | --- | --- | --- |
-| `assets/djzc444/lang/` | 冬战自定义界面、物品/成就文本、死亡提示、步话机及占点字幕，含资源包元数据描述键 `djzc.resourcepack.mcmeta.desc` 和新增的 `djzc.map.jc_basic.exit` | 624 |
+| `assets/djzc444/lang/` | 冬战自定义界面、物品/成就文本、死亡提示、步话机及占点字幕，含资源包元数据描述键 `djzc.resourcepack.mcmeta.desc`、靶场引导 `djzc.map.jc_basic.enter` / `.exit` 与标语 `shooting_range_sign`、当前地图 `djzc.msg.what_map_now`、教程区域锁 `djzc.msg.tutorial.area_locked`、成就键、防作弊 `djzc.msg.no_clever` / `.after`、制作名单 `djzc.dialog.wiki.credits.whollowx` / `.model` | 637 |
 | `assets/minecraft/lang/` | 覆盖原版死亡文本、旗帜图案名称和唱片曲目名称等 Minecraft 翻译键 | 43 |
-| `assets/djzc777/lang/` | 新手教程页文本，键名已并入 `djzc.dialog.*` 通用体系，另有三个保留的 `djzc777.*` 键 | 47 |
+| `assets/djzc777/lang/` | 新手教程页文本，键名已并入 `djzc.dialog.*` 通用体系，另有三个保留的 `djzc777.*` 键；备用文本与数据包侧同步 | 58 |
 
 声音字幕读 `djzc.msg.*`、`djzc.type_bzb` 这些键，元数据描述走 `translate` 读 `djzc.resourcepack.mcmeta.desc`，带 `fallback` 兜底。依赖这些文本的集成要保留键名和 `%1$s` 之类格式占位符，四种语言文件一起维护。
 
@@ -684,7 +686,7 @@ function djzc444:weapon/book_opbook
 
 冬战自有术语以已有语言文件里的译法为准，新增文本沿用下表，别另造近义词。英文只走这一套，避免同一概念出现多种写法。
 
-| 中文 | 英文（en_us） | 繁体（zh_hk / zh_tw） | 说明 |
+| 简体中文 | 英文（en_us） | 繁体中文（zh_hk / zh_tw） | 说明 |
 | --- | --- | --- | --- |
 | 战区、点位 | Point（如 `A Point`） | 戰區、點位 | 用 `Point`，**不用** `Zone` / `Combat Zone`；顺序恒为「字母 + Point」，写 `D Point` 不写 `Point D` |
 | 占领 | capture / capture the point | 佔領 | 地图点位名作 `A Point`、`C Point`，句首大写 |
@@ -727,7 +729,7 @@ trigger djzc.map set 1
 
 ```mcfunction
 function djzc444:dialog/user_dialog
-function djzc777:open
+dialog show @s djzc777:tutorial/root
 ```
 
 开始一局，会动全局状态，只给管理员用。

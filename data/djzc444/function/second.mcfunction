@@ -17,3 +17,6 @@ execute as @a run function djzc444:points/airport_x with storage djzc:map airpor
 function djzc444:game/lib_armor_sync
 #护甲纹饰按队伍同步，每秒兜底一次
 #换队 / 发装备 / 切和谐模式时会主动请求一次，这里防的是漏调和手动给的白板
+
+#djzc888的second
+function djzc888:second

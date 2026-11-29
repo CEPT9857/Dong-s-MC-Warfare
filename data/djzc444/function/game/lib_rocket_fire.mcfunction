@@ -14,10 +14,11 @@ execute if data storage djzc555:raycast result.x run function djzc444:game/lib_r
 #以发射者身份引爆（爆心坐标由 lib_rocket_detonate 从标记读出并写入宏来源 storage）
 execute if data storage djzc555:raycast result.x run function djzc444:game/lib_rocket_detonate
 
-#清理爆心标记、射线结果与宏来源，避免遗留状态被下一次发射误用
+#清理爆心标记、发射者豁免标签、射线结果与宏来源，避免遗留状态被下一次发射误用
 kill @e[tag=ltjd_boom]
 data modify storage djzc555:raycast result set value {}
 data modify storage djzc444:rocket x set value {}
 data modify storage djzc444:rocket y set value {}
 data modify storage djzc444:rocket z set value {}
 data modify storage djzc444:rocket caster set value {}
+tag @s remove djzc.rocket_caster

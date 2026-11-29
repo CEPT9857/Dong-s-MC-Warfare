@@ -13,6 +13,7 @@ give @s tipped_arrow[potion_contents={potion:"weakness",custom_effects:[{id:slow
 function djzc444:tag_clear
 tag @s add GF
 tag @s add fkb
+tellraw @s {translate:"djzc.msg.what_type_now",fallback:"当前的兵种是：%1$s",color:"green",with:[{translate:"djzc.type_fkb",fallback:"防空兵",color:green}]}
 #tag相关操作
 
 #发完装备、tag 就位后立刻同步一次，不等下一秒；second 仍在兜底

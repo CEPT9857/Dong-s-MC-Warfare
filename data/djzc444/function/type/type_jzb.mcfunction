@@ -14,6 +14,7 @@ give @s minecraft:enchanted_golden_apple 5
 function djzc444:tag_clear
 tag @s add GF
 tag @s add jzb
+tellraw @s {translate:"djzc.msg.what_type_now",fallback:"当前的兵种是：%1$s",color:"green",with:[{translate:"djzc.type_jzb",fallback:"近战兵",color:gold}]}
 #tag相关操作
 
 #发完装备、tag 就位后立刻同步一次，不等下一秒；second 仍在兜底

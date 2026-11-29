@@ -66,6 +66,23 @@
         {
             "type": "item",
             "description": {
+                "translate": "djzc.dialog.wiki.credits.whollowx",
+                "fallback": "地图美化：WHollowX"
+            },
+            "item": {
+                "id": "player_head",
+                "components": {
+                    "profile": "WHollowX",
+                    "custom_name": {
+                        "translate": "djzc.dialog.wiki.credits.whollowx_model",
+                        "fallback": "WHollowX的手办"
+                    }
+                }
+            }
+        },
+        {
+            "type": "item",
+            "description": {
                 "translate": "djzc.dialog.wiki.credits.yijiansanlian",
                 "fallback": "兵种测试：yijiansanlian"
             },

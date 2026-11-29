@@ -320,7 +320,12 @@
             },\
             "tooltip": {\
                 "translate": "djzc.type_scj.desc",\
-                "fallback": "可能只是拿着三叉戟的近战兵而已"\
+                "fallback": "可能只是拿着%1$s的近战兵而已",\
+                "with": [\
+                    {\
+                        "translate": "entity.minecraft.trident"\
+                    }\
+                ]\
             },\
             "action": {\
                 "type": "run_command",\
@@ -339,7 +344,7 @@
                 "with": [\
                     {\
                         "translate": "djzc.spear_yqb",\
-                        "fallback": "骑兵枪 MK.IV",\
+                        "fallback": "骑兵枪MK.IV",\
                         "color": "aqua",\
                         "italic": true\
                     }\
@@ -359,7 +364,14 @@
             "tooltip": {\
                 "translate": "djzc.type_ggne.desc",\
                 "fallback": "%1$s",\
-                "with": [{"translate":"djzc.trident_ggne.desc","fallback":"贯穿一切，抵抗命运","color":"aqua","italic":true}],\
+                "with": [\
+                    {\
+                        "translate": "djzc.trident_ggne.desc",\
+                        "fallback": "贯穿一切，抵抗命运",\
+                        "color": "aqua",\
+                        "italic": true\
+                    }\
+                ],\
             },\
             "action": {\
                 "type": "run_command",\

@@ -1,12 +1,9 @@
 #雷枪爆炸求值（由 lib_rocket_detonate 以 with storage 调用）
 #@s = 发射者本人（玩家）：由调用上下文自然携带，归属与友军豁免都靠它
-#  · 击杀归属：函数以发射者身份运行，上下文自带伤害来源，击杀时正常显示击杀者（无需显式写 by）
-#  · 友军豁免：/damage 会自动进行友伤判定，同队成员天然不掉血，故不需要 team=! 选择器
-#  · 自身豁免：发射者由 lib_rocket_fire 打上 djzc.rocket_caster 标签，用 tag=! 排除
-#    （/damage 对自身目标不做豁免，必须显式排除）
-#$(x)/$(y)/$(z) 为爆心坐标，宏来源为 storage djzc444:rocket
+#  · 击杀归属：函数以发射者身份运行，上下文自带伤害来源，击杀时正常显示击杀者，无需显式写 by
+#  · 友军豁免：/team自动进行友伤判定
+#  · 自身豁免：发射者由 lib_rocket_fire 打上 djzc.rocket_caster 标签，用 tag=! 排除（/damage 对自身不做豁免，必须显式排除）
 #伤害半径8米，中心72，伤害 = 72 × (1 - 距离/8)，0.5米一档，每档以档位中点代入后取整
-#坐标一律用 positioned 宏参数给出（不能用 @s 的坐标，因为 @s 是发射者而不是爆心）
 
 $execute positioned $(x) $(y) $(z) as @e[distance=..0.5,tag=!djzc.rocket_caster] run damage @s 70 minecraft:explosion
 $execute positioned $(x) $(y) $(z) as @e[distance=0.5..1.0,tag=!djzc.rocket_caster] run damage @s 65 minecraft:explosion

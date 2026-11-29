@@ -14,6 +14,7 @@ function djzc444:weapon/rocket_jjs
 function djzc444:tag_clear
 tag @s add GF
 tag @s add jjs
+tellraw @s {translate:"djzc.msg.what_type_now",fallback:"当前的兵种是：%1$s",color:"green",with:[{translate:"djzc.type_jjs",fallback:"狙击手",color:light_purple}]}
 #tag相关操作
 
 #发完装备、tag 就位后立刻同步一次，不等下一秒；second 仍在兜底

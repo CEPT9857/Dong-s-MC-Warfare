@@ -16,7 +16,7 @@ advancement grant @a from djzc444:intro/root
 
 setworldspawn -434 41 -709 -505 0
 execute as @a run spawnpoint @s -434 41 -709 -505 0
-#默认重生点，jc_main中的起始点，用两种方法设置，防止BUG
+#默认重生点，jc_basic中的起始点，用两种方法设置，防止BUG
 
 scoreboard objectives add djzc.gameflow dummy {translate:"djzc.scoreboard.gameflow",fallback:"游戏流程计算器"}
 #游戏流程计算器
@@ -65,12 +65,12 @@ scoreboard objectives add djzc.occupy dummy
 
 scoreboard objectives add djzc666.track dummy {translate:"djzc666.scoreboard.track",fallback:"导弹向量制导计算"}
 
+scoreboard objectives add djzc.r_click2 minecraft.used:minecraft.egg "r_click_egg"
 scoreboard objectives add djzc.r_click3 minecraft.used:minecraft.blue_egg "r_click_blue_egg"
 scoreboard objectives add djzc.r_click4 minecraft.used:minecraft.brown_egg "r_click_brown_egg"
 scoreboard objectives add djzc.r_click5 minecraft.used:minecraft.carrot_on_a_stick "r_click_carrot_on_a_stick"
 scoreboard objectives add djzc.r_click6 minecraft.used:minecraft.warped_fungus_on_a_stick "r_click_warped_fungus_on_a_stick"
 scoreboard objectives add djzc.r_click7 minecraft.used:minecraft.written_book "r_click_written_book"
-scoreboard objectives add djzc.r_click2 minecraft.used:minecraft.egg "r_click_egg"
 #行为检测类计分板
 
 scoreboard objectives add djzc444.armor_team dummy
