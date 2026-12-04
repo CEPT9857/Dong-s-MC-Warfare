@@ -1,1 +1,1 @@
-give @p iron_leggings[trim={material:"minecraft:quartz",pattern:"minecraft:wild"},enchantments={protection:5,unbreaking:4,mending:1},unbreakable={},custom_name={translate:"djzc.armor_light_leggings",fallback:"%1$s·典藏版",with:[{translate:"item.minecraft.iron_leggings"}]}]
+item replace entity @p armor.legs with iron_leggings[trim={material:"minecraft:quartz",pattern:"minecraft:wild"},enchantments={protection:5,unbreaking:4,mending:1},unbreakable={},custom_name={translate:"djzc.armor_light_leggings",fallback:"%1$s·典藏版",with:[{translate:"item.minecraft.iron_leggings"}]}]

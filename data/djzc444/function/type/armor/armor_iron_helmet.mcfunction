@@ -1,1 +1,1 @@
-give @p iron_helmet[trim={material:"minecraft:quartz",pattern:"minecraft:wild"},unbreakable={}]
+item replace entity @p armor.head with iron_helmet[trim={material:"minecraft:quartz",pattern:"minecraft:wild"},unbreakable={}]
