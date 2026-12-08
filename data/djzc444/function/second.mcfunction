@@ -18,5 +18,13 @@ function djzc444:game/lib_armor_sync
 #护甲纹饰按队伍同步，每秒兜底一次
 #换队 / 发装备 / 切和谐模式时会主动请求一次，这里防的是漏调和手动给的白板
 
+#自动修复展示框
+function djzc444:game/lib_item_frame_fix with storage djzc:map c1
+function djzc444:game/lib_item_frame_fix with storage djzc:map c2
+function djzc444:game/lib_item_frame_fix with storage djzc:map c3
+function djzc444:game/lib_item_frame_fix with storage djzc:map d1
+function djzc444:game/lib_item_frame_fix with storage djzc:map d2
+function djzc444:game/lib_item_frame_fix with storage djzc:map d3
+
 #djzc888的second
 function djzc888:second

@@ -1,0 +1,2 @@
+#自动修复物品展示框
+$execute positioned $(x) $(y) $(z) unless entity @e[x=$(x),y=$(y),z=$(z),limit=1,type=minecraft:glow_item_frame,distance=..1.5] run summon minecraft:glow_item_frame ~ ~ ~ {Facing:$(frame_facing),Item:{id:"minecraft:glow_item_frame"},Invulnerable:1b}

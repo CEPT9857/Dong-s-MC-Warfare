@@ -11,7 +11,7 @@ data merge storage djzc:map {airport_ct:{x:-385,y:20,z:-770,dx:-4,dy:3,dz:13,nam
 data merge storage djzc:map {airport_t:{x:-389,y:20,z:-731,dx:4,dy:3,dz:-13,name:airport_t,TEAM:T,team:t,ENEMY_TEAM:CT,enemy_team:ct}}
 data merge storage djzc:map {c1:{x:-408,y:19,z:-744,NAME:C1,name:c1,frame_facing:3b}}
 data merge storage djzc:map {c2:{x:-404,y:19,z:-740,NAME:C2,name:c2,frame_facing:4b}}
-data merge storage djzc:map {c3:{x:-408,y:19,z:-736,NAME:C3,name:c3,frame_facing:3b}}
+data merge storage djzc:map {c3:{x:-408,y:19,z:-736,NAME:C3,name:c3,frame_facing:2b}}
 data merge storage djzc:map {d1:{x:-431,y:19,z:-754,NAME:D1,name:d1,frame_facing:5b}}
 data merge storage djzc:map {d2:{x:-431,y:23,z:-761,NAME:D2,name:d2,frame_facing:5b}}
 data merge storage djzc:map {d3:{x:-408,y:21,z:-763,NAME:D3,name:d3,frame_facing:4b}}

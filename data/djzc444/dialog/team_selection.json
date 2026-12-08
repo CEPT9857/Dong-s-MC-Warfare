@@ -19,6 +19,7 @@
         }
      },
      "pause": false,
+     "can_close_with_escape": false,
      "type":"multi_action",
      "body":[
         {

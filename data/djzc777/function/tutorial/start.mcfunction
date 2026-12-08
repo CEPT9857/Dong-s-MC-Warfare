@@ -4,7 +4,7 @@ scoreboard players set d_tip djzc.time2 0
 execute if score game djzc.gameflow matches 1 as @s run return run function djzc777:tutorial/option/start_return
 #如果地图不是新手教程，修改地图到新手教程
 execute unless score map djzc.map matches 2 run scoreboard players set map djzc.map 2
-execute unless score map djzc.map matches 2 run function djzc888:map_swich
+execute if score map djzc.map matches 2 run function djzc888:map_swich
 #加入T方
 execute as @s run team join T
 #记录为阶段1，清除A/B页已看标记，允许重播时再次触发

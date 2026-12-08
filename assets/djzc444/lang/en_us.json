@@ -592,6 +592,7 @@
 	"djzc.msg.missile_enemy": "Enemy Missile",
 	"djzc.msg.tp_system": "This is the legacy teleport system — press %1$s to access the new one",
 	"enchantment.djzc.burstshot": "Burst Shot",
+	"enchantment.djzc.chemical_protection": "Chemical Protection",
 	"djzc.sanlian4": "Triple Tap · MKIV",
 	"djzc.sanlian4.desc": "Higher, Faster, Stronger, More United",
 	"djzc.msg.type_choose": "This is the legacy class selection system — press %1$s to access the new one",

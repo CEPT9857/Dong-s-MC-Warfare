@@ -1,4 +1,4 @@
-# 欢迎加入栋记（冬季）战场！
+# 欢迎加入冬季（栋记）战场！
 [简体中文](#简体中文)|[繁体中文](#繁體中文)|[English](#English)
 
 ## 简体中文
@@ -6,10 +6,10 @@
 
 ### 一、项目简介
 
-**栋记（冬季）战场（Dong's MC Warfare）** 是一个基于《我的世界》Java版 1.21.11 的多人对抗小游戏。是一个从命令方块项目转化而来、由数据驱动、支持多语言与主题包的**很有特色的对战系统**。
+**冬季（栋记）战场（Dong's MC Warfare）** 是一个基于《我的世界》Java版 1.21.11 的多人对抗小游戏。是一个从命令方块项目转化而来、由数据驱动、支持多语言与主题包的**很有特色的对战系统**。
 
-取名为*栋记*战场，是为了以此纪念为《冬季战场》开发提供宝贵支持的Minecraft超级栋服腐竹**GNOD728**，没有超级栋服的支持，我们做不出来这个小东西。
-当然，我们*号为张楚*也是经过了GNOD728本人的允许，也欢迎大家去玩他做的*冬季战场：极地潜兵*。
+翻译为*栋记*战场，是为了以此纪念为《冬季战场》开发提供宝贵支持的Minecraft超级栋服腐竹**GNOD728**，没有超级栋服的支持，我们做不出来这个小东西。
+当然，我们*号为张楚*也是经过了GNOD728本人的允许，也欢迎大家去玩他做的[冬季战场：极地潜兵](https://github.com/GNOD728/Dong-s-MC-Warfare-Polardivers)。
 
 ~~其实本来打算翻译成Winter Battlefield的，但是这和EA的Battlefield太像了，所以改成现在的译法，大家感觉我们的谐音梗水平怎么样呢？~~
 
@@ -36,7 +36,7 @@
 > 听说你的网络太卡了下载不了我们的资源包？
 > 没问题，你可以把*本数据包*塞进资源包文件夹，我们往里面塞了一套备用的文件！
 > 当然也只是备用的，请下载配套资源包获得完整体验。
-- **可选主题包**：如需[冬季战场：雪域龙腾](https://github.com/CEPT9857/Dong-s-MC-Warfare-Red-Loong)或即将推出的“冬季战场：极地潜兵”，同样放入资源包文件夹，优先级高于默认包。
+- **可选主题包**：如需[冬季战场：雪域龙腾](https://github.com/CEPT9857/Dong-s-MC-Warfare-Red-Loong)或[冬季战场：极地潜兵](https://github.com/GNOD728/Dong-s-MC-Warfare-Polardivers)，同样放入资源包文件夹，优先级高于默认包。
 
 - **或者直接用[冬季战场优化整合包](https://modrinth.com/modpack/dongs-mc-warfare)**：平常怎么装整合包就怎么装这个。
 
@@ -160,8 +160,8 @@
 
 **棟記（冬季）戰場（Dong's MC Warfare）** 是一個基於《我的世界》Java 版 1.21.11 的多人對抗小遊戲。它是一個從命令方塊專案轉化而來、由資料驅動、支援多語言與主題包的**很有特色的對戰系統**。
 
-取名為*棟記*戰場，是為了紀念為《冬季戰場》開發提供寶貴支援的 Minecraft 超級棟服腐竹**GNOD728**。沒有超級棟服的支援，我們做不出這個小東西。
-當然，我們*號為張楚*也是經過了 GNOD728 本人的允許，也歡迎大家去玩他製作的*冬季戰場：極地潛兵*。
+翻譯為*棟記*戰場，是為了紀念為《冬季戰場》開發提供寶貴支援的 Minecraft 超級棟服腐竹**GNOD728**。沒有超級棟服的支援，我們做不出這個小東西。
+當然，我們*號為張楚*也是經過了 GNOD728 本人的允許，也歡迎大家去玩他製作的[冬季戰場：極地潛兵](https://github.com/GNOD728/Dong-s-MC-Warfare-Polardivers)。
 
 ~~其實本來打算翻譯成 Winter Battlefield 的，但是這和 EA 的 Battlefield 太像了，所以改成現在的譯法，大家覺得我們的諧音梗水準怎麼樣呢？~~
 
@@ -188,7 +188,7 @@
 > 聽說你的網路太卡了下載不到我們的資源包？
 >  沒問題，你可以把*資料包*塞進資源包資料夾，我們往裡面塞了一套備用的檔案！
 > 當然這也只是備用檔案，請下載配套資源包以獲得完整體驗。
-- **可選主題包**：如需[冬季戰場：雪域龍騰](https://github.com/CEPT9857/Dong-s-MC-Warfare-Red-Loong))或即將推出的「冬季戰場：極地潛兵」，同樣放入資源包資料夾，優先級高於預設包。
+- **可選主題包**：如需[冬季戰場：雪域龍騰](https://github.com/CEPT9857/Dong-s-MC-Warfare-Red-Loong)或[冬季戰場：極地潛兵](https://github.com/GNOD728/Dong-s-MC-Warfare-Polardivers)，同樣放入資源包資料夾，優先級高於預設包。
 
 - **或者直接使用[冬季戰場優化整合包](https://modrinth.com/modpack/dongs-mc-warfare)**：平常怎麼安裝整合包就怎麼安裝這個。
 
@@ -312,8 +312,8 @@ Don't worry, we're saving up token money for translation.
 
 **Dong's MC Warfare** is a multiplayer combat minigame based on Minecraft Java Edition 1.21.11. Converted from a command-block project, it is data-driven, supports multiple languages and themed resource packs, and is a **distinctive combat system**.
 
-The name *Dong's MC Warfare* commemorates **GNOD728**, the owner of **Super Dong Server**, whose valuable support helped develop the original Dong's MC Warfare project. Without Super Dong Server's support, we could not have made this little project.
-Of course, borrowing his name was also used with GNOD728's permission. You are also welcome to try his project, *Dong's MC Warfare: Polar Diver Pack*.
+The name was translated as *Dong's MC Warfare* to honor **GNOD728**, the owner of **Super Dong Server**, whose valuable support helped develop the original project. Without Super Dong Server's support, we could not have made this little project.
+Of course, borrowing his name was also used with GNOD728's permission. You are also welcome to try his project, [Dong's MC Warfare: Polardivers](https://github.com/GNOD728/Dong-s-MC-Warfare-Polardivers).
 
 ~~We originally planned to translate the name as Winter Battlefield, but that sounded too much like EA's Battlefield, so we changed to the current translation. What do you think of our pun?~~
 
@@ -340,7 +340,7 @@ Of course, borrowing his name was also used with GNOD728's permission. You are a
 > Heard your internet is too slow to download our resource pack?
 >  No problem—you can put the *data pack* inside the resource pack folder; we included a backup set for that.
 > Of course, this is only a backup; download the matching resource pack for the full experience.
-- **Optional themed resource packs**: To use [Dong's MC Warfare: Red Loong](https://github.com/CEPT9857/Dong-s-MC-Warfare-Red-Loong)) or the upcoming *Dong's MC Warfare: Polar Diver*, also place the corresponding resource pack in the resource packs folder and give it a higher priority than the default pack.
+- **Optional themed resource packs**: To use [Dong's MC Warfare: Red Loong](https://github.com/CEPT9857/Dong-s-MC-Warfare-Red-Loong) or [Dong's MC Warfare: Polardivers](https://github.com/GNOD728/Dong-s-MC-Warfare-Polardivers), place the corresponding resource pack in the resource packs folder and give it a higher priority than the default pack.
 
 - **Or use the [Dong's MC Warfare Optimization Modpack](https://modrinth.com/modpack/dongs-mc-warfare)**: install it the same way you would install any other modpack.
 
