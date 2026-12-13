@@ -4,8 +4,7 @@
 #  方块过滤 = #minecraft:replaceable（可替换方块穿透）
 #  最大距离 = 400格（ray_max=400步 × 1格/步）
 #  轨迹粒子 = minecraft:campfire_cosy_smoke
-#用法：execute as <caster> at @s run function djzc555:raycast/rocket
-#结果写入 storage djzc555:raycast result
+# 结果写入 storage djzc555:raycast result
 #
 #配置项说明（本入口会覆盖外部设置）：
 #  djzc555.ray_sleep    固定 0 = 即时，调用后同一 tick 即可读 result

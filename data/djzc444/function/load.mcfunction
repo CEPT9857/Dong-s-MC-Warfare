@@ -51,6 +51,12 @@ scoreboard objectives add djzc.prepare trigger {translate:"djzc.scoreboard.prepa
 scoreboard objectives add djzc.eula trigger
 #用户协议
 
+scoreboard objectives add djzc.join minecraft.custom:minecraft.leave_game
+#上线检测，绑定 leave_game 统计项，玩家退出游戏时自动+1
+
+scoreboard objectives add djzc.cbrn_model dummy
+#化学防护头盔模型状态：0=未处理，1=单独面具，2=面具+头罩一体
+
 scoreboard objectives add djzc.tp trigger
 #传送系统
 scoreboard objectives add djzc.type_choose trigger
@@ -64,12 +70,19 @@ scoreboard objectives add djzc.occupy dummy
 #占点次数统计
 
 scoreboard objectives add djzc666.track dummy {translate:"djzc666.scoreboard.track",fallback:"导弹向量制导计算"}
+#喷火器系统（djzc666 复杂逻辑武器，统一在 djzc444 初始化）
+scoreboard objectives add djzc666.flame_calc dummy
+scoreboard objectives add djzc666.flame_uid dummy
+scoreboard players set #forty djzc666.flame_calc 40
+scoreboard players set #uid djzc666.flame_uid 0
+#清理可能残留的喷火状态
+tag @e[tag=flame_hit] remove flame_hit
+data remove storage djzc666:flame caster_team
 
 scoreboard objectives add djzc.r_click2 minecraft.used:minecraft.egg "r_click_egg"
 scoreboard objectives add djzc.r_click3 minecraft.used:minecraft.blue_egg "r_click_blue_egg"
 scoreboard objectives add djzc.r_click4 minecraft.used:minecraft.brown_egg "r_click_brown_egg"
 scoreboard objectives add djzc.r_click5 minecraft.used:minecraft.carrot_on_a_stick "r_click_carrot_on_a_stick"
-scoreboard objectives add djzc.r_click6 minecraft.used:minecraft.warped_fungus_on_a_stick "r_click_warped_fungus_on_a_stick"
 scoreboard objectives add djzc.r_click7 minecraft.used:minecraft.written_book "r_click_written_book"
 #行为检测类计分板
 
@@ -84,8 +97,8 @@ scoreboard objectives add djzc.map trigger
 scoreboard players set 1 djzc.r_click7 1
 #常量设置
 
-scoreboard players set 神风特攻 djzc.type 1
-scoreboard players set 立体机动 djzc.type 5
+scoreboard players set 板载兵 djzc.type 1
+scoreboard players set 航空兵 djzc.type 5
 scoreboard players set 1 djzc.gameflow 1
 #常量设置
 
@@ -140,8 +153,7 @@ team join starter @e[tag=d3]
 function djzc444:advancement/detection
 #成就检测
 
-function djzc444:game/game_eula
-#显示欢迎界面
+#欢迎界面改由 tick 的上线检测触发（djzc.join != 0），不再在 load 时无条件执行
 
 execute unless score initialize djzc.option matches 1 run function djzc444:initialize
 #首次启动时，执行初始化

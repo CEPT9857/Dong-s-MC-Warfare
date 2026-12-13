@@ -5,35 +5,27 @@
     "fallback": "化学保护"
   },
   "effects": {
-    "minecraft:damage_protection": [
+    "minecraft:damage_immunity": [
+      {
+        "effect": {},
+        "requirements": {
+          "condition": "minecraft:damage_source_properties",
+          "predicate": {
+            "tags": [
+              {
+                "expected": true,
+                "id": "minecraft:witch_resistant_to"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "minecraft:tick": [
       {
         "effect": {
-          "type": "minecraft:add",
-          "value": {
-            "type": "minecraft:linear",
-            "base": 2.0,
-            "per_level_above_first": 2.0
-          }
-        },
-        "requirements": {
-          "condition": "minecraft:all_of",
-          "terms": [
-            {
-              "condition": "minecraft:damage_source_properties",
-              "predicate": {
-                "tags": [
-                  {
-                    "expected": true,
-                    "id": "minecraft:witch_resistant_to"
-                  },
-                  {
-                    "expected": false,
-                    "id": "minecraft:bypasses_invulnerability"
-                  }
-                ]
-              }
-            }
-          ]
+          "type": "minecraft:run_function",
+          "function": "djzc444:game/lib_chemical_protection"
         }
       }
     ]

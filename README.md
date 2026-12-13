@@ -6,7 +6,7 @@
 
 ### 一、项目简介
 
-**冬季（栋记）战场（Dong's MC Warfare）** 是一个基于《我的世界》Java版 1.21.11 的多人对抗小游戏。是一个从命令方块项目转化而来、由数据驱动、支持多语言与主题包的**很有特色的对战系统**。
+**冬季（栋记）战场（Dong's MC Warfare）** 是一个基于《我的世界》Java版的多人对抗小游戏。是一个从命令方块项目转化而来、由数据驱动、支持多语言与主题包的**很有特色的对战系统**。
 
 翻译为*栋记*战场，是为了以此纪念为《冬季战场》开发提供宝贵支持的Minecraft超级栋服腐竹**GNOD728**，没有超级栋服的支持，我们做不出来这个小东西。
 当然，我们*号为张楚*也是经过了GNOD728本人的允许，也欢迎大家去玩他做的[冬季战场：极地潜兵](https://github.com/GNOD728/Dong-s-MC-Warfare-Polardivers)。
@@ -131,9 +131,9 @@
 #### 版本规划
 [这是更新日志](CHANGELOG.md)
 
-1.0.7 【升火待发】（开发中，预计2026年Q4发布）
+1.0.7 【升火待发】（正在改进，预计于2027年Q1发布1.0.7 Ultimate）
 - [ ] 迁移到 Minecraft 26.3
-- [x] 根据玩家所在队伍,自动修改盔甲纹饰颜色和盾牌物品
+- [x] 根据玩家所在队伍，自动修改盔甲纹饰颜色和盾牌物品
 - [x] 在代码中解耦游戏地图，并增加一个新地图
 - [x] 加入地图边界检测系统，防止玩家迷路
 - [x] 重制航空兵的**雷枪**
@@ -158,7 +158,7 @@
 
 ### 一、項目簡介
 
-**棟記（冬季）戰場（Dong's MC Warfare）** 是一個基於《我的世界》Java 版 1.21.11 的多人對抗小遊戲。它是一個從命令方塊專案轉化而來、由資料驅動、支援多語言與主題包的**很有特色的對戰系統**。
+**冬季（棟記）戰場（Dong's MC Warfare）** 是一個基於《我的世界》Java 版的多人對抗小遊戲。是一個從命令方塊專案轉化而來、由資料驅動、支援多語言與主題包的**很有特色的對戰系統**。
 
 翻譯為*棟記*戰場，是為了紀念為《冬季戰場》開發提供寶貴支援的 Minecraft 超級棟服腐竹**GNOD728**。沒有超級棟服的支援，我們做不出這個小東西。
 當然，我們*號為張楚*也是經過了 GNOD728 本人的允許，也歡迎大家去玩他製作的[冬季戰場：極地潛兵](https://github.com/GNOD728/Dong-s-MC-Warfare-Polardivers)。
@@ -173,7 +173,7 @@
 - **自訂**：從「雪域龍騰」到「極地潛兵」，冬戰要長成什麼樣子，由你決定。
 
 **一句話定義**：
-**在冰原上打一場 15 分鐘的攻防戰，用兵種、飛彈和步話機，寫下自己的戰爭故事。**
+**在冰原上打一場 15 分鐘的攻防戰，用兵種、飛彈和步話機，寫自己的戰爭故事。**
 
 **部分程式碼和介紹由 Deepseek 生成**
 ~~反過來說，剩下的部分就是我們親自寫的~~
@@ -184,7 +184,7 @@
 
 #### 1. 安裝
 - **資料包**：將 `djzc444.zip` 放入存檔的 `datapacks` 資料夾。（如果您使用了我們提供的存檔進行遊玩，可以跳過這一步）
-- **資源包**：將 [賽揚的冬季戰場v1.0.6.zip](https://github.com/CEPT9857/CEPT-s-djzc))放入 `resourcepacks` 資料夾，並在遊戲中載入（**將優先級調到最高**）。
+- **資源包**：將 [賽揚的冬季戰場v1.0.6.zip](https://github.com/CEPT9857/CEPT-s-djzc)放入 `resourcepacks` 資料夾，並在遊戲中載入（**將優先級調到最高**）。
 > 聽說你的網路太卡了下載不到我們的資源包？
 >  沒問題，你可以把*資料包*塞進資源包資料夾，我們往裡面塞了一套備用的檔案！
 > 當然這也只是備用檔案，請下載配套資源包以獲得完整體驗。
@@ -204,8 +204,8 @@
    - T：佔領全部四個戰區（A、B、C、D）即獲勝。
 2. **選擇兵種**：從 8 個兵種中選擇一個。
 3. **點擊「準備」**：等待所有玩家準備，遊戲會自動開始。
-4. **傳送**：在成員用書中開啟「傳送系統」，選擇戰區、發射器或在隊友身邊出發。
-5. **開戰**：使用步話機（G 鍵選單內）傳送指令，配合隊友佔點、啟動發射器、發射飛彈。
+4. **傳送**：在成員用書中開啟「傳送系統」，選擇戰區、啟動器或在隊友身邊出發。
+5. **開戰**：使用步話機（G 鍵選單內）傳送指令，配合隊友佔點、激活啟動器、發射飛彈。
 
 #### 4. 基本操作速記
 - **G 鍵**：主選單（兵種、傳送、步話機、百科）
@@ -230,10 +230,10 @@
   - CT 無法奪回已被 T 完全佔領的點位。
 - **佔點時間**：60 秒。
 
-#### 2. 發射器（C/D 點前置條件）
-- **C 點發射器**（C1、C2、C3）：分別位於南側戰壕碉堡、村莊地道、北部山腰。
-- **D 點發射器**（D1、D2、D3）：分別位於碉堡、燈塔地下室、CT 出生點。
-- **啟動方式**：佔領 B 點後，發射器會高亮；玩家需**旋轉物品展示框約一圈（右鍵 7 次）**。
+#### 2. 啟動器（C/D 點前置條件）
+- **C 點啟動器**（C1、C2、C3）：分別位於南側戰壕地堡、村莊地道、北部山腰。
+- **D 點啟動器**（D1、D2、D3）：分別位於碉堡、燈塔地下室、CT 出生點。
+- **啟動方式**：佔領 B 點後，啟動器會高亮；玩家需**旋轉物品展示框約一圈（右鍵 7 次）**。
 - **全部啟動後**：對應戰區開放佔領。
 - **自動修理**：如果展示框被意外擊毀，系統會自動重新放置。
 
@@ -265,7 +265,7 @@
 - **使用方式**：G 鍵主選單 →「轉到步話機」→ 點擊對應訊息。
 
 #### 6. 傳送系統
-- **傳送點**：包括戰區、發射器、出生點、機場、隊友身邊等。
+- **傳送點**：包括戰區、啟動器、出生點、機場、隊友身邊等。
 - **條件限制**：
   - 只能傳送到己方控制的區域。
   - 地下（Y<40）可隨意傳送（用於配裝處和靶場）。
@@ -278,12 +278,12 @@
   - 開局時重生點自動設為地下配裝處。
   - 遊戲結束時重生點移到隊伍選擇器附近。
   - 腐竹再也不用擔心玩家到處亂跑了！
-- **防破壞**：所有生存模式玩家進入伺服器後自動設為冒險模式，無法破壞方塊。
+- **防破壞**：所有生存模式玩家進入伺服器自動設為冒險模式，無法破壞方塊。
 
 #### 版本規劃
 [這是更新日誌](CHANGELOG.md)
 
-1.0.7 【升火待發】（開發中，預計 2026 年 Q4 發布）
+1.0.7 【升火待發】（正在改進，預計於 2027 年 Q1 發布 1.0.7 Ultimate）
 - [ ] 遷移到 Minecraft 26.3
 - [x] 根據玩家所屬隊伍，自動修改盔甲紋飾顏色和盾牌物品
 - [x] 在程式碼中解耦遊戲地圖，並增加一個新地圖
@@ -303,14 +303,14 @@
 - [x] 加入一些無人裝備
 ……
 
-根據《Minecraft 使用準則》，特此加入免責聲明：冬季戰場非 MINECRAFT 官方產品。未經 MOJANG 或 MICROSOFT 批准，也不與 MOJANG 或 MICROSOFT 關聯。
+根據《Minecraft 使用準則》，特此加入免責聲明：冬季戰場非 MINECRAFT 官方產品。未經 MOJANG 或 MICROSOFT 批准，也不與 MOJANG 或 MICROSOFT 關聯
 
 ## English
 Don't worry, we're saving up token money for translation.
 
 ### I. Project Overview
 
-**Dong's MC Warfare** is a multiplayer combat minigame based on Minecraft Java Edition 1.21.11. Converted from a command-block project, it is data-driven, supports multiple languages and themed resource packs, and is a **distinctive combat system**.
+**Dong's MC Warfare** is a multiplayer combat minigame based on Minecraft Java Edition. Converted from a command-block project, it is data-driven, supports multiple languages and themed resource packs, and is a **distinctive combat system**.
 
 The name was translated as *Dong's MC Warfare* to honor **GNOD728**, the owner of **Super Dong Server**, whose valuable support helped develop the original project. Without Super Dong Server's support, we could not have made this little project.
 Of course, borrowing his name was also used with GNOD728's permission. You are also welcome to try his project, [Dong's MC Warfare: Polardivers](https://github.com/GNOD728/Dong-s-MC-Warfare-Polardivers).
@@ -322,7 +322,7 @@ Of course, borrowing his name was also used with GNOD728's permission. You are a
 - **Free**: We will never charge a cent. If someone asks you to pay for it, you are being scammed.
 - **Fair**: We encourage players to reject cheats and pay-to-win. Every match should be decided by your skill and teamwork.
 - **Open**: We welcome all kinds of suggestions.
-- **Customizable**: From Red Loong to Polar Diver, you decide what Dong's MC Warfare becomes.
+- **Customizable**: From Red Loong to Polardivers, you decide what Dong's MC Warfare becomes.
 
 **In one sentence**:
 **Fight a 15-minute attack-and-defense battle on an ice plain, using classes, missiles, and Walkie-Talkies to write your own war story.**
@@ -336,7 +336,7 @@ Of course, borrowing his name was also used with GNOD728's permission. You are a
 
 #### 1. Installation
 - **Data pack**: Put `djzc444.zip` in the world's `datapacks` folder. (You can skip this step if you are using the world save we provided.)
-- **Resource pack**: Put [CE's MC Warfare v1.0.6.zip](https://github.com/CEPT9857/CEPT-s-djzc)) in the `resourcepacks` folder and load it in-game (**set its priority to the highest**).
+- **Resource pack**: Put [CE's MC Warfare v1.0.6.zip](https://github.com/CEPT9857/CEPT-s-djzc) in the `resourcepacks` folder and load it in-game (**set its priority to the highest**).
 > Heard your internet is too slow to download our resource pack?
 >  No problem—you can put the *data pack* inside the resource pack folder; we included a backup set for that.
 > Of course, this is only a backup; download the matching resource pack for the full experience.
@@ -356,17 +356,17 @@ Of course, borrowing his name was also used with GNOD728's permission. You are a
   - T: capture all four points (A, B, C, and D) to win.
 2. **Choose a class**: select one of the eight classes.
 3. **Click “Ready Up”**: the game starts automatically when all players are ready.
-4. **Teleport**: open the Teleport System in the Member Handbook and choose a point, launcher, or teammate.
-5. **Fight**: use the Walkie-Talkie in the G-key menu to send commands, capture points with your teammates, activate launchers, and fire missiles.
+4. **Teleport**: open the Teleport System in the Member Handbook and choose a point, activator, or teammate.
+5. **Fight**: use the Walkie-Talkie in the G-key menu to send commands, capture points with your teammates, activate activators, and fire missiles.
 
 #### 4. Basic Controls
 - **G**: main menu (classes, teleportation, Walkie-Talkie, and Encyclopedia)
-- **Right-click the Dong's MC Warfare Member's Handbook**: same effect as pressing G
+- **Right-click the Dong's MC Warfare Member Handbook**: same effect as pressing G
 - **Walkie-Talkie commands**: click preset messages in the main menu, such as “Attack the D point!” or “Enemy spotted!”
 - **Fire missiles**: hold a missile, such as an air-to-air missile, and right-click to launch it.
 - **Jamming missiles**: right-click the **jam egg**. Several chickens will appear around you, and the missile will track them.
 
-> ⚠️ Note: Enemy players have **no name above their heads!** Identify players by their armor trim colors (blue for CT / red for T) and their appearance to determine whether they are friend or foe.
+> ⚠️ Note: Enemy players have **no name above their heads!** Identify players by their armor trim colors (CT blue / T red) and their appearance to determine whether they are friend or foe.
 
 ---
 
@@ -382,11 +382,11 @@ Using our first map, **Dong's MC Warfare (dz_djzc)**, as an example:
   - CT cannot recapture a point fully captured by T.
 - **Capture time**: 60 seconds.
 
-#### 2. Launchers (Prerequisites for Points C and D)
-- **C-point launchers** (C1, C2, C3): located in the southern trench bunker, the village tunnel, and the northern hillside.
-- **D-point launchers** (D1, D2, D3): located in the bunker, the lighthouse basement, and the CT spawn point.
-- **Activation**: after point B is captured, the launchers are highlighted. Players must **rotate the item frame approximately one full turn (right-click seven times)**.
-- **After all launchers are activated**: the corresponding point becomes available for capture.
+#### 2. Activators (Prerequisites for Points C and D)
+- **C-point activators** (C1, C2, C3): located in the southern trench bunker, the village tunnel, and the northern hillside.
+- **D-point activators** (D1, D2, D3): located in the bunker, the lighthouse basement, and the CT spawn point.
+- **Activation**: after point B is captured, the activators are highlighted. Players must **rotate the item frame approximately one full turn (right-click seven times)**.
+- **After all activators are activated**: the corresponding point becomes available for capture.
 - **Automatic repair**: if an item frame is accidentally destroyed, the system automatically places it again.
 
 #### 3. Class System
@@ -395,9 +395,9 @@ Using our first map, **Dong's MC Warfare (dz_djzc)**, as an example:
 | **Assault** | Melee (shield, axe, and sword), Trident (shield-breaking trident) | Front-line assault |
 | **Recon** | Sniper (heavy sniper bow), Ranger (speed-boosting spear) | Long-range suppression and harassment |
 | **Support** | Anti-air (vanilla machine gun, vanilla shotgun, and surface-to-air missiles), Gungnir (one-hit-kill trident and surface-to-air missile) | Fire support and assistance |
-| **Aviation** | 3D Maneuver Gear (missiles and lightning spear), Boarder (you know the one; not recommended because it is absolutely wild) | Air superiority and surprise attacks |
+| **Aviator** | 3D Maneuver Gear (missiles and lightning spear), Banzai Soldier (you know the one; not recommended because it is absolutely wild) | Air superiority and surprise attacks |
 
-- **Restrictions**: the Aviation class unlocks after five kills; each player may use the Boarder class only once per match.
+- **Restrictions**: the Aviator class unlocks after five kills; each player may use the Banzai Soldier class only once per match.
 
 #### 4. Missiles and Air Combat
 - **Missile types**:
@@ -413,11 +413,11 @@ Using our first map, **Dong's MC Warfare (dz_djzc)**, as an example:
 #### 5. Walkie-Talkie and Tactical Communication
 - **MK.IV Walkie-Talkie**: a preset command system based on dialogue boxes.
 - **16 commands**: including “Attack the D point,” “Defend the D point,” “Enemy spotted,” and “I’m coming to help.”
-- **Easter egg command**: `Ciallo~(∠・ω< )⌒★` — an easter egg.
+- **Easter egg command**: `Ciallo～(∠・ω< )⌒★` — an easter egg.
 - **How to use**: G-key main menu → “Go to Walkie-Talkie” → click the desired message.
 
 #### 6. Teleport System
-- **Teleport destinations**: points, launchers, spawn points, airfields, teammates, and more.
+- **Teleport destinations**: points, activators, spawn points, airfields, teammates, and more.
 - **Restrictions**:
   - You can only teleport to areas controlled by your team.
   - You can teleport freely underground (Y<40), which is intended for the loadout area and shooting range.
@@ -435,12 +435,12 @@ Using our first map, **Dong's MC Warfare (dz_djzc)**, as an example:
 #### Version Roadmap
 [This is changelog](CHANGELOG.md)
 
-1.0.7 [Fired Up and Ready] (In Development, Expected Q4 2026)
+1.0.7 [Fired Up and Ready] (In Progress, 1.0.7 Ultimate expected in Q1 2027)
 - [ ] Migrate to Minecraft 26.3
 - [x] Automatically update armor trim colors and shield items based on each player's team
 - [x] Decouple the game map from the code and add a new map
 - [x] Add a map boundary detection system to prevent players from getting lost
-- [x] Rebuild the Air Force's **Thunder Spear**
+- [x] Rebuild the Aviator's **Thunder Spear**
 - [x] Performance optimization
 - [x] Minor bug fixes
 - [x] Beginner tutorial

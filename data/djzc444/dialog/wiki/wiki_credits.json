@@ -83,8 +83,25 @@
         {
             "type": "item",
             "description": {
+                "translate": "djzc.dialog.wiki.credits.lemilia",
+                "fallback": "测试：lemilia"
+            },
+            "item": {
+                "id": "player_head",
+                "components": {
+                    "profile": "lemilia",
+                    "custom_name": {
+                        "translate": "djzc.dialog.wiki.credits.lemilia_model",
+                        "fallback": "lemilia的手办"
+                    }
+                }
+            }
+        },
+        {
+            "type": "item",
+            "description": {
                 "translate": "djzc.dialog.wiki.credits.yijiansanlian",
-                "fallback": "兵种测试：yijiansanlian"
+                "fallback": "测试：yijiansanlian"
             },
             "item": {
                 "id": "player_head",
@@ -101,7 +118,7 @@
             "type": "item",
             "description": {
                 "translate": "djzc.dialog.wiki.credits.diaoyulao",
-                "fallback": "兵种设计（三叉戟兵）：diaoyulao"
+                "fallback": "测试：diaoyulao"
             },
             "item": {
                 "id": "player_head",
@@ -112,30 +129,6 @@
                         "fallback": "diaoyulao的手办"
                     }
                 }
-            }
-        },
-        {
-            "type": "item",
-            "description": {
-                "translate": "djzc.dialog.wiki.credits.lemilia",
-                "fallback": "兵种设计（冈格尼尔）：lemilia"
-            },
-            "item": {
-                "id": "player_head",
-                "components": {
-                    "profile": "lemilia",
-                    "custom_name": {
-                        "translate": "djzc.dialog.wiki.credits.lemilia_model",
-                        "fallback": "lemilia的手办"
-                    }
-                }
-            }
-        },
-        {
-            "type": "plain_message",
-            "contents": {
-                "translate": "djzc.dialog.wiki.credits.deepseek",
-                "fallback": "特别鸣谢：Deepseek"
             }
         },
         {
@@ -221,6 +214,99 @@
                         "fallback": "WoefuIList1256的手办"
                     }
                 }
+            }
+        },
+        {
+            "type": "plain_message",
+            "contents": {
+                "translate": "djzc.dialog.wiki.credits.polardivers",
+                "fallback": "-冬季战场-极地潜兵 制作组-",
+                "color": "gray"
+            },
+            "width": 300
+        },
+        {
+            "type": "item",
+            "description": {
+                "translate": "djzc.dialog.wiki.credits.gnod728_pd",
+                "fallback": "组长：GNOD728"
+            },
+            "item": {
+                "id": "player_head",
+                "components": {
+                    "profile": "GNOD728",
+                    "custom_name": {
+                        "translate": "djzc.dialog.wiki.credits.gnod728_model",
+                        "fallback": "GNOD728的手办"
+                    }
+                }
+            }
+        },
+        {
+            "type": "plain_message",
+            "contents": {
+                "translate": "djzc.dialog.wiki.credits.thanks_title",
+                "fallback": "-致谢-",
+                "color": "white"
+            },
+            "width": 300
+        },
+        {
+            "type": "item",
+            "description": {
+                "translate": "djzc.dialog.wiki.credits.yijiansanlian_thanks",
+                "fallback": "兵种测试：yijiansanlian"
+            },
+            "item": {
+                "id": "player_head",
+                "components": {
+                    "profile": "yijiansanlian",
+                    "custom_name": {
+                        "translate": "djzc.dialog.wiki.credits.yijiansanlian_model",
+                        "fallback": "yijiansanlian的手办"
+                    }
+                }
+            }
+        },
+        {
+            "type": "item",
+            "description": {
+                "translate": "djzc.dialog.wiki.credits.diaoyulao_thanks",
+                "fallback": "兵种设计（三叉戟兵）：diaoyulao"
+            },
+            "item": {
+                "id": "player_head",
+                "components": {
+                    "profile": "diaoyulao",
+                    "custom_name": {
+                        "translate": "djzc.dialog.wiki.credits.diaoyulao_model",
+                        "fallback": "diaoyulao的手办"
+                    }
+                }
+            }
+        },
+        {
+            "type": "item",
+            "description": {
+                "translate": "djzc.dialog.wiki.credits.lemilia_thanks",
+                "fallback": "兵种设计（冈格尼尔）：lemilia"
+            },
+            "item": {
+                "id": "player_head",
+                "components": {
+                    "profile": "lemilia",
+                    "custom_name": {
+                        "translate": "djzc.dialog.wiki.credits.lemilia_model",
+                        "fallback": "lemilia的手办"
+                    }
+                }
+            }
+        },
+        {
+            "type": "plain_message",
+            "contents": {
+                "translate": "djzc.dialog.wiki.credits.deepseek",
+                "fallback": "特别鸣谢：Deepseek"
             }
         },
         {

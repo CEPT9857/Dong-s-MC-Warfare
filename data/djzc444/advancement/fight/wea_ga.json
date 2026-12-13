@@ -14,7 +14,7 @@
             "italic": true,
             "with": [
                 {
-                    "translate": "djzc.fishing_rod",
+                    "translate": "djzc.missile_ga",
                     "fallback": "地空导弹发射器",
                     "color": "aqua",
                     "italic": true

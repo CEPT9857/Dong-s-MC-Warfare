@@ -2,10 +2,10 @@ clear @s
 #清理物品，防止出错
 execute as @s run function djzc444:type/suit/suit_ggne
 #发白板盔甲
-function djzc444:weapon/wea_cl
 function djzc444:weapon/trident_ggne
-function djzc666:weapon/missile_ga
+function djzc666:weapon/flame_thrower
 give @s golden_carrot[custom_name={translate:"djzc.type_ggne.golden_carrot",fallback:"孩子，你无敌了"}] 32
+function djzc666:weapon/missile_ga
 advancement grant @s only djzc444:fight/wea_ggne
 
 function djzc444:tag_clear

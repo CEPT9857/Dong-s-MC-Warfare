@@ -1,0 +1,1 @@
+item replace entity @p armor.chest with iron_chestplate[trim={material:"minecraft:quartz",pattern:"minecraft:wild"},equippable={slot:"chest",asset_id:"ffy03:ffy03",equip_sound:"minecraft:item.armor.equip_leather"},enchantments={"djzc444:chemical_protection":2},enchantment_glint_override=false,unbreakable={},custom_name={translate:"djzc.armor_cbrn_chestplate",fallback:"防化服"}]

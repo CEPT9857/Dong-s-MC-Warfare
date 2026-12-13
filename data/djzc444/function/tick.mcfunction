@@ -32,6 +32,10 @@ execute if score debug djzc.option matches 0 as @a[predicate=djzc444:height_unde
 execute if score debug djzc.option matches 1 as @a run function djzc444:game/game_tp_system
 #debug传送系统
 
+execute as @a at @s unless score @s djzc.join matches 0 run function djzc444:game/game_eula
+#通过玩家上线检测，触发EULA
+#但是有限制，服务器重启后的重连不会触发，需要退出再重进才行
+
 execute as @a at @s if score @s djzc.eula matches -1 run function djzc444:option/do_eula
 #EULA后（eula=-1）选择阵营
 
@@ -45,8 +49,8 @@ function djzc444:game/lib_sanlian3
 
 function djzc444:game/lib_boom_marker
 #轰炸指示器
-function djzc444:game/lib_rocket_ltjd
-#雷枪
+
+#雷枪已改为 consume_item 成就触发，不再由 tick 轮询
 
 #function djzc444:game/lib_bzd
 #新版板载弹（制作中）

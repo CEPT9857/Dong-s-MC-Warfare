@@ -14,6 +14,7 @@ give @s lingering_potion[potion_contents={custom_effects:[{id:"instant_damage",a
 function djzc444:weapon/rocket_10
 function djzc666:weapon/missile_aa
 function djzc444:weapon/wea_jam_egg
+give @s tipped_arrow[potion_contents={custom_effects:[{id:"poison",amplifier:5,duration:600},{id:wither,amplifier:5,duration:600}]}] 96
 
 function djzc444:tag_clear
 tag @s add AF

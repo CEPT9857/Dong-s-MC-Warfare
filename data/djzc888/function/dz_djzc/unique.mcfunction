@@ -7,8 +7,7 @@
 #D点：setblock -398 27 -754 minecraft:air
 
 #开局时（A=0，B=0），被flow_begin调用
-#填平dz_djzc D点大坑
-execute if score A djzc.gameflow matches 0 if score B djzc.gameflow matches 0 run fill -467 62 -764 -469 62 -758 netherite_block
+#execute if score A djzc.gameflow matches 0 if score B djzc.gameflow matches 0 run say begin
 
 #C点启动器阶段（B+=1），被flow_a_b调用
 #execute if score B+ djzc.gameflow matches 1 run say B+
@@ -20,8 +19,7 @@ execute if score A djzc.gameflow matches 0 if score B djzc.gameflow matches 0 ru
 #execute if score C+ djzc.gameflow matches 1 if score D123 djzc.gameflow matches 0 run say C+
 
 #D点激活（D123=3），被point/d_starter调用
-#打开D点盖子
-execute if score D123 djzc.gameflow matches 3 run fill -467 62 -764 -469 62 -758 air
+#execute if score D123 djzc.gameflow matches 3 run say D123
 
 #结束阶段（D=2），被flow_end调用
 #execute if score D djzc.gameflow matches 2 run say end

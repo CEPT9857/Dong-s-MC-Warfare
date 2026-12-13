@@ -456,8 +456,8 @@ function djzc444:weapon/book_opbook
 - 主手/副手诡异菌钓竿右键触发，要求 `custom_data.tags` 含 `djzc.rocket.ltjd`
 - `lib_rocket_fire` 执行 `raycast/rocket`，在落点召唤 `ltjd_boom` 标记，再由 `lib_rocket_detonate` 以发射者身份引爆
 - `lib_rocket_boom` 按距离分 16 档，中心 `0.5` 格内 `70` 点，之后每 `0.5` 格递减，`7.5-8.0` 格 `2` 点，伤害类型 `minecraft:explosion`。只显式排除带 `djzc.rocket_caster` 标签的发射者，同队豁免交给 `/damage`
-- 全图可用，不受 `boom_area` 限制，debug 模式不扣耐久
-- 物品 `max_damage=16`，每次发射应用 `djzc444:damage_ltjd`（`set_damage` 常量 `-0.0625`，`add: true`），代码按 `minecraft:damage~{damage:16}` 没收耗尽的雷枪
+- 全图可用，不受 `boom_area` 限制
+- 数量机制：物品为铜锭（`copper_ingot`），带 `max_stack_size=16` 限制每堆叠 16 个，每次发 16 个；带 `consumable` 组件，右键消耗一个由 `consume_item` 成就 `djzc444:tool/rocket_ltjd` 触发发射；已不使用耐久
 - 爆炸特效 `minecraft:campfire_cosy_smoke`，和轨迹粒子同一款
 
 **轰炸指示器**（`lib_boom_marker`）
@@ -519,7 +519,7 @@ function djzc444:weapon/book_opbook
 | `djzc.time`、`djzc.time2`、`djzc.time3` | 对局时钟、常驻时钟和占点计算。`time2` 上另有虚拟玩家 `d_tip`，用于教程占 D 点时的滚动提示计时 | 内部状态 |
 | `djzc.option` | 菜单请求，也存 boost/debug/harmony/missile_mode/track_type 等配置 | 玩家通过 trigger 交请求，配置分值属于内部状态 |
 | `djzc.type` | 兵种选择、启用状态、预设及相关常量 | 内部状态 |
-| `djzc.r_click2`、`djzc.r_click3`、`djzc.r_click4`、`djzc.r_click5`、`djzc.r_click6`、`djzc.r_click7` | 物品使用行为检测 | 内部状态，由 `minecraft.used:*` 准则驱动。`r_click5` 轰炸指示器，`r_click6` 雷枪，`r_click4`（棕色鸡蛋）当前无读写方 |
+| `djzc.r_click2`、`djzc.r_click3`、`djzc.r_click4`、`djzc.r_click5`、`djzc.r_click7` | 物品使用行为检测 | 内部状态，由 `minecraft.used:*` 准则驱动。`r_click5` 轰炸指示器，`r_click4`（棕色鸡蛋）当前无读写方。雷枪已改为 `consume_item` 成就触发，不再使用 `r_click6` |
 | `djzc.prepare`、`djzc.tp`、`djzc.type_choose`、`djzc.ctmsg`、`djzc.tmsg`、`djzc.eula`、`djzc.map` | 玩家输入 trigger | 交互入口，值域见[第 5 节](#5-玩家输入接口trigger) |
 | `djzc.tutorial` | 新手教程阶段 | 普通 dummy。等待态 `1`/`3`/`5`/`7`/`9`，弹窗后偶数 `2`/`4`/`6`/`8`/`10`，按钮 +1 推进；`-1` 主动结束、`-2` 已看过出口结束页。不是玩家 trigger |
 | `djzc.stat_*`、`djzc.count_*`、`djzc.fight*`、`djzc.CT`、`djzc.T`、`djzc.occupy` | 统计数据和对局记录 | 用于统计或展示，写入规则见[7.6](#76-统计与其他系统) |
@@ -595,7 +595,6 @@ function djzc444:weapon/book_opbook
 | `djzc444:jump_sneak` | 同时按跳跃和潜行，用于垂直机动 |
 | `djzc444:select_fly` | 主手/副手物品带 `fly` 标签 |
 | `djzc444:select_msg` / `select_userbook` / `select_opbook` | 成书物品标签检测 |
-| `djzc444:select_rocket_ltjd` | 物品带 `djzc.rocket.ltjd` 标签，用于雷枪 |
 | `djzc444:select_carrot_on_a_stick` | 手持胡萝卜钓竿，现在由计分板路径替代，谓词留着 |
 | `djzc444:move_0` | 玩家移动速度为 0 |
 | `djzc666:missile_locked` | 导弹锁定状态（发光效果等级 5） |
@@ -603,7 +602,7 @@ function djzc444:weapon/book_opbook
 ### 8.6 伤害类型、物品修饰器与附魔
 
 - 伤害类型 `djzc444:missile`（导弹）、`djzc444:mine`（地雷）、`minecraft:explosion`（轰炸指示器、雷枪）。
-- 物品修饰器 `djzc444:damage_half`（`set_damage` 常量 `-0.5`，轰炸指示器）、`djzc444:damage_ltjd`（`-0.0625`，雷枪）。
+- 物品修饰器 `djzc444:damage_half`（`set_damage` 常量 `-0.5`，轰炸指示器）。雷枪已改数量机制，不再有耐久修饰器。
 - 附魔 `djzc444:burstshot`（爆炸开火），最高 1 级，加弩的弹射物数量和散布，与 `#minecraft:exclusive_set/crossbow` 互斥。
 
 ### 8.7 成就
@@ -765,7 +764,7 @@ sleep 模式的结果要等若干 tick，后续逻辑写在 `djzc555:raycast/int
 - [ ] 在目标 Minecraft 版本里验传送、兵种限制、地图切换和管理菜单权限
 
 ### 12.1 不是BUG/已修复的部分
-- [x]  `djzc444:damage_half` / `damage_ltjd` 的 `set_damage` 负值方向，`lib_boom_marker` / `lib_rocket_ltjd` 按扣耐久用（看起来很奇怪，但是，这是有用的）
+- [x]  `djzc444:damage_half` 的 `set_damage` 负值方向，`lib_boom_marker` 按扣耐久用（看起来很奇怪，但是，这是有用的）。雷枪已改数量机制，不再适用
 - [x]  `pack.mcmeta` 声明的数据包格式范围是 `94.1` 到 `101.1`，实际能不能跑还得在目标 Minecraft 版本里验。（其实就是能跑）
 - [x] 给管理菜单 `djzc.option=17` 补 OP 校验（启动的管理页面中的所有操作都需要OP权限）
 - [x] sleep 模式多条射线并存的结果隔离，marker 副本加 `ray_keep` 分槽，`on_result` 改成带参数的宏调用

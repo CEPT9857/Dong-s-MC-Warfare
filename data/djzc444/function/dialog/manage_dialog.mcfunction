@@ -34,7 +34,9 @@ execute store result storage djzc:type_manage bzb int 1 run scoreboard players g
 execute if score bzb djzc.type matches 0 run data modify storage djzc:type_manage bzb_color set value "red"
 execute if score bzb djzc.type matches 1 run data modify storage djzc:type_manage bzb_color set value "green"
 #板载兵的参数
-
+#传入两个数值滑块的初始分数
+execute store result storage djzc:type_manage bzb_limit_ini int 1 run scoreboard players get 板载兵 djzc.type
+execute store result storage djzc:type_manage hkb_limit_ini int 1 run scoreboard players get 航空兵 djzc.type
 
 #处理布尔值控件是否初始勾选
 # 近战兵
@@ -91,7 +93,7 @@ execute if score preset djzc.type matches 8 run data modify storage djzc:type_ma
 data modify storage djzc:type_manage template_preset set value 'function djzc444:type/manage/preset$(preset)'
 #动态指令模板作为参数，传入对话框中
 
-data modify storage djzc:type_manage template_confirm set value 'function djzc444:type/manage/main {type_jzb: $(type_jzb),type_jjs: $(type_jjs),type_fkb: $(type_fkb),type_ltjd: $(type_ltjd),type_scj: $(type_scj),type_yqb: $(type_yqb),type_ggne: $(type_ggne),type_bzb: $(type_bzb)}'
+data modify storage djzc:type_manage template_confirm set value 'function djzc444:type/manage/main {type_jzb: $(type_jzb),type_jjs: $(type_jjs),type_fkb: $(type_fkb),type_ltjd: $(type_ltjd),type_scj: $(type_scj),type_yqb: $(type_yqb),type_ggne: $(type_ggne),type_bzb: $(type_bzb),type_bzb_limit: $(type_bzb_limit),type_hkb_limit: $(type_hkb_limit)}'
 #动态指令模板作为参数，传入对话框中
 
 #为对话框塞入参数

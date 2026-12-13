@@ -15,6 +15,13 @@ function djzc444:game/game_starter_nodisplay with storage djzc:map d2
 function djzc444:game/game_starter_nodisplay with storage djzc:map d3
 #重置启动器盔甲架状态，防止BUG
 
+bossbar set djzc_point:a visible false
+bossbar set djzc_point:b visible false
+bossbar set djzc_point:c visible false
+bossbar set djzc_point:d visible false
+bossbar set djzc_game:time visible false
+#关闭bossbar，防止BUG
+
 #抹除工具类成就
 advancement revoke @a from djzc444:tool/root
 

@@ -1,0 +1,27 @@
+{
+  "criteria": {
+    "fire": {
+      "trigger": "minecraft:using_item",
+      "conditions": {
+        "item": {
+          "items": "minecraft:charcoal",
+          "predicates": {
+            "custom_data": {
+              "tags": [
+                "djzc666.flame_thrower"
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "djzc666:game/lib_flame_fire"
+  },
+  "requirements": [
+    [
+      "fire"
+    ]
+  ]
+}

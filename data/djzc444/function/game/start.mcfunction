@@ -71,6 +71,9 @@ function djzc444:game/game_starter_nodisplay with storage djzc:map d2
 function djzc444:game/game_starter_nodisplay with storage djzc:map d3
 #重置启动器盔甲架状态
 
+advancement revoke @a only djzc444:tool/hkb
+#重置航空兵成就
+
 scoreboard objectives setdisplay list djzc.count_kill
 #将击杀数显示在玩家列表中
 

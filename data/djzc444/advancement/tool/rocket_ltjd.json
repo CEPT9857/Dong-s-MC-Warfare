@@ -1,0 +1,28 @@
+{
+    "parent": "djzc444:tool/root",
+    "criteria": {
+        "basic": {
+            "trigger": "minecraft:consume_item",
+            "conditions": {
+                "item": {
+                    "items": [
+                        "copper_ingot"
+                    ],
+                    "predicates": {
+                        "custom_data": {
+                            "tags": [
+                                "djzc.rocket.ltjd"
+                            ]
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "rewards": {
+        "function": "djzc444:game/lib_rocket_single"
+    },
+    "requirements": [
+        ["basic"]
+    ]
+}

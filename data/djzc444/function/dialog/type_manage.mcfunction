@@ -276,8 +276,69 @@ $dialog show @s \
         }\
             ],\
             "initial": $(bzb_ini) \
+        },\
+        {\
+            "key": "type_bzb_limit",\
+            "type": "number_range",\
+            "label": {\
+            "translate": "djzc.dialog.type_manage.bzb_limit",\
+            "fallback": "%1$s次数限制",\
+            "with": [\
+                {\
+                "translate": "djzc.type_bzb",\
+                "fallback": "板载兵"\
+                }\
+            ],\
+            "hover_event": {\
+                "action": "show_text",\
+                "value": {\
+                "translate": "djzc.dialog.type_manage.bzb_limit.desc",\
+                "fallback": "调整%1$s在一局中的可用次数",\
+                "with": [\
+                    {\
+                    "translate": "djzc.type_bzb",\
+                    "fallback": "板载兵"\
+                    }\
+                ]\
+                }\
+            }\
+            },\
+            "start": 0,\
+            "end": 20,\
+            "step": 1,\
+            "initial": $(bzb_limit_ini) \
+        },\
+        {\
+            "key": "type_hkb_limit",\
+            "type": "number_range",\
+            "label": {\
+            "translate": "djzc.dialog.type_manage.hkb_limit",\
+            "fallback": "%1$s所需的最低击杀数",\
+            "with": [\
+                {\
+                "translate": "djzc.type_hkb",\
+                "fallback": "航空兵"\
+                }\
+            ],\
+            "hover_event": {\
+                "action": "show_text",\
+                "value": {\
+                "translate": "djzc.dialog.type_manage.hkb_limit.desc",\
+                "fallback": "调整%1$s所需的最低击杀数",\
+                "with": [\
+                    {\
+                    "translate": "djzc.type_hkb",\
+                    "fallback": "航空兵"\
+                    }\
+                ]\
+                }\
+            }\
+            },\
+            "start": 0,\
+            "end": 20,\
+            "step": 1,\
+            "initial": $(hkb_limit_ini) \
         }\
-        \
     ],\
     "columns": 4,\
     "actions": [\
