@@ -1,0 +1,61 @@
+{
+  "anvil_cost": 2,
+  "description": {
+    "translate": "enchantment.djzc.recoil",
+    "fallback": "后坐力"
+  },
+  "effects": {
+    "minecraft:projectile_spawned": [
+      {
+        "effect": {
+          "type": "minecraft:run_function",
+          "function": "djzc444:game/lib_recoil_mark"
+        }
+      }
+    ],
+    "minecraft:tick": [
+      {
+        "effect": {
+          "type": "minecraft:all_of",
+          "effects": [
+            {
+              "type": "minecraft:apply_impulse",
+              "coordinate_scale": [1.0, 0.0, 1.0],
+              "direction": [0.0, 0.0, -1.0],
+              "magnitude": {
+                "type": "minecraft:linear",
+                "base": 0.4,
+                "per_level_above_first": 0.4
+              }
+            },
+            {
+              "type": "minecraft:run_function",
+              "function": "djzc444:game/lib_recoil_clear"
+            }
+          ]
+        },
+        "requirements": {
+          "condition": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "nbt": "{Tags:[\"djzc.recoil_fire\"]}"
+          }
+        }
+      }
+    ]
+  },
+  "max_cost": {
+    "base": 45,
+    "per_level_above_first": 9
+  },
+  "max_level": 3,
+  "min_cost": {
+    "base": 15,
+    "per_level_above_first": 9
+  },
+  "slots": [
+    "mainhand"
+  ],
+  "supported_items": "#minecraft:enchantable/crossbow",
+  "weight": 2
+}

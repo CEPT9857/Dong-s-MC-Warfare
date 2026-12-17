@@ -14,8 +14,8 @@
             "italic": true,
             "with": [
                 {
-                    "translate": "djzc.missile_aa",
-                    "fallback": "空空导弹",
+                    "translate": "djzc.missile_ag",
+                    "fallback": "空地导弹",
                     "color": "aqua",
                     "italic": true
                 }

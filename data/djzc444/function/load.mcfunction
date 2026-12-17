@@ -83,6 +83,7 @@ scoreboard objectives add djzc.r_click2 minecraft.used:minecraft.egg "r_click_eg
 scoreboard objectives add djzc.r_click3 minecraft.used:minecraft.blue_egg "r_click_blue_egg"
 scoreboard objectives add djzc.r_click4 minecraft.used:minecraft.brown_egg "r_click_brown_egg"
 scoreboard objectives add djzc.r_click5 minecraft.used:minecraft.carrot_on_a_stick "r_click_carrot_on_a_stick"
+scoreboard objectives add djzc.r_click6 minecraft.used:minecraft.warped_fungus_on_a_stick "r_click_warped_fungus_on_a_stick"
 scoreboard objectives add djzc.r_click7 minecraft.used:minecraft.written_book "r_click_written_book"
 #行为检测类计分板
 
@@ -90,6 +91,8 @@ scoreboard objectives add djzc444.armor_team dummy
 #护甲纹饰同步状态：1=CT，2=T，没分数=还没同步
 scoreboard objectives add djzc444.armor_slot dummy
 #护甲同步遍历槽位的临时计数
+scoreboard objectives add djzc444.cbrn_slot dummy
+#化学防护面具遍历槽位的临时计数
 
 scoreboard objectives add djzc.map trigger
 #注入地图参数
@@ -152,8 +155,6 @@ team join starter @e[tag=d3]
 
 function djzc444:advancement/detection
 #成就检测
-
-#欢迎界面改由 tick 的上线检测触发（djzc.join != 0），不再在 load 时无条件执行
 
 execute unless score initialize djzc.option matches 1 run function djzc444:initialize
 #首次启动时，执行初始化

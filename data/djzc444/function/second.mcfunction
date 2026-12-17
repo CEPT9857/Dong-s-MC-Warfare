@@ -1,6 +1,6 @@
 #每秒执行一次的命令
-kill @e[type=minecraft:item]
-#清理掉落物
+kill @e[type=minecraft:item,tag=]
+#清理没有tag的掉落物，兼顾防止互换装备的游戏机制和数据包开发的客观需要
 
 #把时间塞进命令存储，在对话框里可以调用
 execute store result storage djzc:game minute int 1 run scoreboard players get 分 djzc.time
@@ -17,6 +17,10 @@ execute as @a run function djzc444:points/airport_x with storage djzc:map airpor
 function djzc444:game/lib_armor_sync
 #护甲纹饰按队伍同步，每秒兜底一次
 #换队 / 发装备 / 切和谐模式时会主动请求一次，这里防的是漏调和手动给的白板
+
+#化学防护：按“非头部”规则兜底，头槽以外的面具每秒统一回单独模型
+#头槽由 _mask/_full 用 item replace 管，item modify 刷不动身上正在穿的渲染
+execute as @a run function djzc444:game/lib_chemical_protection_mask_items
 
 #自动修复展示框
 function djzc444:game/lib_item_frame_fix with storage djzc:map c1

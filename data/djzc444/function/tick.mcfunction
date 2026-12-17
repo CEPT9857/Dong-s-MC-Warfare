@@ -64,6 +64,10 @@ function djzc444:game/lib_swarm_drones
 function djzc444:game/lib_jam_egg
 #干扰弹
 
+#化学防护面具：按“非头部”规则，掉在地上的 item 实体也立刻改回单独模型
+#每秒的 kill @e[type=item] 会清掉落物，所以这里必须每 tick 扫一次
+execute as @e[type=minecraft:item] if items entity @s contents minecraft:paper[enchantments~[{enchantments:"djzc444:chemical_protection",levels:{min:1}}]] run item modify entity @s contents djzc444:cbrn_mask_standalone
+
 function djzc444:game/death_scoreboard
 #阵亡计分板
 

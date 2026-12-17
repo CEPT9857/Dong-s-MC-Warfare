@@ -1,7 +1,7 @@
 #经典款冈格尼尔兵，留给活动模式和怀旧模式使用
 clear @s
 #清理物品，防止出错
-execute as @s run function djzc444:type/suit/suit_ggne
+execute as @s run function djzc444:type/suit/suit_ggne_classic
 #发白板盔甲
 function djzc444:weapon/wea_cl
 function djzc444:weapon/trident_ggne

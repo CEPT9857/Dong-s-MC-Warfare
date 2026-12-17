@@ -1,5 +1,6 @@
 #防化服去除debuff机制
-execute unless items entity @s armor.head *[enchantments~[{enchantments:"djzc444:chemical_protection",levels:{min:1}}]] run return fail
+#头部没有化学保护（含头槽为空、被换成别的头盔）：走“面具已离开头槽”分支
+execute unless items entity @s armor.head *[enchantments~[{enchantments:"djzc444:chemical_protection",levels:{min:1}}]] run return run function djzc444:game/lib_chemical_protection_headless
 #如果头部有防毒面具，清除吸入性/刺激性debuff
 effect clear @s minecraft:nausea
 effect clear @s minecraft:blindness

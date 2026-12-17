@@ -7,7 +7,13 @@
 execute unless score @s djzc555.ray_type matches 1 unless block ~ ~ ~ #minecraft:replaceable run return run function djzc555:raycast/internal/hit
 
 #实体检测（类型1和2）：排除射线标记自身和施法者
-execute unless score @s djzc555.ray_type matches 0 at @s if entity @e[tag=!djzc555.ray_marker,tag=!djzc555.ray_caster,distance=..0.3,limit=1] run return run function djzc555:raycast/internal/hit
+#distance算的是实体脚部坐标，射线在视线高度飞，直接查脚部永远差一个身高，水平射击打不中
+#普通体型：检测点下移1.2格再查0.7格内的实体脚部，覆盖站立生物的身高落差
+#大型体型（末影龙/恶魂/监守者等）：单点够不到远离脚部的部位，交给check_large分层采样
+#命中先把目标UUID写进marker的data.hit_entity，hit直接读，避免第二次选择擦边挑错实体
+execute unless score @s djzc555.ray_type matches 0 at @s positioned ~ ~-1.2 ~ if entity @e[tag=!djzc555.ray_marker,tag=!djzc555.ray_caster,type=!#djzc555:big_target,distance=..0.7,limit=1,sort=nearest] run data modify entity @s data.hit_entity set from entity @e[tag=!djzc555.ray_marker,tag=!djzc555.ray_caster,type=!#djzc555:big_target,distance=..0.7,limit=1,sort=nearest] UUID
+execute unless score @s djzc555.ray_type matches 0 at @s run function djzc555:raycast/internal/check_large
+execute unless score @s djzc555.ray_type matches 0 if data entity @s data.hit_entity run return run function djzc555:raycast/internal/hit
 
 #未命中：递增步数
 scoreboard players add @s djzc555.ray_dist 1

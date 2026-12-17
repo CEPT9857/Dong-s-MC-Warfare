@@ -5,6 +5,7 @@ execute as @s run function djzc444:type/suit/suit_ggne
 function djzc444:weapon/trident_ggne
 function djzc666:weapon/flame_thrower
 give @s golden_carrot[custom_name={translate:"djzc.type_ggne.golden_carrot",fallback:"孩子，你无敌了"}] 32
+give @s splash_potion[potion_contents={potion:turtle_master}]
 function djzc666:weapon/missile_ga
 advancement grant @s only djzc444:fight/wea_ggne
 

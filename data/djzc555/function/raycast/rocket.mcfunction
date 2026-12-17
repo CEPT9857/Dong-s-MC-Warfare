@@ -12,8 +12,8 @@
 #  djzc555.ray_particle 固定 1 = 开启轨迹
 #  轨迹粒子本体由本入口写入 storage djzc555:raycast particle
 
-#设置射线类型为方块检测
-scoreboard players set @s djzc555.ray_type 0
+#设置射线类型为方块+实体检测
+scoreboard players set @s djzc555.ray_type 2
 
 #步长设为10（=1.0格/步），与轰炸指示器 tp ^ ^ ^1 行为一致
 scoreboard players set @s djzc555.ray_step 10

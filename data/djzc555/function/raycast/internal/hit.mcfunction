@@ -15,11 +15,11 @@ execute store result storage djzc555:raycast result.distance double 0.1 run scor
 execute store result storage djzc555:raycast result.steps int 1 run scoreboard players get @s djzc555.ray_dist
 execute store result storage djzc555:raycast result.uid int 1 run scoreboard players get @s djzc555.ray_uid
 
-#如果是实体检测，记录命中的实体UUID
-execute if score @s djzc555.ray_type matches 1.. at @s run data modify storage djzc555:raycast result.entity set from entity @e[tag=!djzc555.ray_marker,tag=!djzc555.ray_caster,distance=..0.5,limit=1,sort=nearest] UUID
+#实体命中：UUID由check判定时写进marker的data.hit_entity，这里直接读，不再二次选择
+execute if score @s djzc555.ray_type matches 1.. if data entity @s data.hit_entity run data modify storage djzc555:raycast result.entity set from entity @s data.hit_entity
 
-#获取命中方块的方块状态
-execute if score @s djzc555.ray_type matches 0 run data modify storage djzc555:raycast result.block set from block ~ ~ ~
+#方块命中：type=0，或type=2但没命中实体时才写方块状态
+execute unless score @s djzc555.ray_type matches 1 unless data entity @s data.hit_entity run data modify storage djzc555:raycast result.block set from block ~ ~ ~
 
 #把结果复制进本条射线自己的 NBT，回调读副本，不受后续射线覆盖影响
 data modify entity @s data.result set from storage djzc555:raycast result

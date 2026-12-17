@@ -8,8 +8,8 @@
 | --- | --- |
 | 数据包 | 冬季战场（Dong's MC Warfare） |
 | 当前文档对象 | 工作区当前代码 |
-| 版本名 | `1.0.7-【升火待发】-RC3 for 1.21.11`（RC2 已提交，RC3 为当前工作区改动） |
-| Git HEAD | `2ac1071`（`1.0.7-【升火待发】-RC2 for 1.21.11`）；此后为未提交的工作区改动 |
+| 版本名 | `1.0.7.1-1213`（by CE_PT / GNOD728 / Wuyue 等，含防化装备与 djzc666 喷火器） |
+| Git HEAD | `939df7c`（`### 1.0.7.1-1213-...`）|
 | Minecraft 版本 | Java 版 1.21.11 |
 | 数据包格式 | `min_format` `94.1`，`max_format` `101.1` |
 | 主要命名空间 | `djzc444` |
@@ -46,11 +46,11 @@ datapacks/djzc444/
     │   │   ├── fight/             可见战绩与武器成就，root 在加载和开局时发
     │   │   ├── intro/             增益介绍成就
     │   │   └── tool/              隐藏工具成就，航空兵解锁、刺雷
-    │   ├── damage_type/           missile / mine 伤害类型
+    │   ├── damage_type/           missile / mine / flame 伤害类型
     │   ├── dialog/
     │   │   ├── *.json             静态对话框（协议、阵营、步话机、统计、管理用书等）
     │   │   └── wiki/              百科全书页面，含两张地图的分页
-    │   ├── enchantment/           burstshot 附魔
+    │   ├── enchantment/           burstshot、chemical_protection、ggne_impact、recoil 附魔
     │   ├── item_modifier/         轰炸/雷枪耐久，以及护甲纹饰同步的修饰器
     │   ├── predicate/             位置、装备、按键、状态谓词
     │   └── function/
@@ -60,7 +60,7 @@ datapacks/djzc444/
     │       ├── buff/              增益效果与清理
     │       ├── ctmsg/ tmsg/       两阵营步话机消息处理
     │       ├── dialog/            动态对话框宏函数，从 storage 读参数
-    │       ├── game/              对局流程、时钟、输入分发、战斗、支援、护甲同步和空战曲 `music_af`
+    │       ├── game/              对局流程、时钟、输入分发、战斗、支援、护甲同步、化学防护和空战曲 `music_af`
     │       ├── option/            管理选项、阵营、统计、测试工具
     │       ├── points/            A-D 战区、启动器、机场
     │       ├── support/           手动支援工具函数，没接进主 tick
@@ -91,10 +91,10 @@ datapacks/djzc444/
     │               ├── consume_result.mcfunction 按 uid 取出并删除结果槽
     │               ├── tick_one.mcfunction 单条异步射线的每 tick 计时器
     │               └── on_result.mcfunction 结果回调挂钩，参数是本条结果副本
-    ├── djzc666/                   导弹武器、制导、近炸引信、扫描与配置
-    │   ├── advancement/tool/      隐藏发射/扫描触发器
+    ├── djzc666/                   导弹武器、制导、近炸引信、扫描、配置与喷火器
+    │   ├── advancement/tool/      隐藏发射/扫描/喷火触发器
     │   ├── predicate/             导弹锁定状态
-    │   └── function/              game/ 导弹逻辑，option/ 模式开关，weapon/ 发放
+    │   └── function/              game/ 导弹与喷火器逻辑（lib_*），option/ 模式开关，weapon/ 发放
     ├── djzc777/                   新手教程
     │   ├── dialog/tutorial/       教程主页、实境提示、成员用书说明、结束页
     │   └── function/tutorial/     `start`、`end`、`advance`、`d_wait`（占 D 点时的滚动提示），以及 `option.mcfunction` + `option/` 按钮子函数
@@ -113,7 +113,7 @@ datapacks/djzc444/
 | --- | --- |
 | `djzc444` | 主数据包，流程、占点、兵种、传送、对话框、武器、统计 |
 | `djzc555` | 射线检测。`game/lib_boom_single` 调 `raycast/ground`，`game/lib_rocket_fire` 调 `raycast/rocket`，`raycast/spawn_at_result` 生成落点标记 |
-| `djzc666` | 导弹武器、制导、近炸引信、扫描和配置。机场、兵种、管理菜单会调它的函数 |
+| `djzc666` | 导弹武器、制导、近炸引信、扫描和配置，以及喷火器系统。机场、兵种、管理菜单会调它的函数；喷火器由 `weapon/flame_thrower` 发放，逻辑走隐藏成就 `djzc666:tool/flame_thrower` |
 | `djzc777` | 新手教程，主页 `tutorial/root` 由暂停菜单或各入口直接打开，`tutorial/start` 和 `tutorial/end` 控制实境教程 |
 | `djzc888` | 地图系统，`map_swich` 按 `djzc.map` 选 `dz_djzc` 或 `jc_basic`，地图 `main.mcfunction` 把战区、启动器、机场和传送点写进 `storage djzc:map` |
 
@@ -426,6 +426,28 @@ function djzc444:weapon/book_opbook
 - 伤害，`lib_missile_damage` 对 `AA` 造成 `84` 点、半径 `5` 格，对 `AG` 造成 `46` 点、半径 `5` 格。`GF_AA` 导弹同时带 `AA` 标签，吃 `84` 点那档。
 - 敌导弹告警在 `djzc.time2` 的 `刻=20` 和 `刻=10` 执行，每 0.5 秒一次，给 `100` 格内的敌方空军/地面单位显示「敌导弹」。
 
+**喷火器**（`game/lib_flame_*`）
+
+本体是木炭，`custom_data.tags` 挂 `djzc666.flame_thrower`。`consumable` 的 `consume_seconds` 写到 3600 秒，长按就一直算「使用中」，正常打一局根本走不到消耗那一步，等于无限火力。发放交给 `weapon/flame_thrower`，现在由冈格尼尔兵种 `type_ggne` 调用，替掉了原来的刺雷；刺雷挪去 `type_ggne_classic`，留给活动和怀旧局。
+
+触发靠隐藏成就。`minecraft:using_item` 每 tick 对正在用的物品触发一次，`rewards` 指向 `game/lib_flame_fire`，函数第一行就 `advancement revoke`，下一 tick 重新触发。松手自然停，不用额外判断。
+
+扫射分两层。`lib_flame_sweep` 只做调度，自己不带宏：算出 `d = #seg × 0.5` 塞进 `storage djzc666:flame`，然后 `execute store result score #go ... run function game/lib_flame_step with storage`。`step` 返回 `1` 就继续，返回 `0` 说明撞墙了，`sweep` 看 `#go` 决定要不要递归。`$(d)` 这种宏只能靠 `with storage` 带进函数，调度和执行必须拆开。之前偷懒合并过一次，宏上下文丢了，几十条命令一条都没跑，火喷不出来。
+
+遮挡每 0.5 格查一次。`unless block ~ ~ ~ #minecraft:replaceable` 成立就 `return 0`，墙后不再生成。步进不能图省事用 1 格，1 格厚的墙正好从两个采样点中间漏过去，看起来就是穿墙。
+
+粒子是 `particle minecraft:flame ^ ^ ^ 0 0 0 0 1 force`。delta 三个 0 是有意的，粒子不随机偏，全落在视线上，连起来一根笔直火柱，不是锥形散开。
+
+命中范围是段位置 2.2 格内的实体。`flame_caster_<uid>` 排掉自己，`flame_hit` 排掉本 tick 已经结算过的。近的段先判，同一个目标一 tick 只挨一次。
+
+伤害 `damage @s 15 djzc444:flame by @e[tag=flame_caster_<uid>,limit=1]`，接 `data merge entity @s {Fire:60s}` 点三秒。`djzc444:flame` 在 `data/minecraft/tags/damage_type/` 中挂了 `#is_fire`、`#bypasses_cooldown`（每 tick 都吃满，不被受击免疫吞掉）、`#no_knockback`、`#bypasses_shield`、`#panic_environmental_causes`、`#burns_armor_stands`、`#ignites_armor_stands`。`by` 把击杀记到喷火者头上，死亡消息因此走 `.item` 变体显示手中「喷火器」。`Fire` 是 short，写成 `60` 会因类型对不上静默失败，火根本不烧。
+
+同队豁免读 `caster_team`，施法者没队伍就存空串，`burn` 里先用 `unless data storage djzc666:flame {caster_team:""}` 拦一道。不能顺手写 `@s[team=]`，那个选择器是「不在任何队伍」，会把所有无队伍生物都算成同队，普通怪一只都打不到。
+
+多人靠 `#uid djzc666.flame_uid` 递增，一人一个 `flame_caster_<uid>`，各排各的。`flame_hit` 是全局的，每 tick 开头清空，两个人喷同一个目标就各结算一次，本来也该这样。
+
+音效照抄 `lib_fly`，一行 `execute at @s run playsound entity.creeper.primed`，每 tick 一次。
+
 ### 7.4 射线检测、雷枪与轰炸指示器（`djzc555` / `djzc444:game/lib_*`）
 
 射线检测有两种跑法。`ray_sleep=0` 是老样子，单 tick 同步递归 `start` → `step` → `check` → `step`，调用完同一 tick 就能读 `storage djzc555:raycast result`。`ray_sleep=N` 会把递归拆开，`check` 在每步末尾 `return 0`，`djzc555:tick` 每 tick 按 `ray_timer` 推进一步，轨迹看得见。sleep 模式下结果延迟产生，后续逻辑挂到 `internal/on_result`，别在调用后立刻读 storage。
@@ -448,6 +470,8 @@ function djzc444:weapon/book_opbook
 计分板参数，`djzc555.ray_dist` 步数、`ray_max` 最大步数、`ray_type`（`0` 方块、`1` 实体、`2` 两者）、`ray_step`（值 ×0.1 = 格数）、`ray_particle`、`ray_sleep`、`ray_timer`、`ray_uid`、`ray_keep`。
 
 结果字段有 `hit`、`x` / `y` / `z`、`distance`、`steps`、`uid`；实体检测额外写 `entity` UUID，方块检测写 `block` 状态。`result` 还是全局单例，即时调用方读完就用。每条射线结束时会另存一份到 marker 的 `data.result`，`on_result` 用宏拿到自己那份，不受后来者覆盖。需要跨 tick 或事后查询时把 `ray_keep` 设 `1`，结果按 uid 写进 `storage djzc555:raycast results.u<N>`，用 `internal/consume_result` 取走并删除。默认不存槽，免得即时调用把槽堆起来。
+
+实体命中判定不能直接量到实体脚部的距离。实体选择器的 `distance` 算的是脚部坐标，射线却在眼高飞，水平射击时两者差一个身高，`distance=..0.3` 这种阈值永远不成立。普通体型是先把检测点下移 1.2 格，再查 0.7 格内的实体脚部，覆盖站立生物的身高落差。大型目标（末影龙、恶魂、监守者、凋灵等）身体高度远超一个采样点，由 `internal/check_large` 按体型分三档处理：`#djzc555:tall_target` 是窄体（监守者、铁傀儡、凋灵、劫掠兽、骆驼、远古守卫者），两层检测点下移 1.2 / 2.4 格、半径 0.9 / 1.5 格；`#djzc555:wide_target` 是宽体（恶魂、快乐恶魂、巨人），检测点下移 2.5 格、半径 3.2 格；末影龙用三个半径 8 格的球分别压在下移 0 / 4 / 8 格处，近似它 16 格宽 8 格高的碰撞箱。`#djzc555:big_target` 是以上三者的总表，普通体型的检测用 `type=!#djzc555:big_target` 把它们排掉。函数开头先粗筛 12 格内有没有大型目标，没有就直接返回，普通射线不会为此多扫实体。要覆盖新的巨型生物，往 `data/djzc555/tags/entity_type/` 下对应的标签里加类型即可。`check` 圈到实体后先把目标 UUID 写进 marker 的 `data.hit_entity`，`hit` 直接读这份 UUID，不再用第二次选择器去挑，避免擦边时挑错人。所以 `result.entity` 只在真命中实体时出现：`ray_type=2` 命中方块时不写 `entity`，命中实体时不写 `block`。
 
 方块判定用 `#minecraft:replaceable`。仓库里另有一份 `data/minecraft/tags/block/raycast.json`（空气、可替换方块、旗帜、按钮、营火、蜡烛、藤蔓、门、铁轨、告示牌、火把等），现在没接线，属于遗留配置。
 
@@ -476,6 +500,26 @@ function djzc444:weapon/book_opbook
 **无人机**，`djzc.r_click3`（蓝色鸡蛋）触发 `lib_allay_drone`，生成带 `drone` / `AF` 标签的悦灵，侦察 32 格内敌人并让他们发光，200 tick 后自爆。
 
 **新星 / 三连发 / 垂直机动**分别由 `lib_nova`、`lib_sanlian3`、`lib_fly` 处理，后两个依赖 `select_fly`、`jump_sneak` 谓词和对应物品标签。
+
+**化学防护**（`lib_chemical_protection*`，由 `chemical_protection` 附魔的 tick 效果调用）
+
+头部没这个附魔（包括头槽为空、被换成别的头盔）就走 `lib_chemical_protection_headless`：如果 `djzc.cbrn_model` 还记着 `1`/`2`，说明这一 tick 面具刚离开头槽，先调 `lib_chemical_protection_mask_items` 把玩家身上（头槽以外）的面具统一改回单独模型，再 `scoreboard players reset` 掉状态并 `return fail`。不清状态的话，摘掉面具后分数会卡在旧值，下次同步会误判“状态没变”而跳过重建。
+
+面具先清四种，`nausea`、`blindness`、`darkness`、`mining_fatigue`，都是吸入或刺激类的。只戴面具就到这儿为止。
+
+接着同步头盔模型。`djzc.cbrn_model` 记状态，`1` 是单独面具，`2` 是面具加头罩一体，只有状态变了才 `item replace` 重建一次。改 `item_model` 组件不刷新身上正在穿的渲染，必须换成新物品才会重新挂模型。`type/armor/armor_cbrn_helmet` 自己写入单独面具后也会把状态置 `1`，否则 `suit_ggne` 紧接着调 `_full` 时旧状态若仍是 `2` 就会跳过重建，整套穿齐却停在单独面具。
+
+`lib_chemical_protection_mask_items` 自己遍历 `container.0..35`、主手、副手、光标、合成格，**跳过所有 armor 槽**，过滤 `paper[...chemical_protection...]`，用 `item_modifier/cbrn_mask_standalone` 把面具改回单独模型。触发有两处：面具刚离开头槽时在 `_headless` 里立刻跑一次，`second.mcfunction` 每秒再对 `@a` 兜底一次。掉在地上的 item 实体由 `tick.mcfunction` 每 tick 扫一次 `contents`，同样改成单独模型（每秒的 `kill @e[type=item]` 会清掉落物，不每 tick 扫就看不到）。规则就是“非头部 → 单独面具”：头槽之外一律单独面具，一体头罩只在穿戴且全套齐全时成立；头槽必须走 `item replace` 才能刷新穿戴渲染，背包物品和 item 实体走 `item modify` 就能刷新。
+
+胸腿脚任意一件缺附魔，`execute unless items ... run return run function game/lib_chemical_protection_mask` 把头盔切回单独面具然后收工，后面十八种清除全部跳过。
+
+三件都齐才继续，一口气清十八种 debuff。里面有 `unluck`、`bad_omen`、`weaving` 这些跟化学没关系的，算全身防护顺带的收益。`levitation` 和 `glowing` 没动，前者是垂直机动的依赖，后者是战术标记。
+
+四件装备在 `type/armor/armor_cbrn_*`。头盔是 `paper` 加 `item_model="djzc444:fmj05_mask"`，再挂 `attribute_modifiers` 补两点护甲，因为纸自己没护甲值。胸腿脚还是 `iron_*`，防御不动，`equippable={slot:...,asset_id:"djzc444:ffy03"}` 把外观换成 FFY03 的 equipment asset。
+
+模型和贴图来自 `FMJ05_FFY03_CBRN_MC1.21.11_RP-v3`，已并入赛扬资源包的 `assets/djzc444` 命名空间。v3 跟 v2 的区别是把一体头罩的包围盒往外扩了一圈，修 3D 皮肤层穿模，面数还是 153，拓扑没动。
+
+头盔名称只能用一个语言键 `djzc.armor_cbrn_helmet`，单独面具和一体头罩共用。想让两种形态显示不同名字，得在 `mask` / `full` 里重建时各写一份 `custom_name`。
 
 ### 7.5 新手教程（`djzc777`）
 
@@ -526,7 +570,10 @@ function djzc444:weapon/book_opbook
 | `djzc.airport_ct`、`djzc.airport_t` | 机场补给倒计时 | 内部状态，由 `airport_x` 改 |
 | `djzc555.ray_*` | 射线检测参数与运行状态 | 内部状态。含 `ray_dist`、`ray_max`、`ray_type`、`ray_step`、`ray_particle`、`ray_sleep`（每步间隔 tick）、`ray_timer`（运行态倒计时）、`ray_uid`（关联施法者与 marker） |
 | `djzc444.armor_team`、`djzc444.armor_slot` | 护甲纹饰同步状态、遍历槽位的临时计数 | 内部状态。`armor_team` 为 `1` 表示 CT、`2` 表示 T，没分数时下一次同步会扫一次 |
+| `djzc444.cbrn_slot` | 化学防护面具遍历槽位的临时计数 | 内部状态，由 `lib_chemical_protection_mask_items` 每秒扫描时使用 |
 | `djzc666.track` | 导弹向量制导计算 | 内部状态 |
+| `djzc666.flame_calc`、`djzc666.flame_uid` | 喷火器：`flame_calc` 装段指针与常量（`#seg`/`#d`/`#go`/`#forty`），`flame_uid` 分发施法者唯一 uid（`#uid` 递增） | 内部状态 |
+| `djzc.cbrn_model` | 化学防护头盔模型状态：`0` 未处理、`1` 单独面具、`2` 面具+头罩一体。只在状态变化时重建头盔；头部失去化学保护附魔（含头槽为空）时清零，避免缓存骗过同步 | 内部状态 |
 | `djzc.hp` | 玩家血量显示（`health` 准则） | 显示接口 |
 
 ### 8.2 游戏流程状态
@@ -563,6 +610,7 @@ function djzc444:weapon/book_opbook
 | `djzc444:op` | `boost`、`debug`、`gameflow`、`harmony`、`missile_mode`、`track_type`、`*_color` | 管理用书状态栏参数 |
 | `djzc444:rocket` | `x`、`y`、`z`、`caster` | 雷枪爆心坐标的宏来源。`caster` 在 `spawn_mark` 里读，但当前发射链没写，爆炸归属实际由执行上下文承担；每次发射后清理 |
 | `djzc555:raycast` | `result`、`particle` | `result` 装 `hit`、`x`/`y`/`z`、`distance`、`steps`、`uid` 等，读完清理；`particle` 装 `id`、`delta`、`speed`、`count`、`mode`、`viewers`，由 `raycast/particle/*` 预设写入，start 复制到每条射线 marker |
+| `djzc666:flame` | `d`、`uid`、`caster_team` | 喷火器宏来源。`sweep` 每段写 `d`（0.5 的倍数），`step` 用 `with storage` 取；`caster_team` 从 `Team` 复制，无队伍为空串，供 `burn` 做同队豁免 |
 | `example:data` | `arr`、`arr_temp` | 只给 `option/test_tool` 开发示例用 |
 
 ### 8.4 实体标签
@@ -584,6 +632,8 @@ function djzc444:weapon/book_opbook
 | `shot` | 新星成就检测用的箭矢标记 |
 | `djzc555.ray_marker`、`djzc555.ray_live`、`djzc555.ray_caster`、`djzc555.ray_async` | 射线标记实体、启动期临时标签、施法者标签、sleep 模式标记 |
 | `djzc666_dir` | 导弹向量制导内部标记 |
+| `flame_hit` | 喷火器本 tick 已结算标记，`lib_flame_fire` 每 tick 开头清空，配合 `tag=!` 让同一目标每 tick 只受一次伤害 |
+| `flame_caster_<uid>` | 喷火器施法者唯一标签，`uid` 由 `djzc666.flame_uid` 分发；`step` 只排除 `flame_caster_<自己>`，多人同时喷火不会互相被排除，`fire` 结束时移除 |
 
 ### 8.5 谓词
 
@@ -601,9 +651,12 @@ function djzc444:weapon/book_opbook
 
 ### 8.6 伤害类型、物品修饰器与附魔
 
-- 伤害类型 `djzc444:missile`（导弹）、`djzc444:mine`（地雷）、`minecraft:explosion`（轰炸指示器、雷枪）。
+- 伤害类型 `djzc444:missile`（导弹）、`djzc444:mine`（地雷）、`djzc444:flame`（喷火器，标签见 `data/minecraft/tags/damage_type/`）、`djzc444:ggne`（神枪贯穿）、`minecraft:explosion`（轰炸指示器、雷枪）。
 - 物品修饰器 `djzc444:damage_half`（`set_damage` 常量 `-0.5`，轰炸指示器）。雷枪已改数量机制，不再有耐久修饰器。
 - 附魔 `djzc444:burstshot`（爆炸开火），最高 1 级，加弩的弹射物数量和散布，与 `#minecraft:exclusive_set/crossbow` 互斥。
+- 附魔 `djzc444:chemical_protection`（化学防护），最高 2 级，只作为防化装备的判定标记（`lib_chemical_protection` 检查 `armor.head`/`chest`/`legs`/`feet` 是否有该附魔），本身不提供数值效果。四件装备在 `type/armor/armor_cbrn_*` 里统一加 2 级。
+- 附魔 `djzc444:ggne_impact`（贯穿），最高1级，只挂在神枪上。三叉戟命中方块走 `hit_block`，`lib_trident_ggne_impact` 用 `on origin` 取投掷者；命中实体走 `post_attack`（投掷命中、近战/突刺命中都算，`affected` 取 `victim`），`lib_trident_ggne_impact_attack` 用 `on attacker` 取攻击者。两条路最后都交给 `lib_trident_ggne_impact_team`，以命中点为圆心对1格内敌方结算 `djzc444:ggne` 伤害，击杀记在攻击者头上。
+- 附魔 `djzc444:recoil`（后坐力），最高3级，挂在弩上。弹射物发射时 `projectile_spawned` 调 `lib_recoil_mark`，用 `on origin` 给发射者挂 `djzc.recoil_fire` 标签；下一 tick 的 `tick` 组件在 `requirements` 里用 `nbt` 谓词查到该标签后，用 `apply_impulse` 沿局部后方施加 `magnitude` 0.4×等级的冲量（`coordinate_scale` 取 `[1,0,1]` 水平化，同原版 `lunge`），再调 `lib_recoil_clear` 清标，一次发射只推一次。一键三连·MKIII 默认附2级。
 
 ### 8.7 成就
 
@@ -612,14 +665,16 @@ function djzc444:weapon/book_opbook
 | `djzc444:fight/*` | 可见战斗统计与武器成就，`root` 在加载和对局开始时授予，`count_*` 记本局击杀/占点。`unusual`「不走寻常路」由 `advancement/detection` 在 B 点先于 A 点被占领时授予当时站在 B 点内的 T 队玩家；`hyw`「何意味……」是隐藏成就，进入 `x=-407..-401,y=41..44,z=-755..-752` 触发 |
 | `djzc444:intro/*` | 增益介绍成就，加载时从 `intro/root` 全部授予 |
 | `djzc444:tool/root`、`tool/hkb`、`tool/cl` | 隐藏工具成就，`hkb` 用于航空兵解锁，`cl` 用于刺雷 |
-| `djzc666:tool/*` | 隐藏发射/扫描触发器，奖励函数生成导弹或执行扫描后立刻撤销 |
+| `djzc666:tool/*` | 隐藏发射/扫描/喷火触发器。`missile_*` 生成导弹或执行扫描后立刻撤销；`flame_thrower` 走 `minecraft:using_item`，每 tick 对使用中的木炭触发一次，奖励函数 `game/lib_flame_fire` 开头立刻撤销，形成长按持续喷射 |
 
 ### 8.8 翻译键与地图解耦
 
 - 地图相关显示文本统一用 `djzc.map.<地图代码>.*`，例如 `djzc.map.dz_djzc.point_a`、`djzc.map.jc_basic.respawn_sky_ct`。
 - 百科地图页标题和简介用 `djzc.dialog.wiki.map_<地图代码>.title` / `.body1`。
 - 新增地图时一起补 `assets/djzc444/lang/*.json` 里的 `djzc.map.<code>.*` 键，`djzc.dialog.wiki.map_<code>.title` / `.body1` 键，`data/djzc444/dialog/wiki/wiki_map_<code>.json`，`wiki_map.json` 里的页面链接，以及 `djzc888:<code>/main.mcfunction` 和 `unique.mcfunction`。
-- 数据包内 `assets/djzc444/lang/` 提供备用翻译（当前 637 键 × 4 语言），`assets/minecraft/lang/` 另有 43 键 × 4 语言，配套资源包的 `assets/djzc444/lang/` 同为 637 键 × 4 语言（两侧内容逐键一致，行尾统一为 LF）。对话框带 `fallback`，完整本地化还是得加载资源包。
+- 数据包内 `assets/djzc444/lang/` 提供备用翻译（当前 656 键 × 4 语言），`assets/minecraft/lang/` 另有 43 键 × 4 语言，配套资源包的 `assets/djzc444/lang/` 同为 656 键 × 4 语言（两侧内容逐键一致，行尾统一为 LF）。对话框带 `fallback`，完整本地化还是得加载资源包。
+- 化学防护与喷火器新增的键：`djzc.armor_cbrn_helmet` / `_chestplate` / `_leggings` / `_boots`，`djzc.flame_thrower`、`djzc.flame_thrower.desc`。`armor_cbrn_helmet` 在赛扬资源包写「防毒面具」，在雪域龙腾写「FMJ05型防毒面具」，其余三件在两个包都用 FFY03 型号名（`FFY03型防化上衣` / `防化裤` / `防毒胶靴`）。
+- `item.minecraft.iron_leggings`、`item.minecraft.shield` 是原版键（原版语言文件提供），不属于 djzc444 语言体系的缺口，扫描未收录键时要排除 `item.minecraft.*`。
 - 新手教程的翻译从 `djzc777.dialog.*` 改名并入通用体系，现为 `djzc.dialog.*`（教程页专属键），条目仍放在配套资源包的 `assets/djzc777/lang/`（58 键 × 4 语言）。`djzc777.load.msg`、`djzc777.tutorial.start.denied`、`djzc777.tutorial.end.complete` 三个键保留原命名空间不变。教程页 dialog 的 fallback 与 zh_cn 已对齐，改文案时两边一起维护。
 
 ### 8.9 实测注意事项
@@ -637,6 +692,11 @@ function djzc444:weapon/book_opbook
 - 宏函数缺变量会整体失败。`with storage` 调用时正文里任一 `$(key)` 在 Storage 里不存在，整次调用报错且不执行。动态对话框用到的 `map_name`、`minute`、`second` 得一直存在。
 - 生成实体之后要给它写状态，别用 `@e[tag=xxx,sort=nearest]` 找刚生成的那个。函数的执行位置未必在生成点，场上已有同类实体时很容易点错。给新实体挂一个临时标签，写完状态再摘，比按距离猜稳得多。轰炸指示器那个「第二个标记落地即自爆」的 bug 就是这么来的。
 - 排查「赋值后读回为空」，先看目标路径是不是写完又被后面的清理指令盖了。用哨兵值判一条 `data modify` 到底有没有执行过，比反复读数快。
+- 实体的 `Fire` 是 short。`data merge entity @s {Fire:60}` 不报错，就是不生效，看起来像根本没点燃。得写 `{Fire:60s}`。
+- 选择器的 `team=` 是「不在任何队伍」，`team=!` 是「有队伍」，`team=!<name>` 是「排除该队」。别拿空串去喂 `team=`，那会命中所有无队伍实体。喷火器同队豁免栽过：施法者没队伍时 `caster_team=""`，`@s[team=]` 把普通怪全算成同队，一只都打不到。正确做法是 `unless data storage … {caster_team:""}` 先拦住整条豁免。
+- `execute store result storage <id> <path> string …` 不支持，`store result` 只有数字类型。复制字符串用 `data modify storage <id> <path> set from entity @s Team`，配合 `execute if data entity @s Team` 守卫。
+- 改 `minecraft:item_model` 组件不会刷新正在穿戴的渲染，玩家身上还是旧模型（物品栏图标会变）。要换外观必须 `item replace` 重建物品，让装备重新挂载；用分数守卫只在状态变化时做一次，别每 tick 重建。
+- 宏上下文不随函数链传递。`$(d)` 只在被 `with storage` 直接调用的那个函数里有效；把带宏的代码合并进普通函数后，`$(d)` 无值会让整行失败，看起来像「整条系统没跑」。调度层（无宏）和执行层（带宏）要分开，用返回值 `1`/`0` 传「继续/停止」。
 
 ## 9. 配套资源包接口
 
@@ -668,7 +728,7 @@ function djzc444:weapon/book_opbook
 
 | 目录 | 用途 | 当前键数 |
 | --- | --- | --- |
-| `assets/djzc444/lang/` | 冬战自定义界面、物品/成就文本、死亡提示、步话机及占点字幕，含资源包元数据描述键 `djzc.resourcepack.mcmeta.desc`、靶场引导 `djzc.map.jc_basic.enter` / `.exit` 与标语 `shooting_range_sign`、当前地图 `djzc.msg.what_map_now`、教程区域锁 `djzc.msg.tutorial.area_locked`、成就键、防作弊 `djzc.msg.no_clever` / `.after`、制作名单 `djzc.dialog.wiki.credits.whollowx` / `.model` | 637 |
+| `assets/djzc444/lang/` | 冬战自定义界面、物品/成就文本、死亡提示、步话机及占点字幕，含资源包元数据描述键 `djzc.resourcepack.mcmeta.desc`、靶场引导 `djzc.map.jc_basic.enter` / `.exit` 与标语 `shooting_range_sign`、当前地图 `djzc.msg.what_map_now`、教程区域锁 `djzc.msg.tutorial.area_locked`、成就键、防作弊 `djzc.msg.no_clever` / `.after`、制作名单 `djzc.dialog.wiki.credits.whollowx` / `.model`、防化装备 `djzc.armor_cbrn_*`、喷火器 `djzc.flame_thrower*` | 656 |
 | `assets/minecraft/lang/` | 覆盖原版死亡文本、旗帜图案名称和唱片曲目名称等 Minecraft 翻译键 | 43 |
 | `assets/djzc777/lang/` | 新手教程页文本，键名已并入 `djzc.dialog.*` 通用体系，另有三个保留的 `djzc777.*` 键；备用文本与数据包侧同步 | 58 |
 
@@ -701,8 +761,44 @@ function djzc444:weapon/book_opbook
 | 步话机 | walkie-talkie | 步話機 | 沿用 `djzc.dialog.userbook.msg` |
 | 重新部署 | Redeploy | 重新部署 | 沿用 `djzc.dialog.userbook.redeploy` |
 | CT / T 阵营 | Team CT / Team T | CT / T 陣營 | 占点播报用 `... captured by Team T!` |
+| 喷火器 | Flamethrower | 噴火器 | 物品载体 `charcoal`（喷火器），标签 `djzc666.flame_thrower` |
+| 防毒面具 | Gas Mask | 防毒面具 | FMJ05 型号。赛扬包写简称「防毒面具」，雪域龙腾写全名「FMJ05型防毒面具」，同键两包不同值 |
+| 防化上衣 / 防化裤 / 防毒胶靴 | FFY03 Chemical Suit / Pants / Boots | FFY03型防化上衣 / 防化褲 / 防毒膠靴 | 沿用原模块 FFY03 型号命名，两包一致 |
+| 化学防护 | CBRN protection | 化學防護 | 附魔 `djzc444:chemical_protection`，也指整套防化装备体系 |
 
 格式约定：`Zone` 一律改 `Point`（含 README 英文正文）；`Point X` 一律写成 `X Point`；`the X point` 这类带冠词的句式保留小写 point，不算词序问题。`%1$s`、`%2$s` 等占位符和 `keybind` 组件在四种语言里都要原样保留，改译文时不能替换掉。
+
+### 9.5 物品模型（FMJ05 / FFY03 防化装备）
+
+来源是外部模块 `FMJ05_FFY03_CBRN_MC1.21.11_RP-v3`，已整合进赛扬资源包的 `djzc444` 命名空间，不再依赖单独启用该模块，也不再保留 `fmj05` / `ffy03` 命名空间。
+
+| 资源 | 用途 |
+| --- | --- |
+| `assets/djzc444/models/item/fmj05_mask.json` | 独立防毒面具 3D 模型（163面） |
+| `assets/djzc444/models/item/fmj05_ffy03_mask.json` | 防化头罩+面具一体 3D 模型（153面），v3放大包围盒修3D皮肤层穿模 |
+| `assets/djzc444/equipment/ffy03.json` | 身体的 equipment asset，`humanoid` / `humanoid_leggings` 两层贴图 |
+| `assets/djzc444/models/item/ffy03_*.json` | 上衣、裤、靴、独立头罩的物品图标模型 |
+| `assets/minecraft/items/carved_pumpkin.json` | 雕刻南瓜的 `custom_model_data` 备用映射（`1005` 裸面具、`1006` 一体） |
+
+数据包侧的对应关系：
+
+- 头盔 `type/armor/armor_cbrn_helmet` 用 `paper` + `item_model="djzc444:fmj05_mask"`，靠 `equippable` 让 `item_model` 参与穿戴渲染；`lib_chemical_protection_mask` / `_full` 在状态变化时分别重建成 `djzc444:fmj05_mask` / `djzc444:fmj05_ffy03_mask`。
+- 胸/腿/脚保留 `iron_*`，用 `equippable={slot:...,asset_id:"djzc444:ffy03"}` 指向 FFY03 的 equipment asset，外观换成防化服但防御值不变。
+- 3D 头罩走 `item_model`（模型），身体走 `equipment asset`（贴图），这是两套不同机制，别混用。
+- 雪域龙腾资源包没有这套模型，`armor_cbrn_*` 穿上去是原版铁甲外观，所以它的语言键用 FFY03/FMJ05 型号名，而不写「防毒面具」这种模型语义的名字。
+
+### 9.6 物品模型（87式25毫米双管高射炮）
+
+`weapon/wea_sanlian3` 发放的「一键三连·MKIII」在 `give` 里带 `item_model="djzc444:sanlian3"`，外观换成87式25毫米双管高射炮。MKIV（`wea_sanlian4`）和航空版（`wea_sanlian_fly`）不挂这个模型，仍是原版弩。
+
+| 资源 | 用途 |
+| --- | --- |
+| `assets/djzc444/items/sanlian3.json` | 物品模型定义，指向 `djzc444:item/sanlian3` |
+| `assets/djzc444/models/item/sanlian3.json` | 213个元素的高炮模型，贴图 `djzc444:item/type87_16px` |
+| `assets/djzc444/textures/item/type87_16px.png` | 512×256涂装图集 |
+
+- 模型源文件在 `D:\minecraft\冬战 3D美术资产\87式25毫米高炮\`，Blockbench导出的`x/y/z`多轴写法在导入时已归一成Minecraft的单轴`axis`+`angle`，UV和元素坐标未改。
+- `display`保持Blockbench原始导出：只有第一人称、GUI、`head`、`fixed`、`on_shelf`。第三人称和掉落物没有额外缩放，按模型原始尺寸渲染，实际效果不合适再调。
 
 ## 10. 调用示例
 
@@ -759,6 +855,7 @@ sleep 模式的结果要等若干 tick，后续逻辑写在 `djzc555:raycast/int
 
 - [ ] 把 `game/start`、`end_custom` 的固定坐标迁到地图元数据或 `unique` 函数（`tutorial/start`、`tutorial/end` 的传送坐标仍写死，一并核）
 - [ ] 把 `data/minecraft/tags/block/raycast.json` 接进射线检测，或者明确弃用删掉
+- [ ] 喷火器命中判定用的是「段位置 + 2.2 格球」，不是真锥形；要更精确得换锥形判定，但每 tick 的实体位置运算会重很多
 - [ ] 施法者标签清理靠 `sort=nearest` 找当前 marker，多人挤在一起同时开火有边缘情况
 - [ ] 逐项登记跨命名空间函数、Storage 键、实体标签、谓词和地图依赖
 - [ ] 在目标 Minecraft 版本里验传送、兵种限制、地图切换和管理菜单权限
@@ -775,6 +872,12 @@ sleep 模式的结果要等若干 tick，后续逻辑写在 `djzc555:raycast/int
 - [x] `music_af` 从 `djzc444:function/` 迁到 `djzc444:function/game/music_af`，调用方 `type_bzb`、`type_ltjd` 同步改路径
 - [x] 启动器高亮去掉多余的 `sort=nearest`（`game_starter_display` / `game_starter_nodisplay`），`@n` 本来就是单个目标
 - [x] `djzc.map.jc_basic.exit`「离开靶场」补进四语言，资源包与数据包两侧一致
+- [x] 喷火器接入冈格尼尔兵种 `type_ggne`，替代刺雷 `wea_cl`；刺雷与经典兵种 `type_ggne_classic` 留给活动/怀旧，classic 已改调铁甲套装 `suit_ggne_classic`
+- [x] 防化装备（FMJ05/FFY03 v3）整合。`armor_cbrn_*` 四件、`lib_chemical_protection*` 去 debuff，头盔按四件套齐不齐在单独面具和一体头罩之间切；v3 模型修 3D 皮肤穿模
+- [x] 喷火器落地 `djzc666`。`using_item` 每 tick 触发，0.5 格步进带遮挡，粒子走笔直火柱，伤害 15 点、点燃 3 秒，同队豁免，多人靠 uid 各排各的，音效沿用苦力怕嘶嘶声
+- [x] 兵种百科 `wiki_type_ggne` 的武器展示和文案同步为喷火器 / 防化服（含四语种与 dialog fallback）。classic 兵种不单独写对话框，刺雷留在 `wiki_ggne_3` 当历史叙事
+- [x] 语言文件补齐 6 个键（`djzc.armor_cbrn_*` 四件、`djzc.flame_thrower` / `.desc`），数据包与资源包两侧一致；`djzc666.msg.load` 改为「复杂逻辑武器系统」
+- [x] 雪域龙腾资源包统一使用 FFY03/FMJ05 型号命名；赛扬继续用「防毒面具」简称
 
 ## 13. Git 提交与更新日志范式
 
