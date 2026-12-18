@@ -30,5 +30,11 @@ function djzc444:game/lib_item_frame_fix with storage djzc:map d1
 function djzc444:game/lib_item_frame_fix with storage djzc:map d2
 function djzc444:game/lib_item_frame_fix with storage djzc:map d3
 
+#防止时间条被按掉
+execute if score game djzc.gameflow matches 1 run bossbar set djzc_game:time visible true
+
 #djzc888的second
 function djzc888:second
+
+function #djzc999:on_second
+#运行一些其他该运行的函数

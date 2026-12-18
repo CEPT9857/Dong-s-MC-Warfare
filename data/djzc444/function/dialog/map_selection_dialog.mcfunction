@@ -43,6 +43,7 @@ $dialog show @s \
             ]\
         }\
         }\
+$(map_selection_body_api)\
     ],\
     "columns": 1,\
     "actions":[\
@@ -76,5 +77,6 @@ $dialog show @s \
                 "command": "trigger djzc.map set 2"\
             }\
         }\
+$(map_selection_label_api)\
     ]\
  }

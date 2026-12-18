@@ -219,6 +219,7 @@
             "translate": "djzc.dialog.type_manage.status_bar.value.$(bzb)",\
             "color":"$(bzb_color)"\
         }\
+$(type_choose_status_bar_api)\
         ]\
     },\
     {\
@@ -235,6 +236,7 @@
             }\
         }\
     }\
+$(type_choose_body_api)\
     ],\
     "columns": 4,\
     "actions": [\
@@ -393,5 +395,6 @@
                 "command": "trigger djzc.type_choose set 8"\
             }\
         }\
+$(type_choose_label_api)\
     ]\
  }

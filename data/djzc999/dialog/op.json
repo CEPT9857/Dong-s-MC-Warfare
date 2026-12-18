@@ -1,0 +1,69 @@
+{
+    "type": "multi_action",
+    "pause": false,
+    "title": {
+        "translate": "djzc.api.config.title",
+        "fallback": "示例Addon设置",
+        "color": "yellow",
+        "bold": true,
+        "hover_event": {
+            "action": "show_text",
+            "value": {
+                "translate": "djzc.dialog.author_write",
+                "fallback": "%1$s 编写",
+                "with": [
+                    {
+                        "translate": "djzc.dialog.author1",
+                        "fallback": "冬战制作组"
+                    }
+                ]
+            }
+        }
+    },
+    "body": [
+        {
+            "type": "plain_message",
+            "width": 440,
+            "contents": {
+                "translate": "djzc.api.config.body1",
+                "fallback": "在这里可以开启或关闭示例Addon：开启时写入type_choose_api路由，并向所有动态对话框的body和label注入示例内容；关闭时恢复type_choose_api为djzc999:api/noop并清空所有注入片段。不会改动API模式总开关。",
+                "color": "white"
+            }
+        }
+    ],
+    "columns": 3,
+    "actions": [
+        {
+            "label": {
+                "translate": "djzc.api.config.enable",
+                "fallback": "开启示例Addon",
+                "color": "green"
+            },
+            "action": {
+                "type": "run_command",
+                "command": "function djzc999:enable"
+            }
+        },
+        {
+            "label": {
+                "translate": "djzc.api.config.disable",
+                "fallback": "关闭示例Addon",
+                "color": "red"
+            },
+            "action": {
+                "type": "run_command",
+                "command": "function djzc999:disable"
+            }
+        },
+        {
+            "label": {
+                "translate": "djzc.api.config.back",
+                "fallback": "返回冬战管理用书"
+            },
+            "action": {
+                "type": "show_dialog",
+                "dialog": "djzc444:op"
+            }
+        }
+    ]
+}

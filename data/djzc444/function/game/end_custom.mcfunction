@@ -31,9 +31,11 @@ gamerule command_block_output true
 #提示游戏结束
 tellraw @a "——————"
 tellraw @a [{translate:"djzc.msg.end",fallback:"游戏已结束！",color:"green"}]
-tellraw @a [{translate:"djzc.msg.play_again",fallback:"点此再玩一局",color:"red",hover_event:{action:"show_text",value:{translate:"djzc.msg.play_again.desc",fallback:"进入准备状态"}},click_event:{action:"run_command",command:"trigger djzc.prepare set 1"}}]
+tellraw @a [{translate:"djzc.msg.click_frame",fallback:"[ %1$s ]",with:[{translate:"djzc.msg.play_again",fallback:"点此再玩一局",color:"red",underlined:true}],hover_event:{action:"show_text",value:{translate:"djzc.msg.play_again.desc",fallback:"进入准备状态"}},click_event:{action:"run_command",command:"trigger djzc.prepare set 1"}}]
 
 #将准备情况显示在玩家列表中
 scoreboard objectives setdisplay list djzc.prepare
-
+#把音乐按掉
 schedule function djzc444:game/music_stop 10s replace
+#运行一些其他该运行的函数
+function #djzc999:on_game_end

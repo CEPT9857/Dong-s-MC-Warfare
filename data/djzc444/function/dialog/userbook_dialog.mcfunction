@@ -79,7 +79,7 @@
             "color":"aqua",\
             "click_event": {\
                 "action": "run_command",\
-                "command":"function djzc444:dialog/op_dialog"\
+                "command":"function djzc444:dialog/op_router"\
             }\
         }\
     ]\
@@ -128,6 +128,7 @@
         }\
     ]\
     }\
+$(userbook_body_api)\
     ],\
     "columns": 3,\
     "actions": [\
@@ -235,6 +236,7 @@
                 "command": "trigger djzc.prepare set 0"\
             }\
         }\
+$(userbook_label_api)\
     ],\
     "exit_action": {\
         "label": {\

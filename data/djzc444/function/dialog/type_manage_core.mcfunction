@@ -1,6 +1,3 @@
-scoreboard players reset @s djzc.option
-#重置计分板，防止BUG
-
 #传入兵种开关状态和字体颜色
 execute store result storage djzc:type_manage jzb int 1 run scoreboard players get jzb djzc.type
 execute if score jzb djzc.type matches 0 run data modify storage djzc:type_manage jzb_color set value "red"
@@ -96,5 +93,15 @@ data modify storage djzc:type_manage template_preset set value 'function djzc444
 data modify storage djzc:type_manage template_confirm set value 'function djzc444:type/manage/main {type_jzb: $(type_jzb),type_jjs: $(type_jjs),type_fkb: $(type_fkb),type_ltjd: $(type_ltjd),type_scj: $(type_scj),type_yqb: $(type_yqb),type_ggne: $(type_ggne),type_bzb: $(type_bzb),type_bzb_limit: $(type_bzb_limit),type_hkb_limit: $(type_hkb_limit)}'
 #动态指令模板作为参数，传入对话框中
 
+execute if score api djzc.option matches 1 run function djzc999:api/build
+#聚合多Addon注入片段
+#准备type_manage_body_api片段：api=1时从djzc:api读取，否则用空串（不注入）
+data modify storage djzc:type_manage type_manage_body_api set value ""
+execute if score api djzc.option matches 1 if data storage djzc:api type_manage_body_api run data modify storage djzc:type_manage type_manage_body_api set from storage djzc:api type_manage_body_api
+
+#准备type_manage_label_api片段：api=1时从djzc:api读取，否则用空串（不注入）
+data modify storage djzc:type_manage type_manage_label_api set value ""
+execute if score api djzc.option matches 1 if data storage djzc:api type_manage_label_api run data modify storage djzc:type_manage type_manage_label_api set from storage djzc:api type_manage_label_api
+
 #为对话框塞入参数
-function djzc444:dialog/type_manage with storage djzc:type_manage
+function djzc444:dialog/type_manage_dialog with storage djzc:type_manage

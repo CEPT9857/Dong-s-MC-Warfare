@@ -35,6 +35,20 @@ execute if score bzb djzc.type matches 0 run data modify storage djzc:type_manag
 execute if score bzb djzc.type matches 1 run data modify storage djzc:type_manage bzb_color set value "green"
 #板载兵的参数
 
-function djzc444:dialog/type_choose with storage djzc:type_manage
+execute if score api djzc.option matches 1 run function djzc999:api/build
+#聚合多Addon注入片段
+#准备type_choose_label_api片段：api=1时从djzc:api读取，否则用空串（不注入）
+data modify storage djzc:type_manage type_choose_label_api set value ""
+execute if score api djzc.option matches 1 if data storage djzc:api type_choose_label_api run data modify storage djzc:type_manage type_choose_label_api set from storage djzc:api type_choose_label_api
+
+#准备type_choose_status_bar_api片段：api=1时从djzc:api读取，否则用空串（不注入）
+data modify storage djzc:type_manage type_choose_status_bar_api set value ""
+execute if score api djzc.option matches 1 if data storage djzc:api type_choose_status_bar_api run data modify storage djzc:type_manage type_choose_status_bar_api set from storage djzc:api type_choose_status_bar_api
+
+#准备type_choose_body_api片段：api=1时从djzc:api读取，否则用空串（不注入）
+data modify storage djzc:type_manage type_choose_body_api set value ""
+execute if score api djzc.option matches 1 if data storage djzc:api type_choose_body_api run data modify storage djzc:type_manage type_choose_body_api set from storage djzc:api type_choose_body_api
+
+function djzc444:dialog/type_choose_dialog with storage djzc:type_manage
 #启动兵种选择系统
 #相关存储代码在second.mcfunction中运行

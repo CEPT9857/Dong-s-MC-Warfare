@@ -81,5 +81,8 @@ gamemode adventure @a[team=T]
 gamemode adventure @a[team=CT]
 #转为冒险模式
 
+function #djzc999:on_game_start
+#运行一些其他该运行的函数
+
 function djzc444:game/flow_begin with storage djzc:map map_data
 #冬战，启动！

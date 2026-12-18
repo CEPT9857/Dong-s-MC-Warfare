@@ -17,3 +17,5 @@ tellraw @s {translate:"djzc.msg.what_type_now",fallback:"当前的兵种是：%1
 
 #发完装备、tag 就位后立刻同步一次，不等下一秒；second 仍在兜底
 function djzc444:game/lib_armor_sync
+#运行一些其他该运行的函数
+function #djzc999:on_class_change

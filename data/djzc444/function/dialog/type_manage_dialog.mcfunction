@@ -339,6 +339,7 @@ $dialog show @s \
             "step": 1,\
             "initial": $(hkb_limit_ini) \
         }\
+$(type_manage_body_api)\
     ],\
     "columns": 4,\
     "actions": [\
@@ -370,5 +371,6 @@ $dialog show @s \
                 "template": "$(template_confirm)"\
             }\
         }\
+$(type_manage_label_api)\
     ]\
  }

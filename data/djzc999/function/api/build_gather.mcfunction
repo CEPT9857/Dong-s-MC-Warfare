@@ -1,0 +1,13 @@
+$execute if data storage djzc:api addon_slots.$(name).op_body_api run data modify storage djzc:api frag_op_body_api set from storage djzc:api addon_slots.$(name).op_body_api
+$execute if data storage djzc:api addon_slots.$(name).op_label_api run data modify storage djzc:api frag_op_label_api set from storage djzc:api addon_slots.$(name).op_label_api
+$execute if data storage djzc:api addon_slots.$(name).userbook_body_api run data modify storage djzc:api frag_userbook_body_api set from storage djzc:api addon_slots.$(name).userbook_body_api
+$execute if data storage djzc:api addon_slots.$(name).userbook_label_api run data modify storage djzc:api frag_userbook_label_api set from storage djzc:api addon_slots.$(name).userbook_label_api
+$execute if data storage djzc:api addon_slots.$(name).tp_system_body_api run data modify storage djzc:api frag_tp_system_body_api set from storage djzc:api addon_slots.$(name).tp_system_body_api
+$execute if data storage djzc:api addon_slots.$(name).tp_system_label_api run data modify storage djzc:api frag_tp_system_label_api set from storage djzc:api addon_slots.$(name).tp_system_label_api
+$execute if data storage djzc:api addon_slots.$(name).map_selection_body_api run data modify storage djzc:api frag_map_selection_body_api set from storage djzc:api addon_slots.$(name).map_selection_body_api
+$execute if data storage djzc:api addon_slots.$(name).map_selection_label_api run data modify storage djzc:api frag_map_selection_label_api set from storage djzc:api addon_slots.$(name).map_selection_label_api
+$execute if data storage djzc:api addon_slots.$(name).type_choose_body_api run data modify storage djzc:api frag_type_choose_body_api set from storage djzc:api addon_slots.$(name).type_choose_body_api
+$execute if data storage djzc:api addon_slots.$(name).type_choose_label_api run data modify storage djzc:api frag_type_choose_label_api set from storage djzc:api addon_slots.$(name).type_choose_label_api
+$execute if data storage djzc:api addon_slots.$(name).type_choose_status_bar_api run data modify storage djzc:api frag_type_choose_status_bar_api set from storage djzc:api addon_slots.$(name).type_choose_status_bar_api
+$execute if data storage djzc:api addon_slots.$(name).type_manage_body_api run data modify storage djzc:api frag_type_manage_body_api set from storage djzc:api addon_slots.$(name).type_manage_body_api
+$execute if data storage djzc:api addon_slots.$(name).type_manage_label_api run data modify storage djzc:api frag_type_manage_label_api set from storage djzc:api addon_slots.$(name).type_manage_label_api

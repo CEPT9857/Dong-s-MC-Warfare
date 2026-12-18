@@ -1,0 +1,1 @@
+$function $(type_manage_api)

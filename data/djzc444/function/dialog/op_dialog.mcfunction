@@ -90,6 +90,18 @@ $dialog show @s \
             "text": " | "\
         },\
         {\
+            "translate": "djzc.dialog.op.status_bar.api_mode",\
+            "fallback": "API模式",\
+            "color":"$(api_color)",\
+        },\
+        {\
+            "translate": "djzc.dialog.op.status_bar.api_mode.$(api)",\
+            "color":"$(api_color)",\
+        },\
+        {\
+            "text": " | "\
+        },\
+        {\
             "translate": "djzc.dialog.op.status_bar.gameflow",\
             "fallback": "游戏进程",\
             "color":"$(gameflow_color)",\
@@ -136,6 +148,7 @@ $dialog show @s \
         }\
         ]\
     }\
+$(op_body_api)\
     ],\
     "columns": 2,\
     "actions": [\
@@ -183,6 +196,28 @@ $dialog show @s \
                 "command": "scoreboard players set debug djzc.option 0"\
             }\
             \
+        },\
+        {\
+            "label":{\
+                "translate": "djzc.dialog.op.ext_mode",\
+                "fallback": "切换到扩展模式",\
+                "color":"yellow"\
+            },\
+            "action": {\
+                "type": "run_command",\
+                "command": "function djzc999:initialize"\
+            }\
+        },\
+        {\
+            "label":{\
+                "translate": "djzc.dialog.op.compat_mode",\
+                "fallback": "切换到兼容模式",\
+                "color":"green"\
+            },\
+            "action": {\
+                "type": "run_command",\
+                "command": "scoreboard players set api djzc.option 0"\
+            }\
         },\
         {\
             "label":{\
@@ -272,6 +307,20 @@ $dialog show @s \
                 "type": "run_command",\
                 "command": "function djzc666:option/do_track_tag"\
             }\
+        },\
+        {\
+            "label":{\
+                "translate": "djzc.api.config.entry",\
+                "fallback": "示例Addon设置",\
+                "color":"white",\
+                "bold":true,\
+                "underlined":true\
+            },\
+            "action": {\
+                "type": "show_dialog",\
+                "dialog": "djzc999:op"\
+            }\
         }\
+$(op_label_api)\
     ]\
  }

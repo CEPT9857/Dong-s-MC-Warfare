@@ -1,0 +1,74 @@
+{
+    "type": "multi_action",
+    "pause": false,
+    "title": {
+        "translate": "djzc.api.tutorial.title",
+        "fallback": "djzc.api扩展开发教程",
+        "color": "yellow",
+        "bold": true,
+        "hover_event": {
+            "action": "show_text",
+            "value": {
+                "translate": "djzc.dialog.author_write",
+                "fallback": "%1$s 编写",
+                "with": [
+                    {
+                        "translate": "djzc.dialog.author1",
+                        "fallback": "冬战制作组"
+                    }
+                ]
+            }
+        }
+    },
+    "body": [
+        {
+            "type": "plain_message",
+            "width": 440,
+            "contents": {
+                "translate": "djzc.api.tutorial.body1",
+                "fallback": "扩展模式已启用：api=1时，6个动态对话框将先按storage djzc:api中的函数槽位路由给addon，未接管时回退冬战核心。",
+                "color": "yellow"
+            }
+        },
+        {
+            "type": "plain_message",
+            "width": 440,
+            "contents": {
+                "translate": "djzc.api.tutorial.body2",
+                "fallback": "type_choose_api、type_manage_api、op_api、userbook_api、tp_system_api、map_selection_api填函数ID；Addon向addons列表注册name，并把<对话框>_body_api、<对话框>_label_api等片段写在addon_slots.<name>.<槽位>；对话框打开时递归聚合注入。",
+                "color": "white"
+            }
+        },
+        {
+            "type": "plain_message",
+            "width": 440,
+            "contents": {
+                "translate": "djzc.api.tutorial.body3",
+                "fallback": "槽位缺键、空串或为djzc999:api/noop时自动回退冬战核心；addon填自己的函数ID后才接管。",
+                "color": "white"
+            }
+        },
+        {
+            "type": "plain_message",
+            "width": 440,
+            "contents": {
+                "translate": "djzc.api.tutorial.body4",
+                "fallback": "debug=1时会输出示例调试信息；随时可用/data get storage djzc:api查看当前路由。",
+                "color": "gray"
+            }
+        }
+    ],
+    "columns": 1,
+    "actions": [
+        {
+            "label": {
+                "translate": "djzc.api.tutorial.back",
+                "fallback": "返回冬战成员用书"
+            },
+            "action": {
+                "type": "show_dialog",
+                "dialog": "djzc444:userbook"
+            }
+        }
+    ]
+}

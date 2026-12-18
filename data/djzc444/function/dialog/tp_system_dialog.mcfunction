@@ -155,6 +155,7 @@
         }\
     ]\
     }\
+$(tp_system_body_api)\
     ],\
     "columns": 4,\
     "actions": [\
@@ -384,6 +385,7 @@
                 "command": "trigger djzc.tp set 16"\
             }\
         }\
+$(tp_system_label_api)\
     ]\
  }
  

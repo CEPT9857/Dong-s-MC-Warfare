@@ -1,2 +1,2 @@
 scoreboard players reset @s djzc.option
-function djzc444:dialog/choose_dialog
+function djzc444:dialog/type_choose_router

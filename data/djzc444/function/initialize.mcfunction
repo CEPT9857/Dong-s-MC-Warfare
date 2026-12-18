@@ -4,6 +4,12 @@ function djzc444:option/boost
 scoreboard players set debug djzc.option 0
 #复位debug模式
 
+scoreboard players add api djzc.option 0
+#初始化扩展模式总开关（默认0=兼容模式）
+
+scoreboard players add addon_init djzc.option 0
+#初始化示例addon加载标记
+
 scoreboard players set missile_mode djzc.option 1
 #复位导弹制导模式（1=向量制导）
 
@@ -42,6 +48,30 @@ function djzc444:game/music_stop
 
 scoreboard objectives setdisplay below_name djzc.hp
 #启动血量显示
+
+data modify storage djzc:api type_choose_api set value "djzc999:api/noop"
+data modify storage djzc:api type_manage_api set value "djzc999:api/noop"
+data modify storage djzc:api op_api set value "djzc999:api/noop"
+data modify storage djzc:api userbook_api set value "djzc999:api/noop"
+data modify storage djzc:api tp_system_api set value "djzc999:api/noop"
+data modify storage djzc:api map_selection_api set value "djzc999:api/noop"
+data modify storage djzc:api op_body_api set value ""
+data modify storage djzc:api op_label_api set value ""
+data modify storage djzc:api userbook_body_api set value ""
+data modify storage djzc:api userbook_label_api set value ""
+data modify storage djzc:api tp_system_body_api set value ""
+data modify storage djzc:api tp_system_label_api set value ""
+data modify storage djzc:api map_selection_body_api set value ""
+data modify storage djzc:api map_selection_label_api set value ""
+data modify storage djzc:api type_choose_body_api set value ""
+data modify storage djzc:api type_choose_label_api set value ""
+data modify storage djzc:api type_choose_status_bar_api set value ""
+data modify storage djzc:api type_manage_body_api set value ""
+data modify storage djzc:api type_manage_label_api set value ""
+data modify storage djzc:api addons set value []
+data modify storage djzc:api addon_slots set value {}
+data modify storage djzc:api addon_registered set value {}
+#初始化扩展接口槽位、多Addon注册表与分槽
 
 tellraw @a {translate:"djzc.msg.initialize",fallback:"检测到该冬季战场副本首次启动，请按%1$s打开%2$s，或打开README.md阅读详细信息",color:green,"with":[{"keybind": "key.quickActions","color": "gold","bold": true},{"translate":"djzc.book_userbook","fallback":"冬战成员用书","color":"aqua","italic":true}]}
 

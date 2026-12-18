@@ -13,7 +13,7 @@
 | Minecraft 版本 | Java 版 1.21.11 |
 | 数据包格式 | `min_format` `94.1`，`max_format` `101.1` |
 | 主要命名空间 | `djzc444` |
-| 相关命名空间 | `djzc555`、`djzc666`、`djzc777`、`djzc888` |
+| 相关命名空间 | `djzc555`、`djzc666`、`djzc777`、`djzc888`、`djzc999` |
 | 函数目录 | `data/<namespace>/function/` |
 | 函数调用格式 | `function <namespace>:<路径>` |
 | 数据包根目录 | `datapacks/djzc444/` |
@@ -59,7 +59,7 @@ datapacks/djzc444/
     │       ├── advancement/       成就检测
     │       ├── buff/              增益效果与清理
     │       ├── ctmsg/ tmsg/       两阵营步话机消息处理
-    │       ├── dialog/            动态对话框宏函数，从 storage 读参数
+    │       ├── dialog/            动态对话框统一三层：*_router 路由入口、*_core 核心准备、*_dialog 宏模板
     │       ├── game/              对局流程、时钟、输入分发、战斗、支援、护甲同步、化学防护和空战曲 `music_af`
     │       ├── option/            管理选项、阵营、统计、测试工具
     │       ├── points/            A-D 战区、启动器、机场
@@ -98,13 +98,35 @@ datapacks/djzc444/
     ├── djzc777/                   新手教程
     │   ├── dialog/tutorial/       教程主页、实境提示、成员用书说明、结束页
     │   └── function/tutorial/     `start`、`end`、`advance`、`d_wait`（占 D 点时的滚动提示），以及 `option.mcfunction` + `option/` 按钮子函数
-    └── djzc888/                   地图系统
+    ├── djzc888/                   地图系统
+    │   └── function/
+    │       ├── map_swich.mcfunction    按 map djzc.map 选地图
+    │       ├── game_map_selection.mcfunction 读玩家提交的地图编号
+    │       ├── tick.mcfunction         每 tick 处理地图选择
+    │       ├── dz_djzc/               冬季战场地图的 main 与 unique
+    │       └── jc_basic/              基础教程地图的 main、unique（事件触发）与 unique_tick（区域检测）
+    └── djzc999/                   冬季战场API，并自带一个扩展开发示例 addon
+        ├── dialog/
+        │   ├── api_tutorial.json  扩展开发微教程对话框（ID：djzc999:api_tutorial）
+        │   └── op.json            示例 addon 配置对话框（ID：djzc999:op）
         └── function/
-            ├── map_swich.mcfunction    按 map djzc.map 选地图
-            ├── game_map_selection.mcfunction 读玩家提交的地图编号
-            ├── tick.mcfunction         每 tick 处理地图选择
-            ├── dz_djzc/               冬季战场地图的 main 与 unique
-            └── jc_basic/              基础教程地图的 main、unique（事件触发）与 unique_tick（区域检测）
+            ├── api/
+            │   ├── build.mcfunction      多Addon注入聚合入口
+            │   ├── build_gather.mcfunction 宏函数，按name把分槽片段读入frag_*
+            │   ├── build_one.mcfunction  宏函数，把frag_*拼进根级聚合槽
+            │   ├── build_pop.mcfunction  递归出队遍历Addon列表
+            │   ├── map_selection.mcfunction 地图选择扩展接口宏隔离层
+            │   ├── noop.mcfunction       扩展接口默认占位函数
+            │   ├── op.mcfunction         管理用书扩展接口宏隔离层
+            │   ├── tp_system.mcfunction  传送系统扩展接口宏隔离层
+            │   ├── type_choose.mcfunction 兵种选择扩展接口宏隔离层
+            │   ├── type_manage.mcfunction 兵种管理扩展接口宏隔离层
+            │   └── userbook.mcfunction   成员用书扩展接口宏隔离层
+            ├── disable.mcfunction        关闭示例Addon：恢复默认占位并移除分槽片段
+            ├── enable.mcfunction         开启示例Addon：注册name并写入分槽片段
+            ├── initialize.mcfunction     示例 addon 初始化，切扩展模式、刷新槽位、开 debug、弹教程
+            ├── load.mcfunction           加载提示（debug=1时追加示例Addon加载提示）
+            └── type_choose_api_handler.mcfunction 示例 type_choose_api 路由处理
 ```
 
 命名空间各管一摊。
@@ -116,6 +138,7 @@ datapacks/djzc444/
 | `djzc666` | 导弹武器、制导、近炸引信、扫描和配置，以及喷火器系统。机场、兵种、管理菜单会调它的函数；喷火器由 `weapon/flame_thrower` 发放，逻辑走隐藏成就 `djzc666:tool/flame_thrower` |
 | `djzc777` | 新手教程，主页 `tutorial/root` 由暂停菜单或各入口直接打开，`tutorial/start` 和 `tutorial/end` 控制实境教程 |
 | `djzc888` | 地图系统，`map_swich` 按 `djzc.map` 选 `dz_djzc` 或 `jc_basic`，地图 `main.mcfunction` 把战区、启动器、机场和传送点写进 `storage djzc:map` |
+| `djzc999` | 冬季战场API与扩展开发示例 addon，提供 `initialize`、`enable`、`disable`、`load`、`type_choose_api_handler`、`api/*` 宏隔离函数，以及 `api_tutorial` 教程对话框和 `op` 配置对话框，演示 `djzc.api` 扩展模式接入方式 |
 
 ## 3. 接口约定
 
@@ -154,7 +177,7 @@ datapacks/djzc444/
 
 | 入口 | 注册内容 | 用途 |
 | --- | --- | --- |
-| `minecraft:load` | `djzc444:load`、`djzc555:load`、`djzc666:load`、`djzc777:load`、`djzc888:load` | 初始化计分板、队伍、BossBar、地图元数据，顺带打一条加载提示。加载数据包或 `/reload` 时触发 |
+| `minecraft:load` | `djzc444:load`、`djzc555:load`、`djzc666:load`、`djzc777:load`、`djzc888:load`、`djzc999:load` | 初始化计分板、队伍、BossBar、地图元数据，顺带打一条加载提示。加载数据包或 `/reload` 时触发 |
 | `minecraft:tick` | `djzc444:tick`、`djzc444:advancement/detection`、`djzc666:tick`、`djzc888:tick`、`djzc555:tick` | 按标签顺序跑对局逻辑、成就检测、导弹系统、地图选择，以及 sleep 模式射线的每 tick 驱动 |
 
 `djzc444:load` 还干这些。
@@ -164,7 +187,9 @@ datapacks/djzc444/
 - 世界出生点和玩家出生点设为 `-434 41 -709 -505 0`
 - 创建 `djzc.gameflow`、`djzc.time` 等目标，`starter` / `T` / `CT` 队伍，`djzc_game:time` / `djzc_point:*` BossBar
 - 调 `djzc444:game/game_eula` 显示欢迎界面，每 60 秒查一次还有谁没同意协议
-- `initialize djzc.option` 不等于 `1` 时，调 `djzc444:initialize` 做首次启动配置
+- 每次加载时补建 `api`、`addon_init` 假名（`scoreboard players add ... 0`），已有存档重载也能正常读到默认值
+- `initialize djzc.option` 不等于 `1` 时，调 `djzc444:initialize` 做首次启动配置，同时初始化 `api`、`addon_init` 假名和 `storage djzc:api` 的默认槽位（`type_choose_api`、`type_manage_api`、`op_api`、`userbook_api`、`tp_system_api`、`map_selection_api` 为 `djzc999:api/noop`；6个动态对话框的 `<dialog>_body_api`、`<dialog>_label_api` 及 `type_choose_status_bar_api` 为空串）
+- `djzc999:load` 每次加载/重载时向 `@a` 广播 `[djzc999] 冬季战场-API加载成功`，`debug=1` 时下一行追加 `[djzc999] 冬季战场-API示例Addon加载成功`
 
 `djzc444:tick` 的顺序大致是。
 
@@ -196,7 +221,7 @@ trigger <objective> set <value>
 | `djzc.tp` | 选传送目的地 | 编号见[5.1](#51-传送编号)，能不能去由对应 `tp/` 函数判 |
 | `djzc.ctmsg` | CT 步话机 | `1` 赞成、`2` 反对、`3` 冲锋、`4` 撤退、`5` 发现敌人、`6` 请求支援、`7` 掩护、`8` 彩蛋、`9-12` 进攻 A-D、`13-16` 防守 A-D |
 | `djzc.tmsg` | T 步话机 | 编号同上，由 `function/tmsg/` 里对应编号的函数处理 |
-| `djzc.option` | 成员用书和菜单操作 | `1-7` 侧边栏统计、`8` 统计菜单、`9` 加入 CT、`10` 加入 T、`11` 兵种选择、`12` 步话机、`13` 重新部署、`14` 中止个人音乐、`15` 成员用书、`16` 传送系统、`17` 兵种管理、`18` 地图选择；`100-108` 为新手教程按钮（见[7.5](#75-新手教程djzc777)），由 `djzc777:tutorial/option` 每 tick 消费。`19` 号段空闲 |
+| `djzc.option` | 成员用书和菜单操作 | `1-7` 侧边栏统计、`8` 统计菜单、`9` 加入 CT、`10` 加入 T、`11` 兵种选择、`12` 步话机、`13` 重新部署、`14` 中止个人音乐、`15` 成员用书、`16` 传送系统、`17` 兵种管理、`18` 地图选择、`19` 旁观者一键重进（`option/spectator_rejoin`）；`100-108` 为新手教程按钮（见[7.5](#75-新手教程djzc777)），由 `djzc777:tutorial/option` 每 tick 消费 |
 | `djzc.eula` | 用户协议 | 点同意提交 `-1`，tick 处理成 `1` 并打开阵营选择。`1` 表示已同意 |
 | `djzc.map` | 地图选择 | `1` 冬季战场（`dz_djzc`）、`2` 教程-基础教程（`jc_basic`） |
 
@@ -227,7 +252,7 @@ trigger <objective> set <value>
 
 - tick 会重新启用在线玩家的 `trigger` 目标。目标没启用，玩家就交不了对应的 `trigger` 命令。
 - 菜单用 `trigger <objective> set <value>` 提交，tick 分发。处理函数一般会把玩家分值清掉。
-- `djzc.option` 一边收菜单请求，一边存配置值（`boost`、`debug`、`harmony`、`missile_mode`、`track_type` 这些虚拟玩家分值）。玩家自己在这个目标上的分值别当持久配置读。
+- `djzc.option` 一边收菜单请求，一边存配置值（`boost`、`debug`、`harmony`、`missile_mode`、`track_type`、`api`、`addon_init` 这些虚拟玩家分值）。玩家自己在这个目标上的分值别当持久配置读。
 - `djzc.map` 的复位现在是坏的。`game_map_selection` 末尾那句 `scoreboard players reset @s djzc.map` 不在 `as @a` 上下文里，tick 顶层的 `@s` 没有实体。玩家交过一次地图编号，分值就一直留着，每 tick 把 `map` 虚拟玩家重设成同一个编号，地图跟着反复加载。多人留了不同编号还会按选择器顺序互相盖。想让它一次性生效，手动清玩家分值，或者把那行修了。
 - 对外集成优先复用游戏内菜单。直接交 `trigger` 会绕过界面层的限制，还得自己检查处理函数有没有校验权限、阵营、对局阶段。
 - 管理用书的展示入口有 `select_opbook` 谓词挡着，可 tick 对 `djzc.option=17` 的分发没判 OP。能交这个值的玩家就能打开兵种管理对话框。这个入口要是只该给 OP 用，得在分发逻辑里补权限校验，然后进游戏验一遍。
@@ -265,7 +290,8 @@ trigger <objective> set <value>
 
 - 阵营只在没开局时（`game djzc.gameflow=0`）能选。对局中从 T 想改投 CT（或反过来）会被 `option/no_run` 挡下，提示「系统拒绝了你的要求，因为这是叛逃。」。选本方阵营不产生变化。
 - 准备系统只数 `team=T` 和 `team=CT` 的玩家，没入队的不会挡开局。至少一名已入队玩家在线、且全部已入队玩家都准备时，`game/game_prepare` 调 `game/start`。
-- `game/end_custom` 把所有人的 `djzc.prepare` 清成 `0`，并显示「点此再玩一局」的可点文本。
+- `game/end_custom` 把所有人的 `djzc.prepare` 清成 `0`，并显示「点此再玩一局」的可点文本（外层套 `djzc.msg.click_frame`，hover 提示进入准备状态）。
+- 旁观者上线时 `game_eula` 发欢迎语和可点击提示「检测到您处于旁观模式，点此一键回到配装处，加入战斗」，点击交 `trigger djzc.option set 19`，由 `game/game_userbook` 分发给 `djzc444:option/spectator_rejoin`：清 `djzc.option`、切冒险模式、按队伍传回配装处（无队伍回默认起点），再打开 `djzc444:team_selection` 选阵营。
 
 ### 5.7 地图选择与开局前置
 
@@ -282,9 +308,11 @@ trigger <objective> set <value>
 function djzc444:weapon/book_opbook
 ```
 
-它会打开动态管理菜单（`dialog/op_dialog`），里面有 Boost 开关 `djzc444:option/boost` / `unboost`（boost 额外设 `gamerule tnt_explodes false` 防地图被炸坏，unboost 恢复 `true`），debug 开关 `scoreboard players set debug djzc.option 0|1`，强制启动和中止 `djzc444:game/start` / `end_custom`，和谐冬战开关 `do_harmony` / `no_harmony`（会改地图里的旗帜图案），导弹制导模式 `djzc666:option/do_missile_vector`（`missile_mode=1`）和 `do_missile_tp`（`missile_mode=0`），导弹目标判定 `do_track_predicate`（`track_type=1`）和 `do_track_tag`（`track_type=0`）。
+它会打开动态管理菜单（`dialog/op_router`），里面有 Boost 开关 `djzc444:option/boost` / `unboost`（boost 额外设 `gamerule tnt_explodes false` 防地图被炸坏，unboost 恢复 `true`），debug 开关 `scoreboard players set debug djzc.option 0|1`，强制启动和中止 `djzc444:game/start` / `end_custom`，和谐冬战开关 `do_harmony` / `no_harmony`（会改地图里的旗帜图案），导弹制导模式 `djzc666:option/do_missile_vector`（`missile_mode=1`）和 `do_missile_tp`（`missile_mode=0`），导弹目标判定 `do_track_predicate`（`track_type=1`）和 `do_track_tag`（`track_type=0`），以及 API 模式切换：「切换到扩展模式」（黄色，执行 `function djzc999:initialize`，内部先设 `api=1`）和「切换到兼容模式」（绿色，`scoreboard players set api djzc.option 0`）。状态栏在 debug 后显示「API模式：兼容模式/扩展模式」，兼容模式绿色、扩展模式黄色。
 
-静态管理对话框 `djzc444:op` 也能用 `/dialog show @s djzc444:op` 直接开。它不显示实时状态栏，按钮行为和动态版一致。欢迎界面里给管理员提了这个入口。
+静态管理对话框 `djzc444:op` 也能用 `/dialog show @s djzc444:op` 直接开。它不显示实时状态栏，按钮行为和动态版一致（含 API 模式切换按钮）。欢迎界面里给管理员提了这个入口。
+
+管理用书动作区最下方提供按钮「示例Addon设置」（白色加粗并带下划线），点击用 `show_dialog` 打开 `djzc999:op`。该对话框有「开启示例Addon」（绿色，`function djzc999:enable`）和「关闭示例Addon」（红色，`function djzc999:disable`）两个按钮，分别写入/清空示例Addon在 `storage djzc:api addon_slots.djzc999` 下的分槽片段，不改 `api` 总开关；另有「返回冬战管理用书」按钮跳回 `djzc444:op`。
 
 ## 6. 对话框接口
 
@@ -301,6 +329,8 @@ function djzc444:weapon/book_opbook
 | `djzc444:type_choose` | 静态兵种选择页（8 个按钮） | `tutorial_gui3` 里的「兵种选择」链接 |
 | `djzc444:userbook` | 静态成员用书 | G 键快捷菜单、暂停菜单、百科返回链接 |
 | `djzc444:op` | 静态管理用书 | `/dialog show @s djzc444:op` |
+| `djzc999:api_tutorial` | djzc.api扩展开发微教程 | `djzc999:initialize`、兵种选择对话框的「示例按钮」或「示例文本」 |
+| `djzc999:op` | 示例Addon设置对话框 | 管理用书动作区最下方的「示例Addon设置」按钮 |
 | `djzc444:wiki/wiki_notice` | 百科全书主页 | 成员用书里的「百科全书」链接 |
 | `djzc444:wiki/wiki_before_play` | 玩前必看 | 百科主页 |
 | `djzc444:wiki/wiki_map` | 地图速览 | 百科主页 |
@@ -327,20 +357,24 @@ function djzc444:weapon/book_opbook
 
 | 入口函数 | 生成内容 | 参数来源 | 触发方式 |
 | --- | --- | --- | --- |
-| `djzc444:dialog/user_dialog` → `dialog/userbook` | 带实时地图名和剩余时间的成员用书 | `storage djzc:game` | 右键成员用书、`djzc.option=15` |
-| `djzc444:dialog/tp_dialog` → `dialog/tp_system` | 20 个传送目的地、当前地图名和剩余时间 | `storage djzc:game` | `djzc.option=16`、成员用书退出按钮 |
-| `djzc444:dialog/choose_dialog` → `dialog/type_choose` | 带兵种启用状态和颜色的兵种选择页 | `storage djzc:type_manage` | `djzc.option=11` |
-| `djzc444:dialog/manage_dialog` → `dialog/type_manage` | 兵种管理系统（复选框、预设、确认） | `storage djzc:type_manage` | `djzc.option=17` |
-| `djzc444:dialog/op_dialog` → `dialog/op` | 带实时状态栏的管理用书 | `storage djzc444:op` | 右键管理用书 |
-| `djzc444:dialog/map_dialog` → `dialog/map_selection` | 地图选择页（1/2） | `storage djzc:game` | `djzc.option=18` |
+| `djzc444:dialog/userbook_router` → `dialog/userbook_core` → `dialog/userbook_dialog` | 带实时地图名和剩余时间的成员用书；扩展模式按 `userbook_api` 路由 | `storage djzc:game` | 右键成员用书、`djzc.option=15` |
+| `djzc444:dialog/tp_system_router` → `dialog/tp_system_core` → `dialog/tp_system_dialog` | 20 个传送目的地、当前地图名和剩余时间；扩展模式按 `tp_system_api` 路由 | `storage djzc:game` | `djzc.option=16`、成员用书退出按钮 |
+| `djzc444:dialog/type_choose_router` → 核心 `dialog/type_choose_core` → `dialog/type_choose_dialog` | 带兵种启用状态和颜色的兵种选择页；扩展模式按 `type_choose_api` 路由 | `storage djzc:type_manage`（含 `type_choose_body_api`、`type_choose_label_api`、`type_choose_status_bar_api`） | `djzc.option=11` |
+| `djzc444:dialog/type_manage_router` → 核心 `dialog/type_manage_core` → `dialog/type_manage_dialog` | 兵种管理系统（复选框、预设、确认）；扩展模式按 `type_manage_api` 路由 | `storage djzc:type_manage` | `djzc.option=17` |
+| `djzc444:dialog/op_router` → `dialog/op_core` → `dialog/op_dialog` | 带实时状态栏的管理用书；扩展模式按 `op_api` 路由 | `storage djzc444:op` | 右键管理用书、成员用书「冬战管理用书」链接 |
+| `djzc444:dialog/map_selection_router` → `dialog/map_selection_core` → `dialog/map_selection_dialog` | 地图选择页（1/2）；扩展模式按 `map_selection_api` 路由 | `storage djzc:game` | `djzc.option=18` |
 
-旧版静态 `data/djzc444/dialog/tp_system.json` 在 1108 改动里删了，传送系统现在只剩 `dialog/tp_system` 内联版。
+6个动态对话框的顶层 `body` 数组末尾和 `actions` 数组末尾都有注入点，槽位为 `userbook_body_api`/`userbook_label_api`、`tp_system_body_api`/`tp_system_label_api`、`map_selection_body_api`/`map_selection_label_api`、`op_body_api`/`op_label_api`、`type_choose_body_api`/`type_choose_label_api`、`type_manage_body_api`/`type_manage_label_api`；`type_choose` 另有 `type_choose_status_bar_api` 注入到状态栏 `contents` 尾部。
+
+多Addon注入规则：`storage djzc:api addons` 是按注册顺序保存 Addon 名字字符串的列表；各 Addon 把片段写在 `storage djzc:api addon_slots.<name>.<槽位>`（如 `addon_slots.djzc999.op_body_api`），并用 `addon_registered.<name>` 标记防止重复入列。每个对话框核心（`*_core`）在 `api=1` 时先调用 `djzc999:api/build`：复制 `addons` 到临时队列，递归出队；先由宏函数 `djzc999:api/build_gather` 用 `$(name)` 拼动态路径 `addon_slots.$(name).<槽位>` 把当前 Addon 的片段读进 `frag_*`，再调宏函数 `djzc999:api/build_one`（重新 `with storage djzc:api` 取快照）用相邻占位符 `'$(<槽位>)$(frag_<槽位>)'` 把字符串拼进 `storage djzc:api <槽位>` 聚合槽；核心随后把聚合槽复制到对话框参数 Storage，`api=0` 或缺失时为空串。片段以逗号开头，且不能含单引号或反斜杠（会破坏单引号 SNBT 字符串）。Addon 数量无固定上限，受命令链长度和递归深度限制。
+
+旧版静态 `data/djzc444/dialog/tp_system.json` 在 1108 改动里删了，传送系统现在只剩 `dialog/tp_system_dialog` 内联版。
 
 共用的参数约定。
 
 - `djzc:game`，`minute` 和 `second` 由 `second.mcfunction` 每秒写，`map_name` 由地图配置写。被 `$(...)` 引用的键缺一个，整次宏调用报错，对话框不显示。
-- `djzc:type_manage`，`jzb`…`bzb` 是 `0/1` 开关，`*_color` 文本颜色，`*_ini` 复选框初值，`preset1`…`preset8` 预设单选初值，`template_preset` 和 `template_confirm` 是 `dynamic/run_command` 模板，`minute`、`second` 是时间。
-- `djzc444:op`，`boost`、`debug`、`gameflow`、`harmony`、`missile_mode`、`track_type` 是数值，`*_color` 是状态栏颜色。
+- `djzc:type_manage`，`jzb`…`bzb` 是 `0/1` 开关，`*_color` 文本颜色，`*_ini` 复选框初值，`preset1`…`preset8` 预设单选初值，`template_preset` 和 `template_confirm` 是 `dynamic/run_command` 模板，`minute`、`second` 是时间；`type_choose_body_api`、`type_choose_label_api`、`type_choose_status_bar_api` 与 `type_manage_body_api`、`type_manage_label_api` 是 `api=1` 时从 `storage djzc:api` 聚合槽复制的注入片段，`api=0` 或缺失时均为空串。
+- `djzc444:op`，`boost`、`debug`、`gameflow`、`harmony`、`missile_mode`、`track_type`、`api` 是数值，`*_color` 是状态栏颜色，`op_body_api`、`op_label_api` 是聚合后的注入片段。
 
 ### 6.3 对话框关系
 
@@ -363,8 +397,13 @@ function djzc444:weapon/book_opbook
 | 模块/函数 ID | 用途 | 调用注意 |
 | --- | --- | --- |
 | `djzc444:option/boost`、`djzc444:option/unboost` | 开关 boost 模式 | 会改多项游戏规则，关之前建议备份 |
+| `djzc444:option/spectator_rejoin` | 旁观者一键重进：清 `djzc.option`、切冒险模式、按已有队伍传送到配装处并打开 `djzc444:team_selection` | 由 `djzc.option=19` 经 `game/game_userbook` 分发，也可直接 `function`；要玩家当 `@s` 执行；CT/T 分别送 `-405 30 -809` / `-397 30 -809`，无队伍先送默认起点 `-434 41 -709 -505 0`，选阵营后走 107/108 流程入队 |
 | `djzc444:initialize` | 初始化存档 | 动很多游戏状态，不是常规重载入口，已有对局里别重复调 |
-| `djzc444:dialog/user_dialog`、`dialog/tp_dialog`、`dialog/op_dialog`、`dialog/manage_dialog`、`dialog/choose_dialog`、`dialog/map_dialog` | 打开对应动态对话框 | 要玩家当 `@s` 执行，会清理相关 `trigger` 分值 |
+| `djzc444:dialog/type_choose_router`、`dialog/type_manage_router`、`dialog/op_router`、`dialog/userbook_router`、`dialog/tp_system_router`、`dialog/map_selection_router` | 六个动态对话框的入口路由 | 要玩家当 `@s` 执行；按 `api` 模式与对应路由槽位决定走 `djzc999:api/<对话框>` 还是回退 `*_core`。`type_choose_router` 由 `option/do_choose_type` 清 `djzc.option`；`type_manage_router`、`userbook_router`、`map_selection_router` 清 `djzc.option`；`tp_system_router` 清 `djzc.tp` 与 `djzc.option`；`op_router` 不清 trigger |
+| `djzc444:dialog/type_choose_core`、`dialog/type_manage_core`、`dialog/op_core`、`dialog/userbook_core`、`dialog/tp_system_core`、`dialog/map_selection_core` | 六个动态对话框的核心准备与宏模板调用 | 准备 Storage、`api=1` 时聚合注入片段，再调用对应 `*_dialog` 宏模板；Addon 接管后可自行调用 `*_core` 回退核心 |
+| `djzc999:api/type_choose`、`api/type_manage`、`api/op`、`api/userbook`、`api/tp_system`、`api/map_selection`、`api/noop` | 扩展接口宏隔离层与默认占位函数 | 需要 `with storage djzc:api` 调用；正文只有 `$function $(<槽位>_api)` 或 `return 0` |
+| `djzc999:api/build`、`api/build_pop`、`api/build_gather`、`api/build_one` | 多Addon注入片段递归聚合 | 各动态对话框核心在 `api=1` 时调用 `build`；`build_pop` 出队并清 `frag_*`，`build_gather` 宏函数按 `name` 读分槽写入 `frag_*`，`build_one` 宏函数再把 `frag_*` 拼进根级聚合槽；宏参数在调用时快照，所以读分槽与拼接必须分两次 `with storage` 调用；`addons` 列表遍历完自动结束 |
+| `djzc999:initialize`、`djzc999:enable`、`djzc999:disable`、`djzc999:load`、`djzc999:type_choose_api_handler` | 示例 addon 初始化、分槽开关、加载提示与路由示例 | `initialize` 每次执行都会设 `api=1` 并调 `enable` 刷新槽位，首次才设 `debug=1`、`addon_init=1` 并弹教程；`enable` 注册名字到 `addons`、写 `addon_slots.djzc999.*` 并调用 `djzc999:api/build`，`disable` 恢复占位并移除 `addon_slots.djzc999`，两者不动 `api`；`load` 注册在 load 标签 |
 | `djzc777:tutorial/start`、`djzc777:tutorial/end` | 开始或结束实境教程 | 要玩家当 `@s` 执行，会改教程阶段分值、阵营、重生点和玩家位置，还依赖固定地图坐标。开始页按钮现在走 `djzc.option=106` 而不是独立 `open` 函数 |
 | `djzc444:option/no_clever` | 防作弊：非教程地图误用一键占点 trigger 时扣 75 血并提示 | 由占点按钮在地图不符时转发；玩家死亡后额外提示并 `schedule clear` |
 | `djzc444:game/start`、`game/end_custom`、`game/end_ct`、`game/end_t` | 开始或结束一局 | 内部流程函数，直接调会动全局对局状态 |
@@ -561,7 +600,7 @@ function djzc444:weapon/book_opbook
 | --- | --- | --- |
 | `djzc.gameflow` | 对局流程、战区和启动器状态 | 内部状态 |
 | `djzc.time`、`djzc.time2`、`djzc.time3` | 对局时钟、常驻时钟和占点计算。`time2` 上另有虚拟玩家 `d_tip`，用于教程占 D 点时的滚动提示计时 | 内部状态 |
-| `djzc.option` | 菜单请求，也存 boost/debug/harmony/missile_mode/track_type 等配置 | 玩家通过 trigger 交请求，配置分值属于内部状态 |
+| `djzc.option` | 菜单请求，也存 boost/debug/harmony/missile_mode/track_type/api/addon_init 等配置 | 玩家通过 trigger 交请求，配置分值属于内部状态 |
 | `djzc.type` | 兵种选择、启用状态、预设及相关常量 | 内部状态 |
 | `djzc.r_click2`、`djzc.r_click3`、`djzc.r_click4`、`djzc.r_click5`、`djzc.r_click7` | 物品使用行为检测 | 内部状态，由 `minecraft.used:*` 准则驱动。`r_click5` 轰炸指示器，`r_click4`（棕色鸡蛋）当前无读写方。雷枪已改为 `consume_item` 成就触发，不再使用 `r_click6` |
 | `djzc.prepare`、`djzc.tp`、`djzc.type_choose`、`djzc.ctmsg`、`djzc.tmsg`、`djzc.eula`、`djzc.map` | 玩家输入 trigger | 交互入口，值域见[第 5 节](#5-玩家输入接口trigger) |
@@ -604,10 +643,11 @@ function djzc444:weapon/book_opbook
 
 | Storage | 主要键 | 用途 |
 | --- | --- | --- |
-| `djzc:game` | `minute`、`second`、`map_name` | 动态对话框的时间与当前地图代码。`second.mcfunction` 每秒写时间，地图配置写 `map_name` |
+| `djzc:game` | `minute`、`second`、`map_name`、`userbook_body_api`、`userbook_label_api`、`tp_system_body_api`、`tp_system_label_api`、`map_selection_body_api`、`map_selection_label_api` | 动态对话框的时间与当前地图代码；打开对应对话框时还会写入注入片段。`second.mcfunction` 每秒写时间，地图配置写 `map_name` |
 | `djzc:map` | `map_data`、`a_point`…`d_point`、`airport_ct`、`airport_t`、`c1`…`c3`、`d1`…`d3`、`tp_*` | 地图元数据，见[7.1](#71-地图元数据接口djzc888) |
-| `djzc:type_manage` | `jzb`…`bzb`、`*_color`、`*_ini`、`preset1`…`preset8`、`template_preset`、`template_confirm`、`minute`、`second` | 兵种选择和兵种管理对话框参数 |
-| `djzc444:op` | `boost`、`debug`、`gameflow`、`harmony`、`missile_mode`、`track_type`、`*_color` | 管理用书状态栏参数 |
+| `djzc:type_manage` | `jzb`…`bzb`、`*_color`、`*_ini`、`preset1`…`preset8`、`template_preset`、`template_confirm`、`minute`、`second`、`type_choose_body_api`、`type_choose_label_api`、`type_choose_status_bar_api`、`type_manage_body_api`、`type_manage_label_api` | 兵种选择和兵种管理对话框参数与注入片段 |
+| `djzc:api` | `type_choose_api`、`type_manage_api`、`op_api`、`userbook_api`、`tp_system_api`、`map_selection_api`、`addons`、`addon_slots`、`addon_registered`、`op_body_api`、`op_label_api`、`userbook_body_api`、`userbook_label_api`、`tp_system_body_api`、`tp_system_label_api`、`map_selection_body_api`、`map_selection_label_api`、`type_choose_body_api`、`type_choose_label_api`、`type_choose_status_bar_api`、`type_manage_body_api`、`type_manage_label_api` | 扩展接口与多Addon注入存储。前六项存函数 ID，默认 `djzc999:api/noop`；`addons` 存已注册的 Addon 名字列表，`addon_slots.<name>.<槽位>` 存各 Addon 的原始片段，`addon_registered.<name>` 防重复注册；根级 `<槽位>` 是 `djzc999:api/build` 递归聚合出的最终片段，供对话框入口复制，默认空串。片段以逗号开头，`type_choose_status_bar_api` 追加到状态栏，其余追加到对应 `body`/`actions` 尾部。缺键、空串、`djzc999:api/noop` 都回退核心，仅 `api=1` 生效；`build` 临时键有 `_queue`、`name`、`frag_*` |
+| `djzc444:op` | `boost`、`debug`、`gameflow`、`harmony`、`missile_mode`、`track_type`、`api`、`*_color`、`op_body_api`、`op_label_api` | 管理用书状态栏参数与注入片段。`api` 为 `0` 兼容模式、`1` 扩展模式，`api_color` 对应绿色/黄色 |
 | `djzc444:rocket` | `x`、`y`、`z`、`caster` | 雷枪爆心坐标的宏来源。`caster` 在 `spawn_mark` 里读，但当前发射链没写，爆炸归属实际由执行上下文承担；每次发射后清理 |
 | `djzc555:raycast` | `result`、`particle` | `result` 装 `hit`、`x`/`y`/`z`、`distance`、`steps`、`uid` 等，读完清理；`particle` 装 `id`、`delta`、`speed`、`count`、`mode`、`viewers`，由 `raycast/particle/*` 预设写入，start 复制到每条射线 marker |
 | `djzc666:flame` | `d`、`uid`、`caster_team` | 喷火器宏来源。`sweep` 每段写 `d`（0.5 的倍数），`step` 用 `with storage` 取；`caster_team` 从 `Team` 复制，无队伍为空串，供 `burn` 做同队豁免 |
@@ -672,7 +712,9 @@ function djzc444:weapon/book_opbook
 - 地图相关显示文本统一用 `djzc.map.<地图代码>.*`，例如 `djzc.map.dz_djzc.point_a`、`djzc.map.jc_basic.respawn_sky_ct`。
 - 百科地图页标题和简介用 `djzc.dialog.wiki.map_<地图代码>.title` / `.body1`。
 - 新增地图时一起补 `assets/djzc444/lang/*.json` 里的 `djzc.map.<code>.*` 键，`djzc.dialog.wiki.map_<code>.title` / `.body1` 键，`data/djzc444/dialog/wiki/wiki_map_<code>.json`，`wiki_map.json` 里的页面链接，以及 `djzc888:<code>/main.mcfunction` 和 `unique.mcfunction`。
-- 数据包内 `assets/djzc444/lang/` 提供备用翻译（当前 656 键 × 4 语言），`assets/minecraft/lang/` 另有 43 键 × 4 语言，配套资源包的 `assets/djzc444/lang/` 同为 656 键 × 4 语言（两侧内容逐键一致，行尾统一为 LF）。对话框带 `fallback`，完整本地化还是得加载资源包。
+- 数据包内 `assets/djzc444/lang/` 提供备用翻译（当前 693 键 × 4 语言），`assets/minecraft/lang/` 另有 43 键 × 4 语言，配套资源包 `赛扬的冬季战场` 的 `assets/djzc444/lang/` 为 692 键 × 4 语言（少 `enchantment.djzc.chemical_protection`，其余逐键一致，行尾统一为 LF）。对话框带 `fallback`，完整本地化还是得加载资源包。
+- 提示文本新增 4 个键：`djzc.msg.click_frame`（`[ %1$s ]` 点击框）、`djzc.msg.no_api`、`djzc.msg.join_djzc`、`djzc.msg.join_djzc_spectator`，数据包与赛扬资源包四语言同步；`load` 的 boost/debug 提示、`game/end_custom`、`djzc777:tutorial/end` 与 `djzc999:enable` 的可点击文本统一用 `click_frame` 包裹动作标签。
+- 扩展开发示例与管理用书新增 23 个键：`djzc.api.type_choose`、`djzc.api.load`、`djzc.api.load_addon`、`djzc.api.tutorial.title`、`djzc.api.tutorial.body1`…`body4`、`djzc.api.tutorial.back`、`djzc.api.example_button.label`、`djzc.api.example_button.tooltip`、`djzc.api.example_text`、`djzc.api.config.entry`、`djzc.api.config.title`、`djzc.api.config.body1`、`djzc.api.config.enable`、`djzc.api.config.disable`、`djzc.api.config.back`、`djzc.dialog.op.status_bar.api_mode`、`.0`、`.1`、`djzc.dialog.op.ext_mode`、`djzc.dialog.op.compat_mode`，数据包与赛扬资源包四语言同步，雪域龙腾主题包保持只覆盖主题术语键。
 - 化学防护与喷火器新增的键：`djzc.armor_cbrn_helmet` / `_chestplate` / `_leggings` / `_boots`，`djzc.flame_thrower`、`djzc.flame_thrower.desc`。`armor_cbrn_helmet` 在赛扬资源包写「防毒面具」，在雪域龙腾写「FMJ05型防毒面具」，其余三件在两个包都用 FFY03 型号名（`FFY03型防化上衣` / `防化裤` / `防毒胶靴`）。
 - `item.minecraft.iron_leggings`、`item.minecraft.shield` 是原版键（原版语言文件提供），不属于 djzc444 语言体系的缺口，扫描未收录键时要排除 `item.minecraft.*`。
 - 新手教程的翻译从 `djzc777.dialog.*` 改名并入通用体系，现为 `djzc.dialog.*`（教程页专属键），条目仍放在配套资源包的 `assets/djzc777/lang/`（58 键 × 4 语言）。`djzc777.load.msg`、`djzc777.tutorial.start.denied`、`djzc777.tutorial.end.complete` 三个键保留原命名空间不变。教程页 dialog 的 fallback 与 zh_cn 已对齐，改文案时两边一起维护。
@@ -690,6 +732,7 @@ function djzc444:weapon/book_opbook
 - `data modify storage <id> set value {…}` 这个语法不合法，`data modify` 必须带路径。清空 storage 只能逐键穷举，比如 `data modify storage djzc444:rocket x set value []`。
 - `data merge storage` 不清除旧键。地图切换时 `airport_*`、`tp_af*` 这些没被新图覆盖的键会留上一张图的值，要清就逐键 `data remove`。
 - 宏函数缺变量会整体失败。`with storage` 调用时正文里任一 `$(key)` 在 Storage 里不存在，整次调用报错且不执行。动态对话框用到的 `map_name`、`minute`、`second` 得一直存在。
+- 宏函数参数在调用时快照。函数内先改 Storage 不会改变本次调用已拿到的 `$(key)` 值；需要「先把片段读进临时键、再拼接」时分两次 `with storage` 调用（`build_gather` 写 `frag_*`，`build_one` 再读出并拼进聚合槽）。
 - 生成实体之后要给它写状态，别用 `@e[tag=xxx,sort=nearest]` 找刚生成的那个。函数的执行位置未必在生成点，场上已有同类实体时很容易点错。给新实体挂一个临时标签，写完状态再摘，比按距离猜稳得多。轰炸指示器那个「第二个标记落地即自爆」的 bug 就是这么来的。
 - 排查「赋值后读回为空」，先看目标路径是不是写完又被后面的清理指令盖了。用哨兵值判一条 `data modify` 到底有没有执行过，比反复读数快。
 - 实体的 `Fire` 是 short。`data merge entity @s {Fire:60}` 不报错，就是不生效，看起来像根本没点燃。得写 `{Fire:60s}`。
@@ -697,6 +740,7 @@ function djzc444:weapon/book_opbook
 - `execute store result storage <id> <path> string …` 不支持，`store result` 只有数字类型。复制字符串用 `data modify storage <id> <path> set from entity @s Team`，配合 `execute if data entity @s Team` 守卫。
 - 改 `minecraft:item_model` 组件不会刷新正在穿戴的渲染，玩家身上还是旧模型（物品栏图标会变）。要换外观必须 `item replace` 重建物品，让装备重新挂载；用分数守卫只在状态变化时做一次，别每 tick 重建。
 - 宏上下文不随函数链传递。`$(d)` 只在被 `with storage` 直接调用的那个函数里有效；把带宏的代码合并进普通函数后，`$(d)` 无值会让整行失败，看起来像「整条系统没跑」。调度层（无宏）和执行层（带宏）要分开，用返回值 `1`/`0` 传「继续/停止」。
+- 字符串拼接可在宏函数里用相邻占位符完成：`$data modify storage djzc:api x set value '$(x)$(frag)'` 展开后就是单引号 SNBT 字符串；因此注入片段不能含单引号或反斜杠。`storage djzc:api` 的多 Addon 聚合就靠这一手，配合 `$(name)` 代入 NBT 路径实现按名字分槽。
 
 ## 9. 配套资源包接口
 
@@ -823,7 +867,7 @@ trigger djzc.map set 1
 以玩家身份打开动态成员用书、教程主页。
 
 ```mcfunction
-function djzc444:dialog/user_dialog
+function djzc444:dialog/userbook_router
 dialog show @s djzc777:tutorial/root
 ```
 
@@ -910,3 +954,17 @@ sleep 模式的结果要等若干 tick，后续逻辑写在 `djzc555:raycast/int
 - 每条项目符号记一项能核实的改动。一项改动带多个结果，用缩进子项展开。测试报告、阶段记录、正式版本变更分开写，按主题归类，别照抄 commit 列表。
 - 该文件面向玩家，**严禁**滥用Git Commit常用句式和计算机专有名词，也不要过度书写技术细节（如果你是人类，可以不受该条约束）
 - 模板，功能调整写 `- 将<对象>从<原行为>调整为<新行为>，<条件或结果>`，问题修复写 `- 修复了<场景>下因<原因>导致的<具体问题>`。结果多、条件绕的时候再补缩进子项。
+
+## 14. djzc.api / Addons Mode
+
+- 总开关：`djzc.option` 假名 `api`；默认 `0`，仅管理员可切换。`debug` 控制示例调试输出，`addon_init` 标记示例 addon 已初始化。
+- `api=0`：兼容模式，六个动态对话框固定走核心（`*_core`），忽略 `storage djzc:api` 的路由槽位；注入片段同样只在 `api=1` 生效。
+- `api=1`：扩展模式，六个动态对话框入口 `djzc444:dialog/<对话框>_router`（`op_router`、`userbook_router`、`tp_system_router`、`map_selection_router`、`type_choose_router`、`type_manage_router`）按 `storage djzc:api` 路由槽位路由到 addon，缺键、空串或 `djzc999:api/noop` 回退核心。
+- `storage djzc:api` 路由槽位：`type_choose_api`、`type_manage_api`、`op_api`、`userbook_api`、`tp_system_api`、`map_selection_api` 填函数 ID。注入槽位：`op_body_api`、`op_label_api`、`userbook_body_api`、`userbook_label_api`、`tp_system_body_api`、`tp_system_label_api`、`map_selection_body_api`、`map_selection_label_api`、`type_choose_body_api`、`type_choose_label_api`、`type_manage_body_api`、`type_manage_label_api` 追加到对应动态对话框 `body`/`actions` 尾部，`type_choose_status_bar_api` 追加到 `type_choose_dialog` 状态栏尾部。
+- 多Addon：`storage djzc:api addons` 是名字列表，各 Addon 片段写在 `addon_slots.<name>.<槽位>`，`addon_registered.<name>` 防重复；`djzc999:api/build` 递归遍历列表（`build_pop` 出队、`build_gather` 宏函数用 `$(name)` 把分槽片段读入 `frag_*`、`build_one` 宏函数再把片段拼进根级聚合槽），每个对话框核心在 `api=1` 时先聚合再复制；数量无固定上限，受命令链与递归深度限制，片段不能含单引号。
+- 槽位缺键、空串、`djzc999:api/noop` 都回退核心，禁止直接展开空宏；`djzc999:api/op`、`djzc999:api/userbook`、`djzc999:api/tp_system`、`djzc999:api/map_selection`、`djzc999:api/type_choose`、`djzc999:api/type_manage` 只做宏展开，`djzc999:api/noop` 只 `return 0`。
+- 六个动态对话框均为 `*_router` → `*_core` → `*_dialog` 三层：router 只做 trigger 清理、`api` 模式与路由槽位判断；core 准备 Storage、聚合注入片段并调用宏模板；dialog 只负责 `$dialog show`。`djzc444:dialog/op_core`、`userbook_core`、`tp_system_core`、`map_selection_core`、`type_choose_core`、`type_manage_core` 是核心逻辑，Addon 接管后可自行调用 `*_core` 回退冬战核心。
+- 管理用书：状态栏在 debug 后显示「API模式：兼容模式/扩展模式」（兼容绿色、扩展黄色）；动作有「切换到扩展模式」（黄，`function djzc999:initialize`）和「切换到兼容模式」（绿，`scoreboard players set api djzc.option 0`），静态 `djzc444:op` 同步带这些按钮；动作区最下方是「示例Addon设置」按钮（白色加粗并带下划线，`show_dialog` 到 `djzc999:op`）。配置对话框的「开启示例Addon」/「关闭示例Addon」分别调用 `djzc999:enable` / `djzc999:disable`，只改示例Addon在 `addon_slots.djzc999` 的分槽片段，不动 `api` 总开关。
+- 示例 addon 命名空间 `djzc999`：`djzc999:load` 注册在 load 标签，加载/重载时广播 `冬季战场-API加载成功`，`debug=1` 时追加 `冬季战场-API示例Addon加载成功`；`djzc999:initialize` 每次执行都设 `api=1` 并调用 `djzc999:enable` 刷新槽位，首次才设 `debug=1`、`addon_init=1` 并弹出 `djzc999:api_tutorial`；`enable` 把名字 `djzc999` 注册进 `addons`（`addon_registered.djzc999` 防重复），写 `type_choose_api=djzc999:type_choose_api_handler`，向 `addon_slots.djzc999` 的全部 `<dialog>_body_api` 分槽写示例文本、全部 `<dialog>_label_api` 分槽写示例按钮（label/tooltip，点击跳转 `djzc999:api_tutorial`）、`type_choose_status_bar_api` 写状态栏示例文本，并调用 `djzc999:api/build` 刷新聚合；`disable` 将 `type_choose_api` 恢复为 `djzc999:api/noop` 并移除 `addon_slots.djzc999` 后重建；`djzc999:type_choose_api_handler` 提示后调用 `djzc444:dialog/type_choose_core` 显示带「示例按钮」和「示例文本」的兵种选择对话框。
+- 启用：`function djzc999:initialize`（内部先设 `api=1`）或在管理用书点「切换到扩展模式」；关闭：`scoreboard players set api djzc.option 0` 或在管理用书点「切换到兼容模式」。
+- 多 addon 共享 `djzc:api`，各自用唯一 name 向 `addons` 注册并写 `addon_slots.<name>.*`，冲突自行协调，官组不兜底。

@@ -21,11 +21,13 @@ execute as @a at @s if score @s djzc.option matches 12 run function djzc444:opti
 execute as @a at @s if score @s djzc.option matches 13 run function djzc444:option/do_kill
 #中止音乐
 execute as @a at @s if score @s djzc.option matches 14 run function djzc444:option/do_stop_music
+#旁观者一键重进
+execute as @a at @s if score @s djzc.option matches 19 run function djzc444:option/spectator_rejoin
 
 #对话框
 execute as @a at @s if score @s djzc.option matches 8 run function djzc444:dialog/scoreboard_dialog
-execute as @a at @s if score @s djzc.option matches 15 run function djzc444:dialog/user_dialog
-execute as @a at @s if score @s djzc.option matches 16 run function djzc444:dialog/tp_dialog
-execute as @a at @s if score @s djzc.option matches 17 run function djzc444:dialog/manage_dialog
-execute if score game djzc.gameflow matches 0 as @a at @s if score @s djzc.option matches 18 run function djzc444:dialog/map_dialog
+execute as @a at @s if score @s djzc.option matches 15 run function djzc444:dialog/userbook_router
+execute as @a at @s if score @s djzc.option matches 16 run function djzc444:dialog/tp_system_router
+execute as @a at @s if score @s djzc.option matches 17 run function djzc444:dialog/type_manage_router
+execute if score game djzc.gameflow matches 0 as @a at @s if score @s djzc.option matches 18 run function djzc444:dialog/map_selection_router
 execute if score game djzc.gameflow matches 1 as @a at @s if score @s djzc.option matches 18 run function djzc444:option/no_map

@@ -16,5 +16,5 @@ scoreboard players set 航空兵 djzc.type 5
 scoreboard players set preset djzc.type 7
 #通过计分板操作，控制预设
 
-function djzc444:dialog/manage_dialog
+function djzc444:dialog/type_manage_router
 #回到对话框

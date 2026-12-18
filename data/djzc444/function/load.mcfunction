@@ -1,9 +1,9 @@
 tellraw @a [{text:"[djzc444] ",color:"aqua"},{translate:"djzc.msg.load",fallback:"冬季战场v1.0.7加载成功！",color:green}]
 tellraw @a [{text:"[djzc444] ",color:"aqua"},{translate:resourcepack.loaded.detect,fallback:"您目前未安装冬季战场相关资源包，可能会缺失部分游戏体验",color:"dark_aqua"}]
-execute unless score boost djzc.option matches 1 run tellraw @a [{text:"[djzc444] ",color:"aqua"},{translate:"djzc.msg.load_unboost",fallback:"检测到您未处于boost模式，点击可启用boost",color:"red",hover_event:{action:"show_text",value:{translate:"djzc.msg.load_unboost.desc",fallback:"启用后，将关闭怪物生成等游戏规则，这是我们推荐的游戏模式"}},click_event:{action:"run_command",command:"function djzc444:option/boost"}}]
-execute if score boost djzc.option matches 1 run tellraw @a [{text:"[djzc444] ",color:"aqua"},{translate:"djzc.msg.load_boost",fallback:"检测到您已处于boost模式，点击可禁用boost",color:"green",hover_event:{action:"show_text",value:{translate:"djzc.msg.load_boost.desc",fallback:"禁用后，游戏将启用怪物破坏地形等规则，建议您在此之前备份存档"}},click_event:{action:"run_command",command:"function djzc444:option/unboost"}}]
+execute unless score boost djzc.option matches 1 run tellraw @a [{text:"[djzc444] ",color:"aqua"},{translate:"djzc.msg.load_unboost",fallback:"检测到您未处于boost模式，点击可启用boost",color:"red"},{translate:"djzc.msg.click_frame",fallback:"[ %1$s ]",with:[{translate:"djzc.dialog.op.boost",fallback:"启用Boost","color":"gold",underlined:true}],hover_event:{action:"show_text",value:{translate:"djzc.msg.load_unboost.desc",fallback:"启用后，将关闭怪物生成等游戏规则，这是我们推荐的游戏模式"}},click_event:{action:"run_command",command:"function djzc444:option/boost"}}]
+execute if score boost djzc.option matches 1 run tellraw @a [{text:"[djzc444] ",color:"aqua"},{translate:"djzc.msg.load_boost",fallback:"检测到您已处于boost模式，点击可禁用boost",color:"green"},{translate:"djzc.msg.click_frame",fallback:"[ %1$s ]",with:[{translate:"djzc.dialog.op.unboost",fallback:"关闭Boost","color":"gold",underlined:true}],hover_event:{action:"show_text",value:{translate:"djzc.msg.load_boost.desc",fallback:"禁用后，游戏将启用怪物破坏地形等规则，建议您在此之前备份存档"}},click_event:{action:"run_command",command:"function djzc444:option/unboost"}}]
 
-execute if score debug djzc.option matches 1 run tellraw @a [{text:"[djzc444] ",color:"aqua"},{translate:"djzc.msg.load_debug",fallback:"检测到您处于debug模式，点击可禁用debug",color:"green",hover_event:{action:"show_text",value:{translate:"djzc.msg.load_debug.desc",fallback:"禁用后，兵种选择和传送系统仅在玩家Y<40时可用"}},click_event:{action:"run_command",command:"scoreboard players set debug djzc.option 0"}}]
+execute if score debug djzc.option matches 1 run tellraw @a [{text:"[djzc444] ",color:"aqua"},{translate:"djzc.msg.load_debug",fallback:"检测到您处于debug模式，点击可禁用debug",color:"green"},{translate:"djzc.msg.click_frame",fallback:"[ %1$s ]",with:[{translate:"djzc.dialog.op.undebug",fallback:"关闭debug","color":"gold",underlined:true}],hover_event:{action:"show_text",value:{translate:"djzc.msg.load_debug.desc",fallback:"禁用后，兵种选择和传送系统仅在玩家Y<40时可用"}},click_event:{action:"run_command",command:"scoreboard players set debug djzc.option 0"}}]
 execute unless score harmony djzc.option matches 0 run tellraw @a [{text:"[djzc444] ",color:"aqua"},{translate:"djzc.msg.load_harmony",fallback:"健康游戏忠告:抵制不良游戏，拒绝盗版游戏。注意自我保护，谨防受骗上当。适度游戏益脑，沉迷游戏伤身。合理安排时间，享受健康生活。",color:"white"}]
 #加载信息
 
@@ -32,6 +32,9 @@ scoreboard objectives add djzc.airport_t dummy {translate:"djzc.scoreboard.airpo
 scoreboard objectives add djzc.stat_kill playerKillCount {translate:"djzc.scoreboard.stat_kill",fallback:"击杀数"}
 scoreboard objectives add djzc.stat_death deathCount {translate:"djzc.scoreboard.stat_death",fallback:"阵亡数"}
 scoreboard objectives add djzc.option trigger {translate:"djzc.scoreboard.option",fallback:"设置"}
+scoreboard players add api djzc.option 0
+scoreboard players add addon_init djzc.option 0
+#扩展模式配置假名，已有存档重载时补建，避免缺分数
 scoreboard objectives add djzc.hp health {translate:"djzc.scoreboard.hp",fallback:"cm"}
 scoreboard objectives add djzc.type dummy {translate:"djzc.scoreboard.type",fallback:"兵种计算"}
 
