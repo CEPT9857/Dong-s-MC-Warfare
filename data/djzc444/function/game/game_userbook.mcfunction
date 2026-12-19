@@ -31,3 +31,4 @@ execute as @a at @s if score @s djzc.option matches 16 run function djzc444:dial
 execute as @a at @s if score @s djzc.option matches 17 run function djzc444:dialog/type_manage_router
 execute if score game djzc.gameflow matches 0 as @a at @s if score @s djzc.option matches 18 run function djzc444:dialog/map_selection_router
 execute if score game djzc.gameflow matches 1 as @a at @s if score @s djzc.option matches 18 run function djzc444:option/no_map
+execute as @a at @s if score @s djzc.option matches 20 run function djzc444:option/do_dummy_menu

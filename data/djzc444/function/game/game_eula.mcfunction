@@ -5,7 +5,7 @@ scoreboard players set @s djzc.join 0
 #欢迎消息
 tellraw @s [{translate:"djzc.msg.join_djzc",fallback:"%1$s，欢迎回到冬季战场！",with:[{selector:"@s"}]}]
 #旁观者一键加入战斗
-execute if entity @s[gamemode=spectator] run tellraw @s [{translate:"djzc.msg.join_djzc_spectator",fallback:"检测到您处于旁观模式，点此一键回到配装处，加入战斗",click_event:{action:"run_command",command:"trigger djzc.option set 19"}}]
+execute if entity @s[gamemode=spectator] run tellraw @s [{translate:"djzc.msg.click_frame",fallback:"[ %1$s ]",with:[{translate:"djzc.msg.join_djzc_spectator",fallback:"检测到您处于旁观模式，点此一键回到配装处，加入战斗",color:"aqua",underlined:true}],click_event:{action:"run_command",command:"trigger djzc.option set 19"}}]
 
 execute unless score @s djzc.eula matches 1 run dialog show @s djzc444:eula_notice
 execute unless score @s djzc.eula matches 1 run function djzc444:weapon/book_userbook

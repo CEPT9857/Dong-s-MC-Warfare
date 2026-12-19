@@ -45,12 +45,12 @@ datapacks/djzc444/
     │   ├── advancement/
     │   │   ├── fight/             可见战绩与武器成就，root 在加载和开局时发
     │   │   ├── intro/             增益介绍成就
-    │   │   └── tool/              隐藏工具成就，航空兵解锁、刺雷
+    │   │   └── tool/              隐藏工具成就，航空兵解锁、刺雷、测试假人右键交互
     │   ├── damage_type/           missile / mine / flame 伤害类型
     │   ├── dialog/
     │   │   ├── *.json             静态对话框（协议、阵营、步话机、统计、管理用书等）
     │   │   └── wiki/              百科全书页面，含两张地图的分页
-    │   ├── enchantment/           burstshot、chemical_protection、ggne_impact、recoil 附魔
+    │   ├── enchantment/           burstshot、chemical_protection、ggne_impact、recoil、dummy_spawner 附魔
     │   ├── item_modifier/         轰炸/雷枪耐久，以及护甲纹饰同步的修饰器
     │   ├── predicate/             位置、装备、按键、状态谓词
     │   └── function/
@@ -221,9 +221,10 @@ trigger <objective> set <value>
 | `djzc.tp` | 选传送目的地 | 编号见[5.1](#51-传送编号)，能不能去由对应 `tp/` 函数判 |
 | `djzc.ctmsg` | CT 步话机 | `1` 赞成、`2` 反对、`3` 冲锋、`4` 撤退、`5` 发现敌人、`6` 请求支援、`7` 掩护、`8` 彩蛋、`9-12` 进攻 A-D、`13-16` 防守 A-D |
 | `djzc.tmsg` | T 步话机 | 编号同上，由 `function/tmsg/` 里对应编号的函数处理 |
-| `djzc.option` | 成员用书和菜单操作 | `1-7` 侧边栏统计、`8` 统计菜单、`9` 加入 CT、`10` 加入 T、`11` 兵种选择、`12` 步话机、`13` 重新部署、`14` 中止个人音乐、`15` 成员用书、`16` 传送系统、`17` 兵种管理、`18` 地图选择、`19` 旁观者一键重进（`option/spectator_rejoin`）；`100-108` 为新手教程按钮（见[7.5](#75-新手教程djzc777)），由 `djzc777:tutorial/option` 每 tick 消费 |
+| `djzc.option` | 成员用书和菜单操作 | `1-7` 侧边栏统计、`8` 统计菜单、`9` 加入 CT、`10` 加入 T、`11` 兵种选择、`12` 步话机、`13` 重新部署、`14` 中止个人音乐、`15` 成员用书、`16` 传送系统、`17` 兵种管理、`18` 地图选择、`19` 旁观者一键重进（`option/spectator_rejoin`）、`20` 打开测试假人控制台（`option/do_dummy_menu`）；`100-108` 为新手教程按钮（见[7.5](#75-新手教程djzc777)），由 `djzc777:tutorial/option` 每 tick 消费 |
 | `djzc.eula` | 用户协议 | 点同意提交 `-1`，tick 处理成 `1` 并打开阵营选择。`1` 表示已同意 |
 | `djzc.map` | 地图选择 | `1` 冬季战场（`dz_djzc`）、`2` 教程-基础教程（`jc_basic`） |
+| `djzc.test_dummy` | 测试假人对话框按钮 | `1-6` 头盔/胸甲/护腿/靴子/主手/副手←玩家主手物品、`7` 复制玩家全身装备给假人、`8` 假人装备复制给玩家、`9` 清空假人装备、`10` 回满选中假人、`11/12/13` 假人加入CT/T/退出队伍（兼容保留，控制台队伍改由`team_sel`单选项控件加「保存配置」应用）、`14` 移除选中假人、`15` 重新打开测试假人控制台（兼容保留）、`21/22` 生成200HP/20HP无兵种假人、`23` 回满全部假人、`24` 清除全部假人、`25` 领取假人召唤器、`40` 选中假人改为无兵种、`41-48` 选中假人改为1-8号兵种（40-48为兼容保留，控制台兵种按钮改走`dynamic/run_command`→`type_pick`）；仅创造模式或debug模式玩家可提交 |
 
 ### 5.1 传送编号
 
@@ -329,7 +330,7 @@ function djzc444:weapon/book_opbook
 | `djzc444:type_choose` | 静态兵种选择页（8 个按钮） | `tutorial_gui3` 里的「兵种选择」链接 |
 | `djzc444:userbook` | 静态成员用书 | G 键快捷菜单、暂停菜单、百科返回链接 |
 | `djzc444:op` | 静态管理用书 | `/dialog show @s djzc444:op` |
-| `djzc999:api_tutorial` | djzc.api扩展开发微教程 | `djzc999:initialize`、兵种选择对话框的「示例按钮」或「示例文本」 |
+| `djzc999:api_tutorial` | djzc.api扩展开发微教程，说明三层结构、六个路由槽位和注入槽位，并提示详见开发文档；按钮为「一键关闭示例Addon，继续游戏」「保持示例Addon开启，开始开发」「返回冬战成员用书」 | `djzc999:initialize`、兵种选择对话框的「示例按钮」或「示例文本」 |
 | `djzc999:op` | 示例Addon设置对话框 | 管理用书动作区最下方的「示例Addon设置」按钮 |
 | `djzc444:wiki/wiki_notice` | 百科全书主页 | 成员用书里的「百科全书」链接 |
 | `djzc444:wiki/wiki_before_play` | 玩前必看 | 百科主页 |
@@ -363,6 +364,7 @@ function djzc444:weapon/book_opbook
 | `djzc444:dialog/type_manage_router` → 核心 `dialog/type_manage_core` → `dialog/type_manage_dialog` | 兵种管理系统（复选框、预设、确认）；扩展模式按 `type_manage_api` 路由 | `storage djzc:type_manage` | `djzc.option=17` |
 | `djzc444:dialog/op_router` → `dialog/op_core` → `dialog/op_dialog` | 带实时状态栏的管理用书；扩展模式按 `op_api` 路由 | `storage djzc444:op` | 右键管理用书、成员用书「冬战管理用书」链接 |
 | `djzc444:dialog/map_selection_router` → `dialog/map_selection_core` → `dialog/map_selection_dialog` | 地图选择页（1/2）；扩展模式按 `map_selection_api` 路由 | `storage djzc:game` | `djzc.option=18` |
+| `djzc444:option/test_tool/dummy/config_core` → `option/test_tool/dummy/config_dialog` | 测试假人控制台（假人系统唯一的对话框，3列排版）：根级`inputs`有三个控件——`hp`（`minecraft:number_range`，start=10、end=200、step=20，initial为选中假人生命上限，未选中时20）、`team_sel`（`single_option`，id `0`/`1`/`2`分别对应无队伍/CT/T，initial按选中假人当前队伍置true）、`mode`（`minecraft:number_range`，start=1、end=3、step=1，initial为玩家当前召唤器模式）；正文显示选中假人编号/队伍/兵种/生命/6槽位状态（未选中时显示未选中提示，状态翻译键后缀用`sel_state`）、模式说明、当前模式和操作提示；`exit_action`为「保存配置」按钮；actions有23个按钮，顺序为领取假人召唤器、回满全部假人、清除全部假人、6槽位←主手、复制玩家装备、假人装备给玩家、清空假人装备、无兵种+8个兵种、回满假人血量、移除该假人。`exit_action`的`dynamic/run_command`模板调`save_config`（参数`hp`、`mode`、`team`：写回选中假人生命上限并回满、应用队伍选项并调`lib_armor_sync`刷新换色、保存玩家模式，提示后随`exit_action`退出对话框，不再重新打开）；兵种按钮用`dynamic/run_command`模板调`type_pick`（有选中假人时改其兵种；没有选中假人时把滑块`mode`同步保存到玩家`djzc.test_dummy_mode`，用`hp`滑块和点击的兵种按该模式放置假人并自动选中）；有选中假人时左键召唤器按其生命上限、兵种和6槽位装备生成满血假人；不参与扩展模式注入 | `storage djzc:test_dummy`（由 `config_core` 现场写入，含 `sel_state`、`hp_ini`、`team_none_ini`/`team_ct_ini`/`team_t_ini`、`mode_ini`、`template_save_config`、`template_type_0`…`template_type_8`） | 空手右键测试假人、持假人召唤器右键、管理用书「测试假人控制台」链接（`djzc.option=20`→`option/do_dummy_menu`→`menu`） |
 
 6个动态对话框的顶层 `body` 数组末尾和 `actions` 数组末尾都有注入点，槽位为 `userbook_body_api`/`userbook_label_api`、`tp_system_body_api`/`tp_system_label_api`、`map_selection_body_api`/`map_selection_label_api`、`op_body_api`/`op_label_api`、`type_choose_body_api`/`type_choose_label_api`、`type_manage_body_api`/`type_manage_label_api`；`type_choose` 另有 `type_choose_status_bar_api` 注入到状态栏 `contents` 尾部。
 
@@ -375,6 +377,7 @@ function djzc444:weapon/book_opbook
 - `djzc:game`，`minute` 和 `second` 由 `second.mcfunction` 每秒写，`map_name` 由地图配置写。被 `$(...)` 引用的键缺一个，整次宏调用报错，对话框不显示。
 - `djzc:type_manage`，`jzb`…`bzb` 是 `0/1` 开关，`*_color` 文本颜色，`*_ini` 复选框初值，`preset1`…`preset8` 预设单选初值，`template_preset` 和 `template_confirm` 是 `dynamic/run_command` 模板，`minute`、`second` 是时间；`type_choose_body_api`、`type_choose_label_api`、`type_choose_status_bar_api` 与 `type_manage_body_api`、`type_manage_label_api` 是 `api=1` 时从 `storage djzc:api` 聚合槽复制的注入片段，`api=0` 或缺失时均为空串。
 - `djzc444:op`，`boost`、`debug`、`gameflow`、`harmony`、`missile_mode`、`track_type`、`api` 是数值，`*_color` 是状态栏颜色，`op_body_api`、`op_label_api` 是聚合后的注入片段。
+- `djzc:test_dummy`，`sel_state` 是 `sel`/`none`（选择状态翻译键后缀），`uid`、`hi`、`hd`、`hm` 是编号与生命数值，`hp_ini` 是生命值滑块初始值（有选中假人时为其生命上限，否则20），`team` 是 `none`/`CT`/`T`，`team_none_ini`/`team_ct_ini`/`team_t_ini` 是 `team_sel` 单选控件三个选项的布尔初值，`team_color` 和六个 `*_color` 是文本颜色，`type` 是`none`或1-8号兵种代码（对应翻译键`djzc.type_<兵种>`）；`spawn_hp`、`spawn_type`是`prepare_spawn`写入并传给`summon_pair`的宏参数，`spawn_x`/`spawn_y`/`spawn_z`是射线落点坐标；`mode_ini`是召唤器模式滑块初始值；`template_save_config` 和 `template_type_0`…`template_type_8` 是控制台「保存配置」(`exit_action`)与9个兵种按钮的 `dynamic/run_command` 模板字符串（保存模板带 `hp`、`mode`、`team_sel` 三个控件参数，`team_sel` 取 `single_option` 的选项 id；兵种模板带 `hp`、`mode`、`type` 三个控件/常量参数）。
 
 ### 6.3 对话框关系
 
@@ -403,7 +406,7 @@ function djzc444:weapon/book_opbook
 | `djzc444:dialog/type_choose_core`、`dialog/type_manage_core`、`dialog/op_core`、`dialog/userbook_core`、`dialog/tp_system_core`、`dialog/map_selection_core` | 六个动态对话框的核心准备与宏模板调用 | 准备 Storage、`api=1` 时聚合注入片段，再调用对应 `*_dialog` 宏模板；Addon 接管后可自行调用 `*_core` 回退核心 |
 | `djzc999:api/type_choose`、`api/type_manage`、`api/op`、`api/userbook`、`api/tp_system`、`api/map_selection`、`api/noop` | 扩展接口宏隔离层与默认占位函数 | 需要 `with storage djzc:api` 调用；正文只有 `$function $(<槽位>_api)` 或 `return 0` |
 | `djzc999:api/build`、`api/build_pop`、`api/build_gather`、`api/build_one` | 多Addon注入片段递归聚合 | 各动态对话框核心在 `api=1` 时调用 `build`；`build_pop` 出队并清 `frag_*`，`build_gather` 宏函数按 `name` 读分槽写入 `frag_*`，`build_one` 宏函数再把 `frag_*` 拼进根级聚合槽；宏参数在调用时快照，所以读分槽与拼接必须分两次 `with storage` 调用；`addons` 列表遍历完自动结束 |
-| `djzc999:initialize`、`djzc999:enable`、`djzc999:disable`、`djzc999:load`、`djzc999:type_choose_api_handler` | 示例 addon 初始化、分槽开关、加载提示与路由示例 | `initialize` 每次执行都会设 `api=1` 并调 `enable` 刷新槽位，首次才设 `debug=1`、`addon_init=1` 并弹教程；`enable` 注册名字到 `addons`、写 `addon_slots.djzc999.*` 并调用 `djzc999:api/build`，`disable` 恢复占位并移除 `addon_slots.djzc999`，两者不动 `api`；`load` 注册在 load 标签 |
+| `djzc999:initialize`、`djzc999:enable`、`djzc999:disable`、`djzc999:load`、`djzc999:type_choose_api_handler` | 示例 addon 初始化、分槽开关、加载提示与路由示例 | `initialize` 每次执行都会设 `api=1`，仅首次（`addon_init` 不为 `1`）才调 `enable` 开启示例Addon并写入分槽、设 `debug=1`、`addon_init=1` 并弹教程；已初始化后再次切换扩展模式不会自动启用示例Addon；`enable` 注册名字到 `addons`、写 `addon_slots.djzc999.*` 并调用 `djzc999:api/build`，`disable` 恢复占位并移除 `addon_slots.djzc999`，两者不动 `api`；`load` 注册在 load 标签 |
 | `djzc777:tutorial/start`、`djzc777:tutorial/end` | 开始或结束实境教程 | 要玩家当 `@s` 执行，会改教程阶段分值、阵营、重生点和玩家位置，还依赖固定地图坐标。开始页按钮现在走 `djzc.option=106` 而不是独立 `open` 函数 |
 | `djzc444:option/no_clever` | 防作弊：非教程地图误用一键占点 trigger 时扣 75 血并提示 | 由占点按钮在地图不符时转发；玩家死亡后额外提示并 `schedule clear` |
 | `djzc444:game/start`、`game/end_custom`、`game/end_ct`、`game/end_t` | 开始或结束一局 | 内部流程函数，直接调会动全局对局状态 |
@@ -413,7 +416,7 @@ function djzc444:weapon/book_opbook
 | `djzc444:points/airport_x` | 机场补给与地对空导弹触发 | 宏读 `airport_ct` / `airport_t` |
 | `djzc444:game/game_starter_x`、`game_starter_display`、`game_starter_nodisplay`、`game_starter_reset` | 启动器展示框检测、盔甲架高亮/清除、开局复位 | 宏读启动器坐标和 `frame_facing` |
 | `djzc444:game/lib_*` | 战斗与支援机制 | tick 调度，内部实现 |
-| `djzc444:game/lib_armor_sync`、`game/lib_armor_sync/ct`、`game/lib_armor_sync/t` | 换队、首次入队或发白板时同步全身盔甲的纹饰材料 | 全场扫描，按 `team` 判 CT/T，只改 `trim` 组件，不碰耐久和附魔。换队、发装备、切和谐模式时主动请求一次，`second` 每秒再兜底一次 |
+| `djzc444:game/lib_armor_sync`、`game/lib_armor_sync/ct`、`game/lib_armor_sync/t`、`game/lib_armor_sync/all_of_dummy` | 换队、首次入队或发白板时同步全身盔甲的纹饰材料，同时兼容测试假人（`mannequin`） | 全场扫描，按 `team` 判 CT/T，只改 `trim` 组件，不碰耐久和附魔；玩家走 `all_of_player`（背包、护甲、主手、副手、光标、合成格），假人走 `all_of_dummy`（只扫 4 个护甲槽和主副手）；假人与玩家一样按 `djzc444.armor_team` 判是否已同步，盾牌按队伍/和谐模式/`scj` 换。换队、发装备、切和谐模式时主动请求一次，`second` 每秒再兜底一次 |
 | `djzc444:weapon/shield` | 统一发 tv 盾作为白板，随后由 `lib_armor_sync` 按队伍/兵种/和谐模式替换 | 由 `suit_jzb` / `suit_scj` 调用，要玩家当 `@s` |
 | `djzc555:raycast/block`、`raycast/entity` | 通用射线检测入口 | 可配 `ray_sleep` 让检测跨 tick 走，结果走 `internal/on_result` 回调 |
 | `djzc555:raycast/ground`、`raycast/rocket` | 轰炸指示器和雷枪的玩法入口 | 固定即时、固定开轨迹粒子，参数见[7.4](#74-射线检测雷枪与轰炸指示器djzc555--djzc444gamelib_) |
@@ -422,6 +425,7 @@ function djzc444:weapon/book_opbook
 | `djzc666:game/lib_missile_*`、`missile_scan`、`missile_fox`、`missile_rifle`、`missile_sam` | 导弹制导、近炸引信、扫描与发射 | 发射函数由成就奖励调用 |
 | `djzc888:map_swich`、`dz_djzc/main`、`jc_basic/main`、`game_map_selection`、`tick` | 地图元数据注册与选择 | `map_swich` 按 `map djzc.map` 调地图配置写 `storage djzc:map`，`game_map_selection` 由 tick 调 |
 | `djzc444:option/test_tool/*` | 开发测试工具 | 只给调试用 |
+| `djzc444:option/test_tool/dummy/*` | 测试假人工具：`menu` 打开唯一的测试假人控制台（`option/do_dummy_menu` 清 trigger 后转调），管理用书里「测试假人控制台」链接走 `djzc.option=20`，`config_core` 汇总选中假人状态、滑块与队伍控件初始值和动态命令模板后打开 `config_dialog`（唯一控制台宏模板，展开缩进写法），`config_dialog` 带 `hp`/`team_sel`/`mode` 三个根级 `inputs` 控件、23个按钮和 `exit_action`「保存配置」；`save_config`（宏，参数`hp`、`mode`、`team`）把生命值写回选中假人的上限并回满、按 `team`（0无队伍/1CT/2T）应用队伍并调 `game/lib_armor_sync` 刷新换色、保存玩家模式，提示后随 `exit_action` 退出对话框（不调用 `config_core`，否则退出后会把对话框重新拉起）；`type_pick`（宏，参数`hp`、`mode`、`type`）在有选中假人时改其兵种并走 `type_apply`，没有选中假人时把`mode`写入玩家 `djzc.test_dummy_mode`、把`hp`/`type`写入 `spawn_hp`/`spawn_type`，调 `spawner_dispatch` 按模式放置后由 `select_new` 按 `#next` 编号设选中并刷新控制台；`spawn`/`spawn_20` 生成200HP/20HP无兵种假人，`prepare_spawn` 有选中假人时把其生命上限和兵种读入 `spawn_hp`/`spawn_type`，否则200HP无兵种（由 `spawner_left` 调用），`spawner_dispatch` 按玩家 `djzc.test_dummy_mode` 分发到 `spawner_mode1`/`2`/`3`，`summon_pair`（宏，读`spawn_hp`/`spawn_type`）在当前位置生成mannequin和同位置interaction并绑定编号、生命、兵种与相反阵营，`spawn_finish` 套用兵种、把选中假人的6槽位装备复制给新假人、重置新假人 `djzc444.armor_team` 并调 `game/lib_armor_sync` 后收尾，`type_apply`以假人为`@s`执行`type/type_<兵种>`（无兵种只调`tag_clear`），`change_type`按trigger 40-48改兵种（兼容保留），`team_ct`/`team_t`/`team_none`为旧trigger 11-13兼容保留；`on_interact`、`config_core`、`equip_*`、`heal_one`、`remove_one`为右键配置与控制台链路；`spawner_give`/`spawner_right`/`spawner_left`/`spawner_mode1`/`spawner_mode2`/`spawner_mode3`/`spawner_place`/`spawner_place_at`为假人召唤器道具链路，`spawner_right`调`config_core`打开控制台，`spawner_left` 检查主手召唤器和旁观者后调 `prepare_spawn` 再调 `spawner_dispatch`；`hitbox_tick`每 tick 清理配对假人已不存在的孤立交互实体并开合交互框；`load`/`tick`已挂到`djzc444:load`/`djzc444:tick` | 右键配置仅创造模式或debug模式玩家且主手为空时生效；`spawn*`/`menu`要玩家当`@s`执行；`type_apply`以假人为`@s`，`type/type_*`里的`give @s`等玩家专属命令对假人静默失败，`item replace entity @s armor.*`盔甲和兵种tag正常生效；假人召唤器左键由`post_piercing_attack`附魔触发（要求饥饿值大于6），右键由`djzc.r_click6`检测 |
 
 ### 7.1 地图元数据接口（`djzc888`）
 
@@ -602,8 +606,8 @@ function djzc444:weapon/book_opbook
 | `djzc.time`、`djzc.time2`、`djzc.time3` | 对局时钟、常驻时钟和占点计算。`time2` 上另有虚拟玩家 `d_tip`，用于教程占 D 点时的滚动提示计时 | 内部状态 |
 | `djzc.option` | 菜单请求，也存 boost/debug/harmony/missile_mode/track_type/api/addon_init 等配置 | 玩家通过 trigger 交请求，配置分值属于内部状态 |
 | `djzc.type` | 兵种选择、启用状态、预设及相关常量 | 内部状态 |
-| `djzc.r_click2`、`djzc.r_click3`、`djzc.r_click4`、`djzc.r_click5`、`djzc.r_click7` | 物品使用行为检测 | 内部状态，由 `minecraft.used:*` 准则驱动。`r_click5` 轰炸指示器，`r_click4`（棕色鸡蛋）当前无读写方。雷枪已改为 `consume_item` 成就触发，不再使用 `r_click6` |
-| `djzc.prepare`、`djzc.tp`、`djzc.type_choose`、`djzc.ctmsg`、`djzc.tmsg`、`djzc.eula`、`djzc.map` | 玩家输入 trigger | 交互入口，值域见[第 5 节](#5-玩家输入接口trigger) |
+| `djzc.r_click2`、`djzc.r_click3`、`djzc.r_click4`、`djzc.r_click5`、`djzc.r_click6`、`djzc.r_click7` | 物品使用行为检测 | 内部状态，由 `minecraft.used:*` 准则驱动。`r_click5` 轰炸指示器，`r_click6`（诡异菌钓竿）假人召唤器右键，`r_click4`（棕色鸡蛋）当前无读写方。雷枪已改为 `consume_item` 成就触发，不使用 `r_click6` |
+| `djzc.prepare`、`djzc.tp`、`djzc.type_choose`、`djzc.ctmsg`、`djzc.tmsg`、`djzc.eula`、`djzc.map`、`djzc.test_dummy` | 玩家输入 trigger | 交互入口，值域见[第 5 节](#5-玩家输入接口trigger) |
 | `djzc.tutorial` | 新手教程阶段 | 普通 dummy。等待态 `1`/`3`/`5`/`7`/`9`，弹窗后偶数 `2`/`4`/`6`/`8`/`10`，按钮 +1 推进；`-1` 主动结束、`-2` 已看过出口结束页。不是玩家 trigger |
 | `djzc.stat_*`、`djzc.count_*`、`djzc.fight*`、`djzc.CT`、`djzc.T`、`djzc.occupy` | 统计数据和对局记录 | 用于统计或展示，写入规则见[7.6](#76-统计与其他系统) |
 | `djzc.airport_ct`、`djzc.airport_t` | 机场补给倒计时 | 内部状态，由 `airport_x` 改 |
@@ -614,6 +618,7 @@ function djzc444:weapon/book_opbook
 | `djzc666.flame_calc`、`djzc666.flame_uid` | 喷火器：`flame_calc` 装段指针与常量（`#seg`/`#d`/`#go`/`#forty`），`flame_uid` 分发施法者唯一 uid（`#uid` 递增） | 内部状态 |
 | `djzc.cbrn_model` | 化学防护头盔模型状态：`0` 未处理、`1` 单独面具、`2` 面具+头罩一体。只在状态变化时重建头盔；头部失去化学保护附魔（含头槽为空）时清零，避免缓存骗过同步 | 内部状态 |
 | `djzc.hp` | 玩家血量显示（`health` 准则） | 显示接口 |
+| `djzc.test_dummy`、`djzc.test_dummy_hp`、`djzc.test_dummy_prev`、`djzc.test_dummy_uid`、`djzc.test_dummy_calc`、`djzc.test_dummy_type`、`djzc.test_dummy_mode` | 测试假人：`test_dummy` 是对话框按钮 trigger；`test_dummy_hp` 存假人生命上限（整数），`test_dummy_prev` 存上次生命×10（交互实体上借用该目标存 `1`/`0` 表示交互框开合），`test_dummy_uid` 存配对编号，`test_dummy_calc` 存 `#ten`、`#forty`、`#prev` 等临时计算值，`test_dummy_type` 存假人兵种（0无兵种、1-8对应八个兵种），`test_dummy_mode` 存玩家手中的假人召唤器模式（1/2/3，默认1） | 内部状态，由 `option/test_tool/dummy/*` 读写 |
 
 ### 8.2 游戏流程状态
 
@@ -652,6 +657,8 @@ function djzc444:weapon/book_opbook
 | `djzc555:raycast` | `result`、`particle` | `result` 装 `hit`、`x`/`y`/`z`、`distance`、`steps`、`uid` 等，读完清理；`particle` 装 `id`、`delta`、`speed`、`count`、`mode`、`viewers`，由 `raycast/particle/*` 预设写入，start 复制到每条射线 marker |
 | `djzc666:flame` | `d`、`uid`、`caster_team` | 喷火器宏来源。`sweep` 每段写 `d`（0.5 的倍数），`step` 用 `with storage` 取；`caster_team` 从 `Team` 复制，无队伍为空串，供 `burn` 做同队豁免 |
 | `example:data` | `arr`、`arr_temp` | 只给 `option/test_tool` 开发示例用 |
+| `djzc:test_dummy` | `sel_state`、`uid`、`hi`、`hd`、`hm`、`hp_ini`、`team`、`team_none_ini`、`team_ct_ini`、`team_t_ini`、`team_color`、`head_color`、`chest_color`、`legs_color`、`feet_color`、`mainhand_color`、`offhand_color`、`type`、`spawn_hp`、`spawn_type`、`spawn_x`、`spawn_y`、`spawn_z`、`mode_ini`、`template_save_config`、`template_type_0`…`template_type_8` | 测试假人控制台宏参数（含滑块与队伍控件初值和动态命令模板）与生成宏参数，见[6.2](#62-动态内联对话框) |
+| `djzc:test_dummy_hit` | `di`、`dd`、`hi`、`hd`、`hm` | 测试假人受击播报和回满血的宏参数 |
 
 ### 8.4 实体标签
 
@@ -674,6 +681,12 @@ function djzc444:weapon/book_opbook
 | `djzc666_dir` | 导弹向量制导内部标记 |
 | `flame_hit` | 喷火器本 tick 已结算标记，`lib_flame_fire` 每 tick 开头清空，配合 `tag=!` 让同一目标每 tick 只受一次伤害 |
 | `flame_caster_<uid>` | 喷火器施法者唯一标签，`uid` 由 `djzc666.flame_uid` 分发；`step` 只排除 `flame_caster_<自己>`，多人同时喷火不会互相被排除，`fire` 结束时移除 |
+| `djzc.test_dummy` | 测试假人（`minecraft:mannequin`）本体 |
+| `djzc.test_dummy_hit` | 与测试假人同位置的交互实体（`minecraft:interaction`），右键触发配置 |
+| `djzc.test_dummy_sel` | 当前选中的测试假人，配置对话框操作的目标 |
+| `djzc.test_dummy_new` | 刚生成的假人与交互实体上的临时标签，写完编号和生命后立刻摘掉 |
+| `djzc.test_dummy_cfg` | 每 tick 重新计算：主手为空且是创造模式或debug模式的玩家，用于开合附近交互框 |
+| `djzc.test_dummy.spawner` | 假人召唤器道具的`custom_data.tags`，`select_dummy_spawner`谓词用它识别主手或副手的召唤器 |
 
 ### 8.5 谓词
 
@@ -686,6 +699,9 @@ function djzc444:weapon/book_opbook
 | `djzc444:select_fly` | 主手/副手物品带 `fly` 标签 |
 | `djzc444:select_msg` / `select_userbook` / `select_opbook` | 成书物品标签检测 |
 | `djzc444:select_carrot_on_a_stick` | 手持胡萝卜钓竿，现在由计分板路径替代，谓词留着 |
+| `djzc444:select_dummy_spawner` | 主手或副手物品的`custom_data.tags`含`djzc.test_dummy.spawner`，假人召唤器检测 |
+| `djzc444:is_sneaking` | 玩家潜行状态，假人召唤器模式1复制`crouching`姿态用 |
+| `djzc444:is_fall_flying` | 玩家滑翔状态，假人召唤器模式1复制`fall_flying`姿态用 |
 | `djzc444:move_0` | 玩家移动速度为 0 |
 | `djzc666:missile_locked` | 导弹锁定状态（发光效果等级 5） |
 
@@ -698,13 +714,15 @@ function djzc444:weapon/book_opbook
 - 附魔 `djzc444:ggne_impact`（贯穿），最高1级，只挂在神枪上。三叉戟命中方块走 `hit_block`，`lib_trident_ggne_impact` 用 `on origin` 取投掷者；命中实体走 `post_attack`（投掷命中、近战/突刺命中都算，`affected` 取 `victim`），`lib_trident_ggne_impact_attack` 用 `on attacker` 取攻击者。两条路最后都交给 `lib_trident_ggne_impact_team`，以命中点为圆心对1格内敌方结算 `djzc444:ggne` 伤害，击杀记在攻击者头上。
 - 附魔 `djzc444:recoil`（后坐力），最高3级，挂在弩上。弹射物发射时 `projectile_spawned` 调 `lib_recoil_mark`，用 `on origin` 给发射者挂 `djzc.recoil_fire` 标签；下一 tick 的 `tick` 组件在 `requirements` 里用 `nbt` 谓词查到该标签后，用 `apply_impulse` 沿局部后方施加 `magnitude` 0.4×等级的冲量（`coordinate_scale` 取 `[1,0,1]` 水平化，同原版 `lunge`），再调 `lib_recoil_clear` 清标，一次发射只推一次。一键三连·MKIII 默认附2级。
 
+- 附魔 `djzc444:dummy_spawner`（假人召唤），最高1级，只给假人召唤器道具用。物品带`piercing_weapon={}`组件后，左键触发`minecraft:post_piercing_attack`，`run_function`调`option/test_tool/dummy/spawner_left`按玩家`djzc.test_dummy_mode`分发三种模式；该效果要求玩家饥饿值大于6（MC-304217，对自定义附魔同样生效）。
+
 ### 8.7 成就
 
 | 成就组 | 用途 |
 | --- | --- |
 | `djzc444:fight/*` | 可见战斗统计与武器成就，`root` 在加载和对局开始时授予，`count_*` 记本局击杀/占点。`unusual`「不走寻常路」由 `advancement/detection` 在 B 点先于 A 点被占领时授予当时站在 B 点内的 T 队玩家；`hyw`「何意味……」是隐藏成就，进入 `x=-407..-401,y=41..44,z=-755..-752` 触发 |
 | `djzc444:intro/*` | 增益介绍成就，加载时从 `intro/root` 全部授予 |
-| `djzc444:tool/root`、`tool/hkb`、`tool/cl` | 隐藏工具成就，`hkb` 用于航空兵解锁，`cl` 用于刺雷 |
+| `djzc444:tool/root`、`tool/hkb`、`tool/cl`、`tool/dummy_interact` | 隐藏工具成就，`hkb` 用于航空兵解锁，`cl` 用于刺雷，`dummy_interact` 由 `minecraft:player_interacted_with_entity` 对 `djzc.test_dummy_hit` 交互实体触发，奖励函数 `option/test_tool/dummy/on_interact` 开头立刻撤销以便重复触发 |
 | `djzc666:tool/*` | 隐藏发射/扫描/喷火触发器。`missile_*` 生成导弹或执行扫描后立刻撤销；`flame_thrower` 走 `minecraft:using_item`，每 tick 对使用中的木炭触发一次，奖励函数 `game/lib_flame_fire` 开头立刻撤销，形成长按持续喷射 |
 
 ### 8.8 翻译键与地图解耦
@@ -712,8 +730,10 @@ function djzc444:weapon/book_opbook
 - 地图相关显示文本统一用 `djzc.map.<地图代码>.*`，例如 `djzc.map.dz_djzc.point_a`、`djzc.map.jc_basic.respawn_sky_ct`。
 - 百科地图页标题和简介用 `djzc.dialog.wiki.map_<地图代码>.title` / `.body1`。
 - 新增地图时一起补 `assets/djzc444/lang/*.json` 里的 `djzc.map.<code>.*` 键，`djzc.dialog.wiki.map_<code>.title` / `.body1` 键，`data/djzc444/dialog/wiki/wiki_map_<code>.json`，`wiki_map.json` 里的页面链接，以及 `djzc888:<code>/main.mcfunction` 和 `unique.mcfunction`。
-- 数据包内 `assets/djzc444/lang/` 提供备用翻译（当前 693 键 × 4 语言），`assets/minecraft/lang/` 另有 43 键 × 4 语言，配套资源包 `赛扬的冬季战场` 的 `assets/djzc444/lang/` 为 692 键 × 4 语言（少 `enchantment.djzc.chemical_protection`，其余逐键一致，行尾统一为 LF）。对话框带 `fallback`，完整本地化还是得加载资源包。
+- 数据包内 `assets/djzc444/lang/` 提供备用翻译（当前 756 键 × 4 语言），`assets/minecraft/lang/` 另有 43 键 × 4 语言，配套资源包 `赛扬的冬季战场` 的 `assets/djzc444/lang/` 为 755 键 × 4 语言（少 `enchantment.djzc.chemical_protection`，其余逐键一致，行尾统一为 LF）。对话框带 `fallback`，完整本地化还是得加载资源包。
+- 测试假人新增 60 个键：计分板名 `djzc.scoreboard.test_dummy*` 7 个，播报与提示 `djzc.msg.test_dummy.*` 11 个，对话框 `djzc.dialog.test_dummy.*` 36 个，兵种通用名 `djzc.type_none` 1 个，召唤器道具 `djzc.test_dummy.spawner*` 4 个（含 `.desc1`…`.desc3`），附魔名 `enchantment.djzc.dummy_spawner` 1 个，数据包与赛扬资源包四语言同步；控制台合并后新增 `djzc.dialog.test_dummy.status.sel`、`djzc.dialog.test_dummy.status.none`、`djzc.msg.test_dummy.saved_config`，并同步更新 `menu`、`type_tip`、`spawner_apply`、`spawner_body` 与召唤器道具 `.desc1`…`.desc3` 文案；队伍控件新增 `djzc.dialog.test_dummy.team_label`。
 - 提示文本新增 4 个键：`djzc.msg.click_frame`（`[ %1$s ]` 点击框）、`djzc.msg.no_api`、`djzc.msg.join_djzc`、`djzc.msg.join_djzc_spectator`，数据包与赛扬资源包四语言同步；`load` 的 boost/debug 提示、`game/end_custom`、`djzc777:tutorial/end` 与 `djzc999:enable` 的可点击文本统一用 `click_frame` 包裹动作标签。
+- API 教程对话框补充 3 个键：`djzc.api.tutorial.doc`（指向开发文档第14节）、`djzc.api.tutorial.quit`（一键关闭示例Addon，继续游戏）、`djzc.api.tutorial.develop`（保持示例Addon开启，开始开发）；`djzc.api.tutorial.body1`…`body4` 已按当前三层架构与六路由槽位更新，数据包与赛扬资源包四语言同步。
 - 扩展开发示例与管理用书新增 23 个键：`djzc.api.type_choose`、`djzc.api.load`、`djzc.api.load_addon`、`djzc.api.tutorial.title`、`djzc.api.tutorial.body1`…`body4`、`djzc.api.tutorial.back`、`djzc.api.example_button.label`、`djzc.api.example_button.tooltip`、`djzc.api.example_text`、`djzc.api.config.entry`、`djzc.api.config.title`、`djzc.api.config.body1`、`djzc.api.config.enable`、`djzc.api.config.disable`、`djzc.api.config.back`、`djzc.dialog.op.status_bar.api_mode`、`.0`、`.1`、`djzc.dialog.op.ext_mode`、`djzc.dialog.op.compat_mode`，数据包与赛扬资源包四语言同步，雪域龙腾主题包保持只覆盖主题术语键。
 - 化学防护与喷火器新增的键：`djzc.armor_cbrn_helmet` / `_chestplate` / `_leggings` / `_boots`，`djzc.flame_thrower`、`djzc.flame_thrower.desc`。`armor_cbrn_helmet` 在赛扬资源包写「防毒面具」，在雪域龙腾写「FMJ05型防毒面具」，其余三件在两个包都用 FFY03 型号名（`FFY03型防化上衣` / `防化裤` / `防毒胶靴`）。
 - `item.minecraft.iron_leggings`、`item.minecraft.shield` 是原版键（原版语言文件提供），不属于 djzc444 语言体系的缺口，扫描未收录键时要排除 `item.minecraft.*`。
@@ -741,6 +761,18 @@ function djzc444:weapon/book_opbook
 - 改 `minecraft:item_model` 组件不会刷新正在穿戴的渲染，玩家身上还是旧模型（物品栏图标会变）。要换外观必须 `item replace` 重建物品，让装备重新挂载；用分数守卫只在状态变化时做一次，别每 tick 重建。
 - 宏上下文不随函数链传递。`$(d)` 只在被 `with storage` 直接调用的那个函数里有效；把带宏的代码合并进普通函数后，`$(d)` 无值会让整行失败，看起来像「整条系统没跑」。调度层（无宏）和执行层（带宏）要分开，用返回值 `1`/`0` 传「继续/停止」。
 - 字符串拼接可在宏函数里用相邻占位符完成：`$data modify storage djzc:api x set value '$(x)$(frag)'` 展开后就是单引号 SNBT 字符串；因此注入片段不能含单引号或反斜杠。`storage djzc:api` 的多 Addon 聚合就靠这一手，配合 `$(name)` 代入 NBT 路径实现按名字分槽。
+- 1.21.11的`minecraft:mannequin`是`LivingEntity`(经`PlayerLikeEntity`)，默认20HP，有`Health`、`attributes`和玩家同款装备槽，死亡无掉落无经验；它不继承`MobEntity`，`NoAI`、`PersistenceRequired`、`DeathLootTable`都不适用也不需要。固定假人用`immovable:1b`配合`knockback_resistance`/`explosion_knockback_resistance`属性，默认下方的“NPC”标签用`hide_description:1b`隐藏，`CustomNameVisible:1b`从1.21.9 pre1起生效。
+- `minecraft:interaction`实现`Attackable`，命中箱覆盖假人时左键攻击会被交互实体吃掉，假人无法受近战伤害，所以交互框平时收到`0.0×0.0`，只在空手配置者靠近时展开并`tp @s ~ ~ ~`刷新服务端碰撞箱；它的`attack`/`interaction`标签是最近一次攻击/交互的复合记录，不是布尔开关，只写`width`/`height`/`response`和`Tags`。
+- `player_interacted_with_entity`的`entity`条件在1.21.11是`LootContextPredicate`列表，写法为`[{"condition":"minecraft:entity_properties","entity":"this","predicate":{...}}]`，不能直接写实体谓词对象；奖励函数里要立刻`advancement revoke @s only`才能重复触发。
+- 兵种选择链路的`type/armor/*`、`weapon/*`（兵种发给玩家的那些）、`djzc666/weapon/missile_*`、`tag_clear`已统一用`@s`，对玩家行为不变，假人作`@s`时盔甲槽和tag生效，`give @s`、`clear @s`、`tellraw @s`等玩家专属命令静默失败；`weapon/arrow_dgsmzs`、`potion_dqd`、`rocket_hm`仍用`@p`给`buff/*`留着。`game/music_af`按`@s`是否为玩家守卫，假人换兵种不会放龙吼。
+- 假人召唤器左键检测依赖`piercing_weapon={}`组件和自定义附魔`djzc444:dummy_spawner`的`minecraft:post_piercing_attack`效果；原版限制饥饿值大于6时才触发，左键攻击使用主手武器栈，召唤器需放在主手。右键仍走`djzc.r_click6`（`minecraft.used:minecraft.warped_fungus_on_a_stick`）。
+- 假人`pose`字段是小写取值`standing`/`crouching`/`swimming`/`fall_flying`/`sleeping`；复制玩家皮肤用`profile`设为`{}`再`profile.id`从玩家`UUID`复制，皮肤是否自动解析需在目标客户端实测。
+- 1.21.11的对话框输入控件放在根级`inputs`数组里，不在`body`里；`body`只放`plain_message`/`item`。`number_range`控件写法为`{"type":"minecraft:number_range","key":"hp","label":{...},"start":10,"end":200,"step":20,"initial":20}`，点击`dynamic/run_command`按钮时模板里的`$(hp)`会被替换成当前值；`step`存在时可选值按`initial + 整数×step`计算。`label_format`可省略，默认`options.generic_value`。把`number_range`写进`body`会报`Unknown registry key ... dialog_body_type: minecraft:number_range`并导致世界加载失败。
+- 测试假人的交互实体由`hitbox_tick`每 tick 核对配对假人：先把`#uid`置`-1`，再`scoreboard players operation #uid djzc.test_dummy_calc = @s djzc.test_dummy_uid`复制交互实体编号（交互实体没有编号分值时操作失败，`#uid`保持`-1`）；`#found`置`0`后遍历`@e[type=mannequin,tag=djzc.test_dummy]`，编号相同的假人把`#found`设为`1`；`#found`仍为`0`时`return run kill @s`清理并结束本交互实体的函数，否则继续交互框开合。不能在这里用匹配到假人就`return`的写法，否则会跳过同一函数的交互框开合逻辑。假人死亡、被外部命令清除或生成中断后交互实体在下一 tick 自动消失，不再依赖右键`on_interact`清理。
+- 测试假人系统只保留一张动态控制台：`config_core` 统一写入选中假人状态、滑块初始值和命令模板后调用宏模板 `config_dialog`，原静态 `dummy_menu.json`、`config_dialog_nosel` 和 `spawner_set_mode` 已删除；管理用书「测试假人控制台」入口走 `djzc.option=20`→`option/do_dummy_menu`→`menu`→`config_core`。`save_config`（宏，参数`hp`、`mode`、`team`）把 `hp` 写回选中假人的 `djzc.test_dummy_hp`、用 `attribute <假人> minecraft:max_health base set <值>` 改生命上限并调 `heal_self` 回满（同步 `Health`、头顶名称和 `prev`），按 `team`（0无队伍/1CT/2T）执行 `team leave`/`team join CT`/`team join T` 并调 `game/lib_armor_sync` 刷新换色，同时设置玩家 `djzc.test_dummy_mode`，提示后随 `exit_action` 退出对话框；`exit_action` 动作里不能再调 `config_core`，否则关闭后会被重新拉起成死循环；「保存配置」放在对话框的 `exit_action` 里（`label`+`action`，`action` 用 `dynamic/run_command`），不在 `actions` 数组；队伍由 `single_option` 控件 `team_sel` 控制（选项 `id` 为 `0`/`1`/`2`，每项 `id`/`display`/`initial`，`initial` 是布尔宏参数 `team_none_ini`/`team_ct_ini`/`team_t_ini`），旧 `team_ct`/`team_t`/`team_none` 和 trigger 11-13 仅兼容保留；`type_pick`（宏，参数`hp`、`mode`、`type`）在有选中假人时改其兵种并走 `type_apply`；没有选中假人时把滑块 `mode` 同步写入玩家 `djzc.test_dummy_mode`，把 `hp`/`type` 写入 `spawn_hp`/`spawn_type`，调 `spawner_dispatch` 按模式放置假人后由 `select_new` 按 `#next` 编号设选中并刷新控制台。`config_dialog` 用展开缩进的多行写法。
+- 控制台里 `dynamic/run_command` 的模板字符串不能直接写在 `config_dialog` 里：`config_dialog` 是 `with storage` 宏模板，正文里出现 `$(hp)`、`$(mode)` 会按 `storage djzc:test_dummy` 的键替换，缺键会让整次宏调用失败。模板字符串先由 `config_core` 存进 `template_save_config` 和 `template_type_0`…`template_type_8`，模板中只引用 `$(template_save_config)`、`$(template_type_<N>)`；存进去的 `$(hp)`/`$(mode)` 留给客户端控件替换；`type_pick` 的模板带 `hp`、`mode`、`type` 三个参数，其中 `type` 是按钮常量。
+- 选中假人是召唤器的生成模板：生成前由入口写好 `spawn_hp`/`spawn_type`——`spawner_left` 调 `prepare_spawn`（有选中假人时读 `djzc.test_dummy_hp`、`djzc.test_dummy_type`，否则200HP无兵种），控制台无选中假人时 `type_pick` 直接用滑块 `hp` 和按钮的兵种；`spawner_dispatch` 按玩家 `djzc.test_dummy_mode` 分发到 `spawner_mode1`/`2`/`3`，`spawner_mode1` 和 `spawner_place` 不再自己调 `prepare_spawn`。`spawn_finish` 在 `type_apply` 之后用 `item replace ... from entity` 把选中假人的6个槽位装备复制给新假人（空槽也覆盖），新假人满血、同上限、同兵种、同装备，队伍仍按召唤者相反阵营。控制台没有选中假人时点兵种按钮统一按当前模式放置（模式1原地、模式2射线尽头、模式3近距3格内），并把滑块 `mode` 同步保存到玩家，生成后由 `select_new` 取 `#next` 编号的假人设为选中，三个入口行为一致。
+- 自动换色 `game/lib_armor_sync` 兼顾测试假人：`mannequin` 只有 `armor.*` 和 `weapon.mainhand`/`weapon.offhand` 装备槽，没有 `container.*`、`player.cursor`、`player.crafting.*`。`all_of_player` 开头检测 `@s[type=mannequin]` 时 `return run function .../all_of_dummy with storage djzc444:armor_sync`，由 `all_of_dummy` 只扫六个装备槽；主函数额外遍历 `@e[type=mannequin,tag=djzc.test_dummy,team=CT/T]` 做队伍同步与 `quartz` 白板扫描，并对所有测试假人调 `shield_one`。`spawn_finish` 把选中假人的装备复制给新假人后，重置新假人 `djzc444.armor_team` 分数再调 `game/lib_armor_sync`，否则新假人会保留模板假人的旧配色；控制台「保存配置」改队伍后同样主动调一次 `game/lib_armor_sync`。
 
 ## 9. 配套资源包接口
 
@@ -965,6 +997,6 @@ sleep 模式的结果要等若干 tick，后续逻辑写在 `djzc555:raycast/int
 - 槽位缺键、空串、`djzc999:api/noop` 都回退核心，禁止直接展开空宏；`djzc999:api/op`、`djzc999:api/userbook`、`djzc999:api/tp_system`、`djzc999:api/map_selection`、`djzc999:api/type_choose`、`djzc999:api/type_manage` 只做宏展开，`djzc999:api/noop` 只 `return 0`。
 - 六个动态对话框均为 `*_router` → `*_core` → `*_dialog` 三层：router 只做 trigger 清理、`api` 模式与路由槽位判断；core 准备 Storage、聚合注入片段并调用宏模板；dialog 只负责 `$dialog show`。`djzc444:dialog/op_core`、`userbook_core`、`tp_system_core`、`map_selection_core`、`type_choose_core`、`type_manage_core` 是核心逻辑，Addon 接管后可自行调用 `*_core` 回退冬战核心。
 - 管理用书：状态栏在 debug 后显示「API模式：兼容模式/扩展模式」（兼容绿色、扩展黄色）；动作有「切换到扩展模式」（黄，`function djzc999:initialize`）和「切换到兼容模式」（绿，`scoreboard players set api djzc.option 0`），静态 `djzc444:op` 同步带这些按钮；动作区最下方是「示例Addon设置」按钮（白色加粗并带下划线，`show_dialog` 到 `djzc999:op`）。配置对话框的「开启示例Addon」/「关闭示例Addon」分别调用 `djzc999:enable` / `djzc999:disable`，只改示例Addon在 `addon_slots.djzc999` 的分槽片段，不动 `api` 总开关。
-- 示例 addon 命名空间 `djzc999`：`djzc999:load` 注册在 load 标签，加载/重载时广播 `冬季战场-API加载成功`，`debug=1` 时追加 `冬季战场-API示例Addon加载成功`；`djzc999:initialize` 每次执行都设 `api=1` 并调用 `djzc999:enable` 刷新槽位，首次才设 `debug=1`、`addon_init=1` 并弹出 `djzc999:api_tutorial`；`enable` 把名字 `djzc999` 注册进 `addons`（`addon_registered.djzc999` 防重复），写 `type_choose_api=djzc999:type_choose_api_handler`，向 `addon_slots.djzc999` 的全部 `<dialog>_body_api` 分槽写示例文本、全部 `<dialog>_label_api` 分槽写示例按钮（label/tooltip，点击跳转 `djzc999:api_tutorial`）、`type_choose_status_bar_api` 写状态栏示例文本，并调用 `djzc999:api/build` 刷新聚合；`disable` 将 `type_choose_api` 恢复为 `djzc999:api/noop` 并移除 `addon_slots.djzc999` 后重建；`djzc999:type_choose_api_handler` 提示后调用 `djzc444:dialog/type_choose_core` 显示带「示例按钮」和「示例文本」的兵种选择对话框。
+- 示例 addon 命名空间 `djzc999`：`djzc999:load` 注册在 load 标签，加载/重载时广播 `冬季战场-API加载成功`，`debug=1` 时追加 `冬季战场-API示例Addon加载成功`；`djzc999:initialize` 每次执行都设 `api=1`，仅首次（`addon_init` 不为 `1`）才调用 `djzc999:enable` 开启示例Addon，并设 `debug=1`、`addon_init=1`、弹出 `djzc999:api_tutorial`；已初始化后再次切换扩展模式不会自动启用示例Addon或弹教程；`enable` 把名字 `djzc999` 注册进 `addons`（`addon_registered.djzc999` 防重复），写 `type_choose_api=djzc999:type_choose_api_handler`，向 `addon_slots.djzc999` 的全部 `<dialog>_body_api` 分槽写示例文本、全部 `<dialog>_label_api` 分槽写示例按钮（label/tooltip，点击跳转 `djzc999:api_tutorial`）、`type_choose_status_bar_api` 写状态栏示例文本，并调用 `djzc999:api/build` 刷新聚合；`disable` 将 `type_choose_api` 恢复为 `djzc999:api/noop` 并移除 `addon_slots.djzc999` 后重建；`djzc999:type_choose_api_handler` 提示后调用 `djzc444:dialog/type_choose_core` 显示带「示例按钮」和「示例文本」的兵种选择对话框。`djzc999:api_tutorial` 对话框按当前架构介绍三层结构、六个路由槽位、注入槽位与聚合规则，并明确提示详见开发文档第14节；三个按钮分别执行 `function djzc999:disable`、`dialog clear @s` 和跳转 `djzc444:userbook`。
 - 启用：`function djzc999:initialize`（内部先设 `api=1`）或在管理用书点「切换到扩展模式」；关闭：`scoreboard players set api djzc.option 0` 或在管理用书点「切换到兼容模式」。
 - 多 addon 共享 `djzc:api`，各自用唯一 name 向 `addons` 注册并写 `addon_slots.<name>.*`，冲突自行协调，官组不兜底。

@@ -52,6 +52,7 @@ $dialog show @s \
     {\
         "type": "plain_message",\
         "contents": \
+        [\
         {\
             "translate":"djzc.dialog.type_manage.title",\
             "fallback": "兵种管理系统",\
@@ -60,7 +61,21 @@ $dialog show @s \
                 "action": "run_command",\
                 "command":"trigger djzc.option set 17"\
             }\
+        },\
+        {\
+            "text": " | ",\
+            "underlined": false,\
+        },\
+        {\
+            "translate":"djzc.dialog.test_dummy.menu",\
+            "fallback": "测试假人控制台",\
+            "underlined": true,\
+            "click_event": {\
+                "action": "run_command",\
+                "command":"trigger djzc.option set 20"\
+            }\
         }\
+        ]\
     },\
     {\
         "type": "plain_message",\

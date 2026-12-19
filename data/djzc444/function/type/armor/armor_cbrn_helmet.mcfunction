@@ -1,3 +1,3 @@
-item replace entity @p armor.head with paper[item_model="djzc444:fmj05_mask",equippable={slot:"head",swappable:true,equip_sound:"minecraft:item.armor.equip_leather"},enchantments={"djzc444:chemical_protection":2},enchantment_glint_override=false,attribute_modifiers=[{type:"minecraft:armor",amount:2.0,operation:"add_value",slot:"head",id:"djzc444:cbrn_helmet_armor"}],custom_name={translate:"djzc.armor_cbrn_helmet",fallback:"防化兜帽"}]
+item replace entity @s armor.head with paper[item_model="djzc444:fmj05_mask",equippable={slot:"head",swappable:true,equip_sound:"minecraft:item.armor.equip_leather"},enchantments={"djzc444:chemical_protection":2},enchantment_glint_override=false,attribute_modifiers=[{type:"minecraft:armor",amount:2.0,operation:"add_value",slot:"head",id:"djzc444:cbrn_helmet_armor"}],custom_name={translate:"djzc.armor_cbrn_helmet",fallback:"防化兜帽"}]
 #这里写入的是单独面具（状态 1），必须同步计分板；否则 suit_ggne 紧接着调用 _full 时旧状态若仍是 2 会跳过重建，整套穿齐却停在单独面具
-scoreboard players set @p djzc.cbrn_model 1
+scoreboard players set @s djzc.cbrn_model 1

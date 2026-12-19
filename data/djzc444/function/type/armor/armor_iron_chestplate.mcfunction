@@ -1,1 +1,1 @@
-item replace entity @p armor.chest with iron_chestplate[trim={material:"minecraft:quartz",pattern:"minecraft:wild"},unbreakable={}]
+item replace entity @s armor.chest with iron_chestplate[trim={material:"minecraft:quartz",pattern:"minecraft:wild"},unbreakable={}]

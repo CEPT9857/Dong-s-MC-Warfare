@@ -26,7 +26,7 @@
             "width": 440,
             "contents": {
                 "translate": "djzc.api.tutorial.body1",
-                "fallback": "扩展模式已启用：api=1时，6个动态对话框将先按storage djzc:api中的函数槽位路由给addon，未接管时回退冬战核心。",
+                "fallback": "扩展模式已启用：兵种选择、兵种管理、管理用书、成员用书、传送系统、地图选择六个动态对话框均为「路由→核心→模板」三层，打开时先按storage djzc:api中的路由槽交给Addon，未接管则回退冬战核心。",
                 "color": "yellow"
             }
         },
@@ -35,7 +35,7 @@
             "width": 440,
             "contents": {
                 "translate": "djzc.api.tutorial.body2",
-                "fallback": "type_choose_api、type_manage_api、op_api、userbook_api、tp_system_api、map_selection_api填函数ID；Addon向addons列表注册name，并把<对话框>_body_api、<对话框>_label_api等片段写在addon_slots.<name>.<槽位>；对话框打开时递归聚合注入。",
+                "fallback": "路由槽位：type_choose_api、type_manage_api、op_api、userbook_api、tp_system_api、map_selection_api填函数ID；注入槽位：<对话框>_body_api、<对话框>_label_api追加到对应body/actions末尾，type_choose_status_bar_api追加到兵种选择状态栏。",
                 "color": "white"
             }
         },
@@ -44,7 +44,7 @@
             "width": 440,
             "contents": {
                 "translate": "djzc.api.tutorial.body3",
-                "fallback": "槽位缺键、空串或为djzc999:api/noop时自动回退冬战核心；addon填自己的函数ID后才接管。",
+                "fallback": "Addon向addons列表注册name，把片段写在addon_slots.<name>.<槽位>；槽位缺键、空串或为djzc999:api/noop时自动回退冬战核心，填了自己的函数ID后才接管。",
                 "color": "white"
             }
         },
@@ -53,13 +53,42 @@
             "width": 440,
             "contents": {
                 "translate": "djzc.api.tutorial.body4",
-                "fallback": "debug=1时会输出示例调试信息；随时可用/data get storage djzc:api查看当前路由。",
+                "fallback": "片段以逗号开头，不能含单引号或反斜杠；多个Addon会在打开对话框时递归聚合。debug=1时输出示例调试信息，可用/data get storage djzc:api查看当前路由。",
                 "color": "gray"
+            }
+        },
+        {
+            "type": "plain_message",
+            "width": 440,
+            "contents": {
+                "translate": "djzc.api.tutorial.doc",
+                "fallback": "更多接口细节与槽位说明详见开发文档（Developer_Document.md）第14节「djzc.api / Addons Mode」。",
+                "color": "aqua"
             }
         }
     ],
     "columns": 1,
     "actions": [
+        {
+            "label": {
+                "translate": "djzc.api.tutorial.quit",
+                "fallback": "一键关闭示例Addon，继续游戏"
+            },
+            "action": {
+                "type": "run_command",
+                "command": "function djzc999:disable"
+            }
+        },
+        {
+            "label": {
+                "translate": "djzc.api.tutorial.develop",
+                "fallback": "保持示例Addon开启，开始开发"
+            },
+            "action": {
+                "type": "run_command",
+                "command": "dialog clear @s"
+            }
+        },
         {
             "label": {
                 "translate": "djzc.api.tutorial.back",

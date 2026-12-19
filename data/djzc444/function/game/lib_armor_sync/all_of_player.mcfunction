@@ -3,6 +3,9 @@
 # 参数：filter = 完整物品谓词，modifier = 目标 item_modifier
 # 参数放在 storage djzc444:armor_sync，盔甲和盾牌共用这一套
 
+# 假人只有装备槽位，走装备槽专用分支
+execute if entity @s[type=mannequin] run return run function djzc444:game/lib_armor_sync/all_of_dummy with storage djzc444:armor_sync
+
 # 背包 + 快捷栏 container.0..35
 scoreboard players set #slot djzc444.armor_slot 0
 execute store result storage djzc444:armor_sync slot int 1 run scoreboard players get #slot djzc444.armor_slot

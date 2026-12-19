@@ -1,11 +1,11 @@
 scoreboard players set api djzc.option 1
 #启用扩展模式
 
-function djzc999:enable
-#每次执行都刷新示例Addon接管槽位
-
 execute if score addon_init djzc.option matches 1 run return 0
-#已初始化过则不再重复弹教程
+#已初始化过则不再重复启用示例Addon或弹教程
+
+function djzc999:enable
+#仅首次启用扩展模式时开启示例Addon并写入分槽
 
 scoreboard players set debug djzc.option 1
 #顺手开debug，方便开发者看示例输出

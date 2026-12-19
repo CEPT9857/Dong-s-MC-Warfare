@@ -1,3 +1,6 @@
+#如果非DEBUG模式，则在自由传送区外，且非创造模式的玩家的操作会被跳过
+execute if score debug djzc.option matches 0 as @a[predicate=!djzc444:height_under40,gamemode=!creative] run return fail
+
 execute as @s at @s if score @s djzc.tp matches 1 run function djzc444:tp/tp_nearest_teammate
 execute as @s at @s if score @s djzc.tp matches 2 run function djzc444:tp/tp_random_teammate
 

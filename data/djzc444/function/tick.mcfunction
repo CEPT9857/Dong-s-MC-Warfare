@@ -23,14 +23,11 @@ function djzc444:game/game_userbook
 function djzc777:tutorial/option
 execute as @a if score @s djzc.r_click7 >= 1 djzc.r_click7 run function djzc444:game/lib_books
 #步话机/成员用书/管理用书/新手教程按钮
-execute if score debug djzc.option matches 0 as @a[predicate=djzc444:height_under40] run function djzc444:game/game_type_choose
+
+execute as @a run function djzc444:game/game_type_choose
 #兵种选择系统
-execute if score debug djzc.option matches 1 as @a run function djzc444:game/game_type_choose
-#debug兵种选择系统
-execute if score debug djzc.option matches 0 as @a[predicate=djzc444:height_under40] run function djzc444:game/game_tp_system
+execute as @a run function djzc444:game/game_tp_system
 #传送系统
-execute if score debug djzc.option matches 1 as @a run function djzc444:game/game_tp_system
-#debug传送系统
 
 execute as @a at @s unless score @s djzc.join matches 0 run function djzc444:game/game_eula
 #通过玩家上线检测，触发EULA
@@ -84,3 +81,6 @@ execute if score C+ djzc.gameflow matches 1 run function djzc444:game/game_start
 execute if score C+ djzc.gameflow matches 1 run function djzc444:game/game_starter_x with storage djzc:map d2
 execute if score C+ djzc.gameflow matches 1 run function djzc444:game/game_starter_x with storage djzc:map d3
 #启动器系统
+
+function djzc444:option/test_tool/dummy/tick
+#测试假人工具

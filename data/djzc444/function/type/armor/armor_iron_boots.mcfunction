@@ -1,1 +1,1 @@
-item replace entity @p armor.feet with iron_boots[trim={material:"minecraft:quartz",pattern:"minecraft:wild"},unbreakable={}]
+item replace entity @s armor.feet with iron_boots[trim={material:"minecraft:quartz",pattern:"minecraft:wild"},unbreakable={}]

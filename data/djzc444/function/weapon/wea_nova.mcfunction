@@ -1,1 +1,1 @@
-give @p crossbow[custom_name={translate:"djzc.nova",fallback:"新星",italic:false},lore=[{translate:"djzc.nova.desc",fallback:"如果有什么东西是一喷解决不了的，那就再来一喷",italic:false}],unbreakable={},enchantments={multishot:1,quick_charge:3,piercing:7}]
+give @s crossbow[custom_name={translate:"djzc.nova",fallback:"新星",italic:false},lore=[{translate:"djzc.nova.desc",fallback:"如果有什么东西是一喷解决不了的，那就再来一喷",italic:false}],unbreakable={},enchantments={multishot:1,quick_charge:3,piercing:7}]

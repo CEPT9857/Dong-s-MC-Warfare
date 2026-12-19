@@ -161,3 +161,6 @@ function djzc444:advancement/detection
 
 execute unless score initialize djzc.option matches 1 run function djzc444:initialize
 #首次启动时，执行初始化
+
+function djzc444:option/test_tool/dummy/load
+#测试假人工具初始化
