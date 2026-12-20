@@ -15,6 +15,7 @@ execute store result storage djzc:test_dummy_hit dd int 1 run scoreboard players
 execute store result storage djzc:test_dummy_hit hi int 1 run scoreboard players get #hi djzc.test_dummy_calc
 execute store result storage djzc:test_dummy_hit hd int 1 run scoreboard players get #hd djzc.test_dummy_calc
 execute store result storage djzc:test_dummy_hit hm int 1 run scoreboard players get @s djzc.test_dummy_hp
+execute store result storage djzc:test_dummy_hit uid int 1 run scoreboard players get @s djzc.test_dummy_uid
 function djzc444:option/test_tool/dummy/report_hit with storage djzc:test_dummy_hit
 # 同步上次生命记录
 scoreboard players operation @s djzc.test_dummy_prev = #hp_now djzc.test_dummy_calc

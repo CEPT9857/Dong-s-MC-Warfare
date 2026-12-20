@@ -9,7 +9,7 @@ execute if score #sel djzc.test_dummy_calc matches 0 run return 0
 # 更新选中标记
 tag @e[type=mannequin,tag=djzc.test_dummy_sel] remove djzc.test_dummy_sel
 execute as @e[type=mannequin,tag=djzc.test_dummy] if score @s djzc.test_dummy_uid = #sel djzc.test_dummy_calc run tag @s add djzc.test_dummy_sel
-# 假人已死亡时清理孤立的交互实体
-execute unless entity @e[type=mannequin,tag=djzc.test_dummy_sel] as @e[type=interaction,tag=djzc.test_dummy_hit] if score @s djzc.test_dummy_uid = #sel djzc.test_dummy_calc run kill @s
+# 假人已死亡时按阵亡播报并清理孤立的交互实体
+execute unless entity @e[type=mannequin,tag=djzc.test_dummy_sel] as @e[type=interaction,tag=djzc.test_dummy_hit] if score @s djzc.test_dummy_uid = #sel djzc.test_dummy_calc at @s run function djzc444:option/test_tool/dummy/dead_cleanup
 execute unless entity @e[type=mannequin,tag=djzc.test_dummy_sel] run return 0
-function djzc444:option/test_tool/dummy/config_core
+function djzc444:option/test_tool/dummy/config_router

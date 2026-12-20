@@ -1,0 +1,38 @@
+{
+    "parent": "djzc444:fight/weapon",
+    "display": {
+        "icon": {
+            "id": "minecraft:fishing_rod"
+        },
+        "title": {
+            "translate": "djzc.advancement.wea_boom_marker",
+            "fallback":"骇人轰炸"
+        },
+        "description": {
+            "translate": "djzc.advancement.wea_boom_marker.desc",
+            "fallback": "使用一次%1$s",
+            "italic": true,
+            "with": [
+                {
+                    "translate": "djzc.boom_rod",
+                    "fallback": "轰炸指示器",
+                    "color": "aqua",
+                    "italic": true
+                }
+            ]
+        },
+        "frame": "task",
+        "show_toast": false,
+        "announce_to_chat": true,
+        "hidden": false
+    },
+    "criteria": {
+        "basic": {
+            "trigger": "minecraft:impossible"
+
+        }
+    },
+    "requirements": [
+        ["basic"]
+    ]
+}

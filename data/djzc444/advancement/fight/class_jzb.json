@@ -1,0 +1,28 @@
+{
+    "parent": "djzc444:fight/class",
+    "display": {
+        "icon": {
+            "id": "minecraft:netherite_axe"
+        },
+        "title": {
+            "translate": "djzc.type_jzb",
+            "fallback": "近战兵"
+        },
+        "description": {
+            "translate": "djzc.type_jzb.desc",
+            "fallback": "传统的盾斧剑兵种，适合热血的狂战士"
+        },
+        "frame": "task",
+        "show_toast": false,
+        "announce_to_chat": false,
+        "hidden": false
+    },
+    "criteria": {
+        "basic": {
+            "trigger": "minecraft:impossible"
+        }
+    },
+    "requirements": [
+        ["basic"]
+    ]
+}

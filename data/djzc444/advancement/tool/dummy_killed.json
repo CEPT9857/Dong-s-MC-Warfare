@@ -1,0 +1,26 @@
+{
+    "parent": "djzc444:tool/root",
+    "criteria": {
+        "killed": {
+            "trigger": "minecraft:player_killed_entity",
+            "conditions": {
+                "entity": [
+                    {
+                        "condition": "minecraft:entity_properties",
+                        "entity": "this",
+                        "predicate": {
+                            "type": "minecraft:mannequin",
+                            "nbt": "{Tags:[\"djzc.test_dummy\"]}"
+                        }
+                    }
+                ]
+            }
+        }
+    },
+    "rewards": {
+        "function": "djzc444:option/test_tool/dummy/killed_credit"
+    },
+    "requirements": [
+        ["killed"]
+    ]
+}

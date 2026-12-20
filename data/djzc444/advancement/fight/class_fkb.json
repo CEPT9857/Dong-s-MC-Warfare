@@ -1,0 +1,42 @@
+{
+    "parent": "djzc444:fight/class",
+    "display": {
+        "icon": {
+            "id": "minecraft:crossbow"
+        },
+        "title": {
+            "translate": "djzc.type_fkb",
+            "fallback": "防空兵"
+        },
+        "description": {
+            "translate": "djzc.type_fkb.desc",
+            "fallback": "拥有%1$s和%2$s，也可以对着地面扫射",
+            "with": [
+                {
+                    "translate": "djzc.nova",
+                    "fallback": "新星",
+                    "color": "aqua",
+                    "italic": true
+                },
+                {
+                    "translate": "djzc.sanlian3",
+                    "fallback": "一键三连·MKIII",
+                    "color": "aqua",
+                    "italic": true
+                }
+            ]
+        },
+        "frame": "task",
+        "show_toast": false,
+        "announce_to_chat": false,
+        "hidden": false
+    },
+    "criteria": {
+        "basic": {
+            "trigger": "minecraft:impossible"
+        }
+    },
+    "requirements": [
+        ["basic"]
+    ]
+}

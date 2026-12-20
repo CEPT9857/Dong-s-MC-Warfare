@@ -6,4 +6,4 @@ item replace entity @s armor.legs from entity @e[type=mannequin,tag=djzc.test_du
 item replace entity @s armor.feet from entity @e[type=mannequin,tag=djzc.test_dummy_sel,limit=1] armor.feet
 item replace entity @s weapon.mainhand from entity @e[type=mannequin,tag=djzc.test_dummy_sel,limit=1] weapon.mainhand
 item replace entity @s weapon.offhand from entity @e[type=mannequin,tag=djzc.test_dummy_sel,limit=1] weapon.offhand
-function djzc444:option/test_tool/dummy/config_core
+function djzc444:option/test_tool/dummy/config_router

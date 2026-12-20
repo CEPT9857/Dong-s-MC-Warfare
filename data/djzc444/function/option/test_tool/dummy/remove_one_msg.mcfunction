@@ -1,0 +1,2 @@
+# 宏入口：播报移除选中假人的结果，uid为被移除假人的编号
+$title @s actionbar [{translate:"djzc.msg.test_dummy.prefix",fallback:"[假人%1$s号] ",color:"gold",with:["$(uid)"]},{translate:"djzc.msg.test_dummy.remove_one",fallback:"已移除选中的测试假人。",color:"red"}]

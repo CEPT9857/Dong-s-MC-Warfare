@@ -1,0 +1,3 @@
+# 宏入口：按是否选中假人播报保存配置结果——有选中假人带[假人N号]前缀（uid为选中假人编号），没有选中假人只播报已保存和召唤器模式（msg_mode为当前模式）
+$execute if entity @e[type=mannequin,tag=djzc.test_dummy_sel] run title @s actionbar [{translate:"djzc.msg.test_dummy.prefix",fallback:"[假人%1$s号] ",color:"gold",with:["$(uid)"]},{translate:"djzc.msg.test_dummy.saved_config",fallback:"配置已保存。",color:"green"},{text:"  "},{translate:"djzc.msg.test_dummy.spawner_mode.$(msg_mode)",fallback:"假人召唤器模式%1$s","with":["$(msg_mode)"],color:"yellow"}]
+$execute unless entity @e[type=mannequin,tag=djzc.test_dummy_sel] run title @s actionbar [{translate:"djzc.msg.test_dummy.saved_config",fallback:"配置已保存。",color:"green"},{text:"  "},{translate:"djzc.msg.test_dummy.spawner_mode.$(msg_mode)",fallback:"假人召唤器模式%1$s","with":["$(msg_mode)"],color:"yellow"}]

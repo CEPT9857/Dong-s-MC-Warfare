@@ -26,7 +26,7 @@
             "width": 440,
             "contents": {
                 "translate": "djzc.api.tutorial.body1",
-                "fallback": "扩展模式已启用：兵种选择、兵种管理、管理用书、成员用书、传送系统、地图选择六个动态对话框均为「路由→核心→模板」三层，打开时先按storage djzc:api中的路由槽交给Addon，未接管则回退冬战核心。",
+                "fallback": "扩展模式已启用：兵种选择、兵种管理、管理用书、成员用书、传送系统、地图选择、测试假人控制台七个动态对话框均为「路由→核心→模板」三层，打开时先按storage djzc:api中的路由槽交给Addon，未接管则回退冬战核心。",
                 "color": "yellow"
             }
         },
@@ -35,7 +35,7 @@
             "width": 440,
             "contents": {
                 "translate": "djzc.api.tutorial.body2",
-                "fallback": "路由槽位：type_choose_api、type_manage_api、op_api、userbook_api、tp_system_api、map_selection_api填函数ID；注入槽位：<对话框>_body_api、<对话框>_label_api追加到对应body/actions末尾，type_choose_status_bar_api追加到兵种选择状态栏。",
+                "fallback": "路由槽位：type_choose_api、type_manage_api、op_api、userbook_api、tp_system_api、map_selection_api、test_dummy_api填函数ID；注入槽位：<对话框>_body_api、<对话框>_label_api追加到对应body/actions末尾，type_choose_status_bar_api追加到兵种选择状态栏。",
                 "color": "white"
             }
         },

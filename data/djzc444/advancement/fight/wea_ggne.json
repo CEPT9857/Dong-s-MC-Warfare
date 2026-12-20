@@ -1,5 +1,5 @@
 {
-    "parent": "djzc444:fight/weapon",
+    "parent": "djzc444:fight/class_ggne",
     "display": {
         "icon": {
             "id": "minecraft:trident"

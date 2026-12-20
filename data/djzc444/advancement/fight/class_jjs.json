@@ -1,0 +1,28 @@
+{
+    "parent": "djzc444:fight/class",
+    "display": {
+        "icon": {
+            "id": "minecraft:bow"
+        },
+        "title": {
+            "translate": "djzc.type_jjs",
+            "fallback": "狙击手"
+        },
+        "description": {
+            "translate": "djzc.type_jjs.desc",
+            "fallback": "配备大威力弓箭，一箭一个小朋友"
+        },
+        "frame": "task",
+        "show_toast": false,
+        "announce_to_chat": false,
+        "hidden": false
+    },
+    "criteria": {
+        "basic": {
+            "trigger": "minecraft:impossible"
+        }
+    },
+    "requirements": [
+        ["basic"]
+    ]
+}

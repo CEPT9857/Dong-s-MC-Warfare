@@ -1,0 +1,49 @@
+{
+    "parent": "djzc444:fight/class_ggne",
+    "display": {
+        "icon": {
+            "id": "minecraft:charcoal"
+        },
+        "title": {
+            "translate": "djzc.advancement.wea_flame_thrower",
+            "fallback":"火神呼啸"
+        },
+        "description": {
+            "translate": "djzc.advancement.wea_flame_thrower.desc",
+            "fallback": "使用%1$s",
+            "italic": true,
+            "with": [
+                {
+                    "translate": "djzc.flame_thrower",
+                    "fallback": "喷火器",
+                    "color": "aqua",
+                    "italic": true
+                }
+            ]
+        },
+        "frame": "task",
+        "show_toast": false,
+        "announce_to_chat": true,
+        "hidden": false
+    },
+    "criteria": {
+    "fire": {
+      "trigger": "minecraft:using_item",
+      "conditions": {
+        "item": {
+          "items": "minecraft:charcoal",
+          "predicates": {
+            "custom_data": {
+              "tags": [
+                "djzc666.flame_thrower"
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+    "requirements": [
+        ["fire"]
+    ]
+}

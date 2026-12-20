@@ -1,0 +1,28 @@
+{
+    "parent": "djzc444:fight/class",
+    "display": {
+        "icon": {
+            "id": "minecraft:firework_rocket"
+        },
+        "title": {
+            "translate": "djzc.type_bzb",
+            "fallback": "板载兵"
+        },
+        "description": {
+            "translate": "djzc.type_bzb.desc",
+            "fallback": "他的历史原型不太光彩，你会变成一只萤火虫。"
+        },
+        "frame": "task",
+        "show_toast": false,
+        "announce_to_chat": false,
+        "hidden": false
+    },
+    "criteria": {
+        "basic": {
+            "trigger": "minecraft:impossible"
+        }
+    },
+    "requirements": [
+        ["basic"]
+    ]
+}

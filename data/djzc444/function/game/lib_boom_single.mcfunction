@@ -7,6 +7,8 @@ function djzc555:raycast/ground
 
 #重置右键分数
 scoreboard players set @s djzc.r_click5 0
+#然后发个进度冷静一下
+advancement grant @s only djzc444:fight/wea_boom_marker
 
 #在射线检测命中/终点位置生成轰炸标记实体（mark3 = 1秒后爆炸）
 execute if data storage djzc555:raycast result.x run function djzc555:raycast/spawn_at_result with storage djzc555:raycast result

@@ -29,6 +29,10 @@ $dialog show @s \
           {\
             "translate": "djzc.type_$(type)",\
             "fallback": "无兵种"\
+          },\
+          {\
+            "keybind": "key.use",\
+            "color": "gold"\
           }\
         ]\
       }\
@@ -101,8 +105,14 @@ $dialog show @s \
       "width": 440,\
       "contents": {\
         "translate": "djzc.dialog.test_dummy.spawner_body",\
-        "fallback": "拖动滑块选择生命值和模式，点「保存配置」应用到选中假人并保存模式；没有选中假人时，点兵种按钮会用当前生命值和召唤器模式放置假人并选中。左键召唤器会按选中假人的生命上限、兵种和装备生成假人。",\
-        "color": "gray"\
+        "fallback": "拖动滑块选择生命值和模式，点「保存配置」应用到选中假人并保存模式；没有选中假人时，点兵种按钮会用当前生命值和召唤器模式放置假人并选中。%1$s召唤器会按选中假人的生命上限、兵种和装备生成假人。",\
+        "color": "gray",\
+        "with": [\
+          {\
+            "keybind": "key.attack",\
+            "color": "gold"\
+          }\
+        ]\
       }\
     },\
     {\
@@ -114,6 +124,7 @@ $dialog show @s \
         "color": "gray"\
       }\
     }\
+$(test_dummy_body_api)\
   ],\
   "inputs": [\
     {\
@@ -288,6 +299,7 @@ $dialog show @s \
       "label": {"translate": "djzc.dialog.test_dummy.remove", "fallback": "移除该假人", "color": "red", "bold": true},\
       "action": {"type": "run_command", "command": "trigger djzc.test_dummy set 14"}\
     }\
+$(test_dummy_label_api)\
   ],\
   "exit_action": {\
     "label": {"translate": "djzc.dialog.test_dummy.spawner_apply", "fallback": "保存配置", "color": "gold"},\

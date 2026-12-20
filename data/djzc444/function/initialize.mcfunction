@@ -55,6 +55,7 @@ data modify storage djzc:api op_api set value "djzc999:api/noop"
 data modify storage djzc:api userbook_api set value "djzc999:api/noop"
 data modify storage djzc:api tp_system_api set value "djzc999:api/noop"
 data modify storage djzc:api map_selection_api set value "djzc999:api/noop"
+data modify storage djzc:api test_dummy_api set value "djzc999:api/noop"
 data modify storage djzc:api op_body_api set value ""
 data modify storage djzc:api op_label_api set value ""
 data modify storage djzc:api userbook_body_api set value ""
@@ -68,6 +69,8 @@ data modify storage djzc:api type_choose_label_api set value ""
 data modify storage djzc:api type_choose_status_bar_api set value ""
 data modify storage djzc:api type_manage_body_api set value ""
 data modify storage djzc:api type_manage_label_api set value ""
+data modify storage djzc:api test_dummy_body_api set value ""
+data modify storage djzc:api test_dummy_label_api set value ""
 data modify storage djzc:api addons set value []
 data modify storage djzc:api addon_slots set value {}
 data modify storage djzc:api addon_registered set value {}

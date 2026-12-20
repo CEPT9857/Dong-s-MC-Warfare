@@ -11,3 +11,5 @@ $execute if data storage djzc:api addon_slots.$(name).type_choose_label_api run 
 $execute if data storage djzc:api addon_slots.$(name).type_choose_status_bar_api run data modify storage djzc:api frag_type_choose_status_bar_api set from storage djzc:api addon_slots.$(name).type_choose_status_bar_api
 $execute if data storage djzc:api addon_slots.$(name).type_manage_body_api run data modify storage djzc:api frag_type_manage_body_api set from storage djzc:api addon_slots.$(name).type_manage_body_api
 $execute if data storage djzc:api addon_slots.$(name).type_manage_label_api run data modify storage djzc:api frag_type_manage_label_api set from storage djzc:api addon_slots.$(name).type_manage_label_api
+$execute if data storage djzc:api addon_slots.$(name).test_dummy_body_api run data modify storage djzc:api frag_test_dummy_body_api set from storage djzc:api addon_slots.$(name).test_dummy_body_api
+$execute if data storage djzc:api addon_slots.$(name).test_dummy_label_api run data modify storage djzc:api frag_test_dummy_label_api set from storage djzc:api addon_slots.$(name).test_dummy_label_api

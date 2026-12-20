@@ -1,0 +1,36 @@
+{
+    "parent": "djzc444:fight/class",
+    "display": {
+        "icon": {
+            "id": "minecraft:trident"
+        },
+        "title": {
+            "translate": "djzc.type_scj",
+            "fallback": "三叉戟兵"
+        },
+        "description": {
+            "translate": "djzc.type_scj.desc",
+            "fallback": "可能只是拿着%1$s的近战兵而已",
+            "with": [
+                {
+                    "translate": "djzc.trident_yh",
+                    "fallback": "渔获",
+                    "color": "aqua",
+                    "italic": true
+                }
+            ]
+        },
+        "frame": "task",
+        "show_toast": false,
+        "announce_to_chat": false,
+        "hidden": false
+    },
+    "criteria": {
+        "basic": {
+            "trigger": "minecraft:impossible"
+        }
+    },
+    "requirements": [
+        ["basic"]
+    ]
+}

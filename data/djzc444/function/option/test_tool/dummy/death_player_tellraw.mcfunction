@@ -1,0 +1,3 @@
+# 宏：用目标选择器直接按UUID匹配在线击杀者，以击杀者为执行者播报原版 death.attack.player；击杀者不在线时不置#found供调用方回退通用消息
+$execute if entity @a[nbt={UUID:[I;$(u0),$(u1),$(u2),$(u3)]}] run scoreboard players set #found djzc.test_dummy_calc 1
+$execute as @a[nbt={UUID:[I;$(u0),$(u1),$(u2),$(u3)]}] run tellraw @a [{translate:"death.attack.player",with:[{translate:"djzc.msg.test_dummy.death_name",fallback:"[假人%1$s号]",color:"gold",with:["$(uid)"]},{selector:"@s[nbt={UUID:[I;$(u0),$(u1),$(u2),$(u3)]}]"}]}]

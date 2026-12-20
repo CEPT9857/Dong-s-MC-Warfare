@@ -1,0 +1,40 @@
+{
+    "parent": "djzc444:fight/class_ggne",
+    "display": {
+        "icon": {
+            "id": "paper",
+            "components": {
+                "item_model": "djzc444:fmj05_mask"
+            }
+        } ,
+        "title": {
+            "translate": "djzc.advancement.armor_cbrn",
+            "fallback":"防核防化"
+        },
+        "description": {
+            "translate": "djzc.advancement.armor_cbrn.desc",
+            "fallback": "使用有%1$s的装备",
+            "with": [
+                {
+                    "translate": "enchantment.djzc.chemical_protection",
+                    "fallback": "化学保护",
+                    "color": "aqua",
+                    "italic": true
+                }
+            ]
+        },
+        "frame": "task",
+        "show_toast": false,
+        "announce_to_chat": true,
+        "hidden": false
+    },
+    "criteria": {
+        "basic": {
+            "trigger": "minecraft:impossible"
+
+        }
+    },
+    "requirements": [
+        ["basic"]
+    ]
+}

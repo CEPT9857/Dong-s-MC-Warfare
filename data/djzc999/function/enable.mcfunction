@@ -18,6 +18,7 @@ data modify storage djzc:api addon_slots.djzc999.tp_system_body_api set from sto
 data modify storage djzc:api addon_slots.djzc999.map_selection_body_api set from storage djzc:api addon_slots.djzc999.op_body_api
 data modify storage djzc:api addon_slots.djzc999.type_choose_body_api set from storage djzc:api addon_slots.djzc999.op_body_api
 data modify storage djzc:api addon_slots.djzc999.type_manage_body_api set from storage djzc:api addon_slots.djzc999.op_body_api
+data modify storage djzc:api addon_slots.djzc999.test_dummy_body_api set from storage djzc:api addon_slots.djzc999.op_body_api
 #在djzc999分槽的body注入示例文本
 
 data modify storage djzc:api addon_slots.djzc999.op_label_api set value ',{"label":{"translate":"djzc.api.example_button.label","fallback":"示例按钮","color":"aqua"},"tooltip":{"translate":"djzc.api.example_button.tooltip","fallback":"当你看到这个按钮，说明示例Addon已经启动，它会在冬季战场API影响的各种位置出现，提示你可以修改它"},"action":{"type":"show_dialog","dialog":"djzc999:api_tutorial"}}'
@@ -26,6 +27,7 @@ data modify storage djzc:api addon_slots.djzc999.tp_system_label_api set from st
 data modify storage djzc:api addon_slots.djzc999.map_selection_label_api set from storage djzc:api addon_slots.djzc999.op_label_api
 data modify storage djzc:api addon_slots.djzc999.type_choose_label_api set from storage djzc:api addon_slots.djzc999.op_label_api
 data modify storage djzc:api addon_slots.djzc999.type_manage_label_api set from storage djzc:api addon_slots.djzc999.op_label_api
+data modify storage djzc:api addon_slots.djzc999.test_dummy_label_api set from storage djzc:api addon_slots.djzc999.op_label_api
 #在djzc999分槽的label注入示例按钮
 
 data modify storage djzc:api addon_slots.djzc999.type_choose_status_bar_api set value ',{"text":" | "},{"translate":"djzc.api.example_text","fallback":"示例文本","color":"aqua","hover_event":{"action":"show_text","value":{"translate":"djzc.api.example_button.tooltip","fallback":"当你看到这个按钮，说明示例Addon已经启动，它会在冬季战场API影响的各种位置出现，提示你可以修改它"}},"click_event":{"action":"show_dialog","dialog":"djzc999:api_tutorial"}}'

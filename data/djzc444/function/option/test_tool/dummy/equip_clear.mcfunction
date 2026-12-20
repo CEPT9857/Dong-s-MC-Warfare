@@ -6,4 +6,4 @@ item replace entity @e[type=mannequin,tag=djzc.test_dummy_sel,limit=1] armor.leg
 item replace entity @e[type=mannequin,tag=djzc.test_dummy_sel,limit=1] armor.feet with air
 item replace entity @e[type=mannequin,tag=djzc.test_dummy_sel,limit=1] weapon.mainhand with air
 item replace entity @e[type=mannequin,tag=djzc.test_dummy_sel,limit=1] weapon.offhand with air
-function djzc444:option/test_tool/dummy/config_core
+function djzc444:option/test_tool/dummy/config_router

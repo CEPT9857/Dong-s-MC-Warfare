@@ -4,7 +4,9 @@ data modify entity @e[type=mannequin,tag=djzc.test_dummy_new,limit=1] Rotation s
 data modify entity @e[type=mannequin,tag=djzc.test_dummy_new,limit=1] pose set value "standing"
 execute if predicate djzc444:is_sneaking run data modify entity @e[type=mannequin,tag=djzc.test_dummy_new,limit=1] pose set value "crouching"
 execute if predicate djzc444:is_fall_flying run data modify entity @e[type=mannequin,tag=djzc.test_dummy_new,limit=1] pose set value "fall_flying"
-execute if data entity @s SleepingX run data modify entity @e[type=mannequin,tag=djzc.test_dummy_new,limit=1] pose set value "sleeping"
+execute if score @s djzc.crawling matches 1 run data modify entity @e[type=mannequin,tag=djzc.test_dummy_new,limit=1] pose set value "fall_flying"
+execute if data entity @s sleeping_pos run data modify entity @e[type=mannequin,tag=djzc.test_dummy_new,limit=1] sleeping_pos set from entity @s sleeping_pos
+execute if data entity @s sleeping_pos run data modify entity @e[type=mannequin,tag=djzc.test_dummy_new,limit=1] pose set value "sleeping"
 data modify entity @e[type=mannequin,tag=djzc.test_dummy_new,limit=1] profile set value {}
 data modify entity @e[type=mannequin,tag=djzc.test_dummy_new,limit=1] profile.id set from entity @s UUID
 function djzc444:option/test_tool/dummy/spawn_finish

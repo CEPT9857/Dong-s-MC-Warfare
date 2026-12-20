@@ -1,0 +1,36 @@
+{
+    "parent": "djzc444:fight/class",
+    "display": {
+        "icon": {
+            "id": "minecraft:netherite_spear"
+        },
+        "title": {
+            "translate": "djzc.type_yqb",
+            "fallback": "游骑兵"
+        },
+        "description": {
+            "translate": "djzc.type_yqb.desc",
+            "fallback": "拥有特色武器%1$s，重要的是，他很快",
+            "with": [
+                {
+                    "translate": "djzc.spear_yqb",
+                    "fallback": "骑兵枪MK.IV",
+                    "color": "aqua",
+                    "italic": true
+                }
+            ]
+        },
+        "frame": "task",
+        "show_toast": false,
+        "announce_to_chat": false,
+        "hidden": false
+    },
+    "criteria": {
+        "basic": {
+            "trigger": "minecraft:impossible"
+        }
+    },
+    "requirements": [
+        ["basic"]
+    ]
+}

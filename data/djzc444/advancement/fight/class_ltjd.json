@@ -1,0 +1,28 @@
+{
+    "parent": "djzc444:fight/class",
+    "display": {
+        "icon": {
+            "id": "minecraft:elytra"
+        },
+        "title": {
+            "translate": "djzc.type_ltjd",
+            "fallback": "航空兵"
+        },
+        "description": {
+            "translate": "djzc.type_ltjd.desc",
+            "fallback": "可以飞起来，并使用导弹进行战斗"
+        },
+        "frame": "task",
+        "show_toast": false,
+        "announce_to_chat": false,
+        "hidden": false
+    },
+    "criteria": {
+        "basic": {
+            "trigger": "minecraft:impossible"
+        }
+    },
+    "requirements": [
+        ["basic"]
+    ]
+}
