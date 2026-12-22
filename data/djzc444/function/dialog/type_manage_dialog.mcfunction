@@ -313,7 +313,7 @@ $dialog show @s \
             "type": "number_range",\
             "label": {\
             "translate": "djzc.dialog.type_manage.hkb_limit",\
-            "fallback": "%1$s所需的最低击杀数",\
+            "fallback": "%1$s所需的最低分数",\
             "with": [\
                 {\
                 "translate": "djzc.type_hkb",\
@@ -324,7 +324,7 @@ $dialog show @s \
                 "action": "show_text",\
                 "value": {\
                 "translate": "djzc.dialog.type_manage.hkb_limit.desc",\
-                "fallback": "调整%1$s所需的最低击杀数",\
+                "fallback": "调整%1$s所需的最低分数",\
                 "with": [\
                     {\
                     "translate": "djzc.type_hkb",\
@@ -335,8 +335,8 @@ $dialog show @s \
             }\
             },\
             "start": 0,\
-            "end": 20,\
-            "step": 1,\
+            "end": 2000,\
+            "step": 50,\
             "initial": $(hkb_limit_ini) \
         }\
 $(type_manage_body_api)\

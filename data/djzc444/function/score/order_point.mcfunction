@@ -1,0 +1,4 @@
+$execute as @a[team=CT,scores={djzc.score_ord=$(o1)}] if entity @a[team=CT,gamemode=!spectator,x=$(x),y=$(y),z=$(z),dx=$(dx),dy=$(dy),dz=$(dz)] run function djzc444:score/order_award with storage djzc:score order.point
+$execute as @a[team=CT,scores={djzc.score_ord=$(o2)}] if entity @a[team=CT,gamemode=!spectator,x=$(x),y=$(y),z=$(z),dx=$(dx),dy=$(dy),dz=$(dz)] run function djzc444:score/order_award with storage djzc:score order.point
+$execute as @a[team=T,scores={djzc.score_ord=$(o1)}] if entity @a[team=T,gamemode=!spectator,x=$(x),y=$(y),z=$(z),dx=$(dx),dy=$(dy),dz=$(dz)] run function djzc444:score/order_award with storage djzc:score order.point
+$execute as @a[team=T,scores={djzc.score_ord=$(o2)}] if entity @a[team=T,gamemode=!spectator,x=$(x),y=$(y),z=$(z),dx=$(dx),dy=$(dy),dz=$(dz)] run function djzc444:score/order_award with storage djzc:score order.point

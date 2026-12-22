@@ -160,6 +160,18 @@ $dialog show @s \
         {\
             "translate": "djzc.dialog.op.status_bar.track_type.$(track_type)",\
             "color":"$(track_type_color)",\
+        },\
+        {\
+            "text": " | "\
+        },\
+        {\
+            "translate": "djzc.dialog.op.status_bar.ciallo_reply",\
+            "fallback": "Ciallo回复",\
+            "color":"$(ciallo_reply_color)",\
+        },\
+        {\
+            "translate": "djzc.dialog.op.status_bar.ciallo_reply.$(ciallo_reply)",\
+            "color":"$(ciallo_reply_color)",\
         }\
         ]\
     }\
@@ -321,6 +333,28 @@ $(op_body_api)\
             "action": {\
                 "type": "run_command",\
                 "command": "function djzc666:option/do_track_tag"\
+            }\
+        },\
+        {\
+            "label":{\
+                "translate": "djzc.dialog.op.ciallo_reply_param",\
+                "fallback": "Ciallo回复：参数化(0721得分法)",\
+                "color":"green"\
+            },\
+            "action": {\
+                "type": "run_command",\
+                "command": "scoreboard players set ciallo_reply djzc.option 0"\
+            }\
+        },\
+        {\
+            "label":{\
+                "translate": "djzc.dialog.op.ciallo_reply_full",\
+                "fallback": "Ciallo回复：100%+21",\
+                "color":"yellow"\
+            },\
+            "action": {\
+                "type": "run_command",\
+                "command": "scoreboard players set ciallo_reply djzc.option 1"\
             }\
         },\
         {\

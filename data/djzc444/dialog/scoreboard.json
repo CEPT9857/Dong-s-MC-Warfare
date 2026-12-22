@@ -152,6 +152,17 @@
                 "type": "run_command",
                 "command": "trigger djzc.option set 7"
             }
+        },
+        {
+            "label":{
+                "translate": "djzc.dialog.userbook.stat_score",
+                "fallback": "本局得分",
+                "color":"gold"
+            },
+            "action": {
+                "type": "run_command",
+                "command": "trigger djzc.option set 21"
+            }
         }
     ]
  }

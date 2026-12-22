@@ -1,3 +1,4 @@
+execute unless score game djzc.gameflow matches 1 run return fail
 title @a[team=CT] title [{translate:"djzc.msg.failed_ct",fallback:"CT阵营战败","color":"red"}]
 scoreboard players add @a[team=CT] djzc.fight_lost 1
 
@@ -12,4 +13,6 @@ execute as @a[team=T] at @s run playsound entity.ender_dragon.death player @s ~ 
 execute as @a[team=CT] at @s run playsound minecraft:entity.wither.death player @s ~ ~ ~ 1000
 #T胜利
 
+function djzc444:score/settle
+#结算本局分数并1:1转换为经验
 function djzc444:game/end_custom

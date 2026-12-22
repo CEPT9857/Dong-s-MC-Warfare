@@ -25,6 +25,10 @@ execute if score track_type djzc.option matches 1 run data modify storage djzc44
 execute store result storage djzc444:op api int 1 run scoreboard players get api djzc.option
 execute if score api djzc.option matches 0 run data modify storage djzc444:op api_color set value "green"
 execute if score api djzc.option matches 1 run data modify storage djzc444:op api_color set value "yellow"
+
+execute store result storage djzc444:op ciallo_reply int 1 run scoreboard players get ciallo_reply djzc.option
+execute if score ciallo_reply djzc.option matches 0 run data modify storage djzc444:op ciallo_reply_color set value "green"
+execute if score ciallo_reply djzc.option matches 1 run data modify storage djzc444:op ciallo_reply_color set value "yellow"
 #把状态塞进命令存储，在对话框里可以调用
 #为对话框塞入参数
 execute if score api djzc.option matches 1 run function djzc999:api/build

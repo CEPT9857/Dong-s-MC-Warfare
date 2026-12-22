@@ -16,6 +16,9 @@ scoreboard players set missile_mode djzc.option 1
 scoreboard players set track_type djzc.option 0
 #复位导弹目标判定模式（0=Tag判定）
 
+scoreboard players set ciallo_reply djzc.option 0
+#复位Ciallo敌方回复模式（0=参数化0721得分法）
+
 function djzc444:option/do_harmony
 #复位和谐冬战
 

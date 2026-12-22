@@ -12,4 +12,4 @@ $scoreboard players set bzb djzc.type $(type_bzb)
 
 $scoreboard players set 板载兵 djzc.type $(type_bzb_limit)
 $scoreboard players set 航空兵 djzc.type $(type_hkb_limit)
-#根据数值滑块控件参数，控制板载兵次数限制与航空兵起飞所需的击杀数
+#根据数值滑块控件参数，控制板载兵次数限制与航空兵解锁所需的分数阈值

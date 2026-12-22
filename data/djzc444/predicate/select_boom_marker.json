@@ -1,0 +1,20 @@
+{
+    "condition": "entity_properties",
+    "entity": "this",
+    "predicate": {
+        "slots": {
+            "weapon.*": {
+                "items": [
+                    "carrot_on_a_stick"
+                ],
+                "predicates": {
+                    "custom_data": {
+                        "tags": [
+                            "djzc444.boom_marker"
+                        ]
+                    }
+                }
+            }
+        }
+    }
+}

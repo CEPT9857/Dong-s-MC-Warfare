@@ -40,7 +40,7 @@
                 "fallback": "设计动机：恶趣味。历史原型：特攻队。代码遗产：养活了%1$s，养活了冈格尼尔旁边的%2$s，养活了冬战一半的爆炸特效。",
                 "with": [
                     {
-                        "translate": "djzc.boom_rod",
+                        "translate": "djzc.boom_marker",
                         "fallback": "轰炸指示器",
                         "color": "aqua",
                         "italic": true

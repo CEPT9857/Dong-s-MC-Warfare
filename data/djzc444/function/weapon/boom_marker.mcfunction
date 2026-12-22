@@ -1,0 +1,1 @@
+give @s minecraft:carrot_on_a_stick[max_damage=2,custom_data={tags:["djzc444.boom_marker"]},custom_name={translate:"djzc.boom_marker",fallback:"轰炸指示器"},lore=[{translate:"djzc.boom_marker.desc",fallback:"%1$s标记地点，召唤轰炸",with:[{keybind:"key.use",color:"gold",bold:true}]}],enchantment_glint_override=true]

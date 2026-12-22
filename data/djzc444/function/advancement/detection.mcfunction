@@ -10,5 +10,5 @@ execute at @e[tag=shot,type=#minecraft:arrows,nbt={PortalCooldown:0}] run advanc
 execute if score B djzc.gameflow matches 1 if score A djzc.gameflow matches 0 run function djzc444:advancement/unusual_b with storage djzc:map b_point
 execute as @a[x=-407,y=41,z=-755,dx=6,dy=3,dz=3] run advancement grant @s only djzc444:fight/hyw
 #不可见进度（工具类）
-#如果击杀数大于计分板中，立体机动的分数，给予进度
-execute as @a if score @s djzc.count_kill >= 航空兵 djzc.type run advancement grant @s only djzc444:tool/hkb
+#如果本局分数达到计分板中，航空兵的阈值，给予进度
+execute as @a if score @s djzc.score >= 航空兵 djzc.type run advancement grant @s only djzc444:tool/hkb

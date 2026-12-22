@@ -14,7 +14,7 @@
             "italic": true,
             "with": [
                 {
-                    "translate": "djzc.boom_rod",
+                    "translate": "djzc.boom_marker",
                     "fallback": "轰炸指示器",
                     "color": "aqua",
                     "italic": true

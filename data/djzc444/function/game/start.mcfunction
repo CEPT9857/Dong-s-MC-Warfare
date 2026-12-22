@@ -25,6 +25,25 @@ scoreboard players reset @a djzc.gameflow
 scoreboard players reset @a djzc.type
 #重置必要的计分板
 
+scoreboard players set @a djzc.score 0
+scoreboard players reset @a djzc.score_ord
+scoreboard players reset @a djzc.score_ord_time
+scoreboard players reset @a djzc.score_resp
+#重置本局分数与步话机指令状态
+
+scoreboard players set #msg_id djzc.score_state 0
+scoreboard players set #ciallo_time djzc.score_state 0
+scoreboard players set #ciallo_team djzc.score_state 0
+scoreboard players set CT.type djzc.score_state 0
+scoreboard players set CT.time djzc.score_state 0
+scoreboard players set CT.id djzc.score_state 0
+scoreboard players set CT.uid djzc.score_state 0
+scoreboard players set T.type djzc.score_state 0
+scoreboard players set T.time djzc.score_state 0
+scoreboard players set T.id djzc.score_state 0
+scoreboard players set T.uid djzc.score_state 0
+#重置分数制全局状态
+
 gamemode adventure @a[team=T]
 gamemode adventure @a[team=CT]
 
@@ -73,9 +92,11 @@ function djzc444:game/game_starter_nodisplay with storage djzc:map d3
 
 advancement revoke @a only djzc444:tool/hkb
 #重置航空兵成就
+advancement revoke @a only djzc444:score/high_threat
+#清除高威胁标记
 
-scoreboard objectives setdisplay list djzc.count_kill
-#将击杀数显示在玩家列表中
+scoreboard objectives setdisplay list djzc.score
+#将本局得分显示在玩家列表中
 
 gamemode adventure @a[team=T]
 gamemode adventure @a[team=CT]

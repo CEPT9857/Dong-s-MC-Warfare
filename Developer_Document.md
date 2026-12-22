@@ -43,8 +43,9 @@ datapacks/djzc444/
     │           └── pause_screen_actions.json ESC 暂停菜单入口
     ├── djzc444/                   主命名空间，流程、占点、兵种、传送、对话框、武器、统计
     │   ├── advancement/
-    │   │   ├── fight/             可见战绩、兵种与武器成就，root 在加载和开局时发
+    │   │   ├── fight/             可见战绩、兵种与武器成就，root 在加载和开局时发，含「唯有和平无价」挑战
     │   │   ├── intro/             增益介绍成就
+    │   │   ├── score/             隐藏分数进度：普通击杀、高威胁击杀与高威胁目标标记
     │   │   └── tool/              隐藏工具成就，航空兵解锁、刺雷、测试假人右键交互与击杀追踪
     │   ├── damage_type/           missile / mine / flame 伤害类型
     │   ├── dialog/
@@ -58,11 +59,11 @@ datapacks/djzc444/
     │       ├── tick.mcfunction    每 tick 的主调度，按顺序调下面各模块
     │       ├── advancement/       成就检测
     │       ├── buff/              增益效果与清理
-    │       ├── ctmsg/ tmsg/       两阵营步话机消息处理
     │       ├── dialog/            动态对话框统一三层：*_router 路由入口、*_core 核心准备、*_dialog 宏模板
-    │       ├── game/              对局流程、时钟、输入分发、战斗、支援、护甲同步、化学防护和空战曲 `music_af`
+    │       ├── game/              对局流程、时钟、输入分发、双阵营步话机消息（`ctmsg/`、`tmsg/`）、战斗、支援、护甲同步、化学防护和空战曲 `music_af`
     │       ├── option/            管理选项、阵营、统计、测试工具
     │       ├── points/            A-D 战区、启动器、机场
+    │       ├── score/             分数制：配置、得分事件、步话机计分、结算、高威胁标记与和平挑战
     │       ├── support/           手动支援工具函数，没接进主 tick
     │       ├── tp/                传送目的地处理
     │       ├── type/              兵种选择、配装（含统一护甲发放）、兵种管理预设
@@ -186,6 +187,7 @@ datapacks/djzc444/
 - 发放 `djzc444:fight/root` 和 `djzc444:intro/root` 成就
 - 世界出生点和玩家出生点设为 `-434 41 -709 -505 0`
 - 创建 `djzc.gameflow`、`djzc.time` 等目标，`starter` / `T` / `CT` 队伍，`djzc_game:time` / `djzc_point:*` BossBar
+- 创建分数制目标 `djzc.score`、`djzc.score_total`、`djzc.score_state`、`djzc.score_uid`、`djzc.score_resp`、`djzc.score_ord`、`djzc.score_ord_time`（得分表常量存于既有 `djzc.option` 虚拟玩家），并调 `djzc444:score/load` 写入默认得分表、宏参数与 `航空兵` 阈值缺省值 `500`
 - 调 `djzc444:game/game_eula` 显示欢迎界面，每 60 秒查一次还有谁没同意协议
 - 每次加载时补建 `api`、`addon_init` 假名（`scoreboard players add ... 0`），已有存档重载也能正常读到默认值
 - `initialize djzc.option` 不等于 `1` 时，调 `djzc444:initialize` 做首次启动配置，同时初始化 `api`、`addon_init` 假名和 `storage djzc:api` 的默认槽位（`type_choose_api`、`type_manage_api`、`op_api`、`userbook_api`、`tp_system_api`、`map_selection_api`、`test_dummy_api` 为 `djzc999:api/noop`；7个动态对话框的 `<dialog>_body_api`、`<dialog>_label_api` 及 `type_choose_status_bar_api` 为空串）
@@ -193,6 +195,7 @@ datapacks/djzc444/
 
 `djzc444:tick` 的顺序大致是。
 
+0. 分数制时钟 `#clock`、初始化玩家 `djzc.score`、高威胁标记与步话机指令窗口（`score/tick`，仅 `game=1` 且 `map=1` 时继续）
 1. 对局主时钟和常驻时钟
 2. 准备系统（`game/game_prepare`）
 3. 生存模式玩家强制转冒险
@@ -220,8 +223,8 @@ trigger <objective> set <value>
 | `djzc.type_choose` | 选兵种 | `1` 近战兵（JZB）、`2` 狙击手（JJS）、`3` 防空兵（FKB）、`4` 立体机动/航空兵（LTJD）、`5` 三叉戟兵（SCJ）、`6` 游骑兵（YQB）、`7` 冈格尼尔（GGNE）、`8` 板载兵（BZB） |
 | `djzc.tp` | 选传送目的地 | 编号见[5.1](#51-传送编号)，能不能去由对应 `tp/` 函数判 |
 | `djzc.ctmsg` | CT 步话机 | `1` 赞成、`2` 反对、`3` 冲锋、`4` 撤退、`5` 发现敌人、`6` 请求支援、`7` 掩护、`8` 彩蛋、`9-12` 进攻 A-D、`13-16` 防守 A-D |
-| `djzc.tmsg` | T 步话机 | 编号同上，由 `function/tmsg/` 里对应编号的函数处理 |
-| `djzc.option` | 成员用书和菜单操作 | `1-7` 侧边栏统计、`8` 统计菜单、`9` 加入 CT、`10` 加入 T、`11` 兵种选择、`12` 步话机、`13` 重新部署、`14` 中止个人音乐、`15` 成员用书、`16` 传送系统、`17` 兵种管理、`18` 地图选择、`19` 旁观者一键重进（`option/spectator_rejoin`）、`20` 打开测试假人控制台（`option/do_dummy_menu`）；`100-108` 为新手教程按钮（见[7.5](#75-新手教程djzc777)），由 `djzc777:tutorial/option` 每 tick 消费 |
+| `djzc.tmsg` | T 步话机 | 编号同上，由 `game/tmsg/` 里对应编号的函数处理 |
+| `djzc.option` | 成员用书和菜单操作 | `1-7` 侧边栏统计、`8` 统计菜单、`9` 加入 CT、`10` 加入 T、`11` 兵种选择、`12` 步话机、`13` 重新部署、`14` 中止个人音乐、`15` 成员用书、`16` 传送系统、`17` 兵种管理、`18` 地图选择、`19` 旁观者一键重进（`option/spectator_rejoin`）、`20` 打开测试假人控制台（`option/do_dummy_menu`）、`21` 侧边栏显示本局得分（`option/scoreboard_score`）；`100-108` 为新手教程按钮（见[7.5](#75-新手教程djzc777)），由 `djzc777:tutorial/option` 每 tick 消费 |
 | `djzc.eula` | 用户协议 | 点同意提交 `-1`，tick 处理成 `1` 并打开阵营选择。`1` 表示已同意 |
 | `djzc.map` | 地图选择 | `1` 冬季战场（`dz_djzc`）、`2` 教程-基础教程（`jc_basic`） |
 | `djzc.test_dummy` | 测试假人对话框按钮 | `1-6` 头盔/胸甲/护腿/靴子/主手/副手←玩家主手物品、`7` 复制玩家全身装备给假人、`8` 假人装备复制给玩家、`9` 清空假人装备、`10` 回满选中假人、`11/12/13` 假人加入CT/T/退出队伍（兼容保留，控制台队伍改由`team_sel`单选项控件加「保存配置」应用）、`14` 移除选中假人、`15` 重新打开测试假人控制台（兼容保留）、`21/22` 生成200HP/20HP无兵种假人、`23` 回满全部假人、`24` 清除全部假人、`25` 领取假人召唤器、`40` 选中假人改为无兵种、`41-48` 选中假人改为1-8号兵种（40-48为兼容保留，控制台兵种按钮改走`dynamic/run_command`→`type_pick`）；仅创造模式或debug模式玩家可提交 |
@@ -261,7 +264,7 @@ trigger <objective> set <value>
 ### 5.4 兵种选择限制
 
 - 八个兵种的选择函数都查 `jzb` / `jjs` / `fkb` / `ltjd` / `scj` / `yqb` / `ggne` / `bzb` 在 `djzc.type` 里的开关。兵种被禁时提示「该兵种目前已被游戏禁用」。
-- 航空兵（`djzc.type_choose=4`）要先拿到本局解锁进度 `djzc444:tool/hkb`。`advancement/detection` 在本局击杀数 `djzc.count_kill >= 立体机动 djzc.type`（当前 `5`）时发进度，没解锁会提示「击杀数小于5，无法购买」。
+- 航空兵（`djzc.type_choose=4`）要先拿到本局解锁进度 `djzc444:tool/hkb`。`advancement/detection` 在本局分数 `djzc.score >= 航空兵 djzc.type` 时发进度；`航空兵` 是分数阈值（缺省 `500`，可在兵种管理系统用滑块在 `0..2000` 内以步长 `50` 调整；预设「陆战-鹰击长空」为 `0`，其余预设为 `500`）。没解锁时提示「分数不足%1$s，无法购买」，%1$s 为当前阈值（金色下划线）。`djzc.count_kill` 用于统计和击杀成就，不参与解锁。
 - 板载兵（`djzc.type_choose=8`）每局一次。选的时候给玩家自己的 `djzc.type` 加 `1`，跟虚拟玩家 `神风特攻`（当前 `1`）比；再选就提示「你已玉碎，无法购买」。
 - 其余兵种没有击杀门槛。配装、重生、传送行为在各自的 `type/` 函数里。
 - 选成功之后 `weapon/books_all` 会把步话机和成员用书一起发下去。
@@ -282,6 +285,9 @@ trigger <objective> set <value>
 | `8` | Ciallo～(∠・ω< )⌒★！ |
 | `9-12` | 进攻 A 点！、进攻 B 点！、进攻 C 点！、进攻 D 点！ |
 | `13-16` | 防守 A 点！、防守 B 点！、防守 C 点！、防守 D 点！ |
+
+- 步话机不做阵营频道校验（这是玩法设计）：任何玩家都可以通过 `trigger djzc.ctmsg` / `trigger djzc.tmsg` 在任一频道发言，对方阵营的人听到的就是「黑进敌人系统」。CT 玩家触发 `tmsg_*` 或 T 玩家触发 `ctmsg_*` 时，对应消息函数会给该玩家授予可见成就 `djzc444:fight/infowar`「信息战」（`minecraft:impossible`，可重复 grant 无副作用）。消息函数已收进 `game/ctmsg/` 与 `game/tmsg/`，由 `game/game_teammsg` 分发。
+- 步话机得分全部在 `score/msg_*` 中事件触发，统一校验 `game=1`、`map=1` 与“发送者在 CT 或 T 队”，不校验频道；发现敌人、我来助你、指令与请求支援由消息函数写入 `#msg_chan`（1=CT 频道，2=T 频道）后按广播频道记录最近指令，赞成/反对由所在消息函数传入的广播频道读取对应频道记录，扫描敌友与指令归属按发送者队伍判定。发出任意消息都会清掉自己待结算的旧指令。具体规则见[7.7](#77-分数制djzcscore)。
 
 - 机场逻辑在 `djzc444:points/airport_x`。玩家进机场区域后 `djzc.airport_ct` / `djzc.airport_t` 从 `30` 开始每秒减，归零且带 `AF` 标签时发空空导弹、空地导弹、雷枪、机炮火箭和干扰弹，倒计时重置回 `30`。机场里还有补给倒计时的 actionbar。
 - 己方机场有人，且 `75` 格内有敌方 `AF` 单位时，机场给这名玩家发 `djzc666:tool/missile_sam`，靠成就奖励触发一次地对空导弹发射。
@@ -309,7 +315,7 @@ trigger <objective> set <value>
 function djzc444:weapon/book_opbook
 ```
 
-它会打开动态管理菜单（`dialog/op_router`），里面有 Boost 开关 `djzc444:option/boost` / `unboost`（boost 额外设 `gamerule tnt_explodes false` 防地图被炸坏，unboost 恢复 `true`），debug 开关 `scoreboard players set debug djzc.option 0|1`，强制启动和中止 `djzc444:game/start` / `end_custom`，和谐冬战开关 `do_harmony` / `no_harmony`（会改地图里的旗帜图案），导弹制导模式 `djzc666:option/do_missile_vector`（`missile_mode=1`）和 `do_missile_tp`（`missile_mode=0`），导弹目标判定 `do_track_predicate`（`track_type=1`）和 `do_track_tag`（`track_type=0`），以及 API 模式切换：「切换到扩展模式」（黄色，执行 `function djzc999:initialize`，内部先设 `api=1`）和「切换到兼容模式」（绿色，`scoreboard players set api djzc.option 0`）。状态栏在 debug 后显示「API模式：兼容模式/扩展模式」，兼容模式绿色、扩展模式黄色。
+它会打开动态管理菜单（`dialog/op_router`），里面有 Boost 开关 `djzc444:option/boost` / `unboost`（boost 额外设 `gamerule tnt_explodes false` 防地图被炸坏，unboost 恢复 `true`），debug 开关 `scoreboard players set debug djzc.option 0|1`，强制启动和中止 `djzc444:game/start` / `end_custom`，和谐冬战开关 `do_harmony` / `no_harmony`（会改地图里的旗帜图案），导弹制导模式 `djzc666:option/do_missile_vector`（`missile_mode=1`）和 `do_missile_tp`（`missile_mode=0`），导弹目标判定 `do_track_predicate`（`track_type=1`）和 `do_track_tag`（`track_type=0`），Ciallo 敌方回复模式「Ciallo回复：参数化(0721得分法)」（绿色，`ciallo_reply=0`，0721得分法：7%→+0、72%→+7、21%→+21）和「Ciallo回复：100%+21」（黄色，`ciallo_reply=1`，备用固定+21），以及 API 模式切换：「切换到扩展模式」（黄色，执行 `function djzc999:initialize`，内部先设 `api=1`）和「切换到兼容模式」（绿色，`scoreboard players set api djzc.option 0`）。状态栏在 debug 后显示「API模式：兼容模式/扩展模式」，兼容模式绿色、扩展模式黄色；末尾显示「Ciallo回复：参数化(0721得分法)/100%+21」，参数化绿色、100% 黄色。静态管理对话框 `djzc444:op` 也有这两个 Ciallo 回复按钮。
 
 静态管理对话框 `djzc444:op` 也能用 `/dialog show @s djzc444:op` 直接开。它不显示实时状态栏，按钮行为和动态版一致（含 API 模式切换按钮）。欢迎界面里给管理员提了这个入口。
 
@@ -325,7 +331,7 @@ function djzc444:weapon/book_opbook
 | --- | --- | --- |
 | `djzc444:eula_notice` | 用户协议与欢迎界面 | `game/game_eula` 每 60 秒查未同意玩家 |
 | `djzc444:team_selection` | 阵营选择 | 玩家交 `djzc.eula=-1` 后由 tick 打开 |
-| `djzc444:scoreboard` | 统计信息菜单 | `djzc.option=8` |
+| `djzc444:scoreboard` | 统计信息菜单（8 个按钮：7 项统计 + 「本局得分」侧边栏） | `djzc.option=8` |
 | `djzc444:ctmsg` / `djzc444:tmsg` | CT/T 步话机 | 右键带 `msg` 标签的成书，或 `djzc.option=12` |
 | `djzc444:type_choose` | 静态兵种选择页（8 个按钮） | `tutorial_gui3` 里的「兵种选择」链接 |
 | `djzc444:userbook` | 静态成员用书 | G 键快捷菜单、暂停菜单、百科返回链接 |
@@ -376,7 +382,7 @@ function djzc444:weapon/book_opbook
 
 - `djzc:game`，`minute` 和 `second` 由 `second.mcfunction` 每秒写，`map_name` 由地图配置写。被 `$(...)` 引用的键缺一个，整次宏调用报错，对话框不显示。
 - `djzc:type_manage`，`jzb`…`bzb` 是 `0/1` 开关，`*_color` 文本颜色，`*_ini` 复选框初值，`preset1`…`preset8` 预设单选初值，`template_preset` 和 `template_confirm` 是 `dynamic/run_command` 模板，`minute`、`second` 是时间；`type_choose_body_api`、`type_choose_label_api`、`type_choose_status_bar_api` 与 `type_manage_body_api`、`type_manage_label_api` 是 `api=1` 时从 `storage djzc:api` 聚合槽复制的注入片段，`api=0` 或缺失时均为空串。
-- `djzc444:op`，`boost`、`debug`、`gameflow`、`harmony`、`missile_mode`、`track_type`、`api` 是数值，`*_color` 是状态栏颜色，`op_body_api`、`op_label_api` 是聚合后的注入片段。
+- `djzc444:op`，`boost`、`debug`、`gameflow`、`harmony`、`missile_mode`、`track_type`、`api`、`ciallo_reply` 是数值（`ciallo_reply` 0=参数化(0721得分法)、1=100%+21），`*_color` 是状态栏颜色（含 `ciallo_reply_color`），`op_body_api`、`op_label_api` 是聚合后的注入片段。
 - `djzc:test_dummy`，`sel_state` 是 `sel`/`none`（选择状态翻译键后缀），`uid`、`hi`、`hd`、`hm` 是编号与生命数值，`hp_ini` 是生命值滑块初始值（有选中假人时为其生命上限，否则为玩家默认假人生命上限`djzc.test_dummy_def_hp`，无有效分数时20；未选中时`hi`/`hm`也取该值），`team` 是 `none`/`CT`/`T`，`team_none_ini`/`team_ct_ini`/`team_t_ini` 是 `team_sel` 单选控件三个选项的布尔初值，`team_color` 和六个 `*_color` 是文本颜色，`type` 是`none`或1-8号兵种代码（对应翻译键`djzc.type_<兵种>`；未选中假人时按玩家`djzc.test_dummy_def_type`映射默认假人兵种显示在状态栏“当前兵种”）；`spawn_hp`、`spawn_type`是`prepare_spawn`写入并传给`summon_pair`的宏参数，`spawn_x`/`spawn_y`/`spawn_z`是射线落点坐标；`mode_ini`是召唤器模式滑块初始值；`msg_mode`是`save_config`写入、给`save_config_msg`播报用的当前模式；`template_save_config` 和 `template_type_0`…`template_type_8` 是控制台「保存配置」(`exit_action`)与9个兵种按钮的 `dynamic/run_command` 模板字符串（保存模板带 `hp`、`mode`、`team_sel` 三个控件参数，`team_sel` 取 `single_option` 的选项 id；兵种模板带 `hp`、`mode`、`type` 三个控件/常量参数）。
 
 ### 6.3 对话框关系
@@ -412,6 +418,7 @@ function djzc444:weapon/book_opbook
 | `djzc444:game/start`、`game/end_custom`、`game/end_ct`、`game/end_t` | 开始或结束一局 | 内部流程函数，直接调会动全局对局状态 |
 | `djzc444:game/game_flow`、`flow_begin`、`flow_a_b`、`flow_c_d`、`flow_end` | 对局流程状态机 | 占点、启动器或时钟触发 |
 | `djzc444:points/x_point`、`x_point_reset`、`x_occupy_by_t`、`x_occupy_by_ct` | 通用占点更新、复位与占领回调 | `x_occupy_by_ct` 目前没人调，属于预留 |
+| `djzc444:score/*` | 分数制：`load` 配置与缺省值、`tick` 时钟/阵亡取消指令/高威胁标记/指令窗口、`occupy` 占点得分、`kill_*` 击杀得分、`actionbar` 得分动作栏提示、`settle`/`settle_one`/`settle_xp` 结算发经验、`peace_win` 和平挑战、`msg_*` 步话机计分、`order_*` 指令结算与点位检测、`high_threat_point` 战区高威胁标记、`uid` 玩家编号 | 全部内部函数；入口由 `load`、`tick`、`second`、`game/ctmsg/*`/`game/tmsg/*`、`end_ct`/`end_t`、`killed_credit` 调起，宏函数用 `with storage djzc:score`、`storage djzc:score team.*`/`ab.*`/`order.*` 或 `djzc:map <点位>` 调用 |
 | `djzc444:points/starter_x`、`c_starter`、`d_starter` | 启动器激活、C/D 点启动器阶段结算 | 宏读 `storage djzc:map` 的启动器字段 |
 | `djzc444:points/airport_x` | 机场补给与地对空导弹触发 | 宏读 `airport_ct` / `airport_t` |
 | `djzc444:game/game_starter_x`、`game_starter_display`、`game_starter_nodisplay`、`game_starter_reset` | 启动器展示框检测、盔甲架高亮/清除、开局复位 | 宏读启动器坐标和 `frame_facing` |
@@ -529,9 +536,10 @@ function djzc444:weapon/book_opbook
 
 **轰炸指示器**（`lib_boom_marker`）
 
-- 主手/副手胡萝卜钓竿右键触发，计分板 `djzc.r_click5`
+- 物品由 `weapon/boom_marker` 发放：`carrot_on_a_stick` 带 `custom_data={tags:["djzc444.boom_marker"]}`，后续识别、扣耐久、没收都按这个标签走
+- 主手/副手带该标签的轰炸指示器右键触发，计分板 `djzc.r_click5`；触发时与每 tick 处理后都 `reset` 该统计，普通胡萝卜钓竿、区域外点击和其他来源都不会残留计数
 - 非 debug 模式只能在 `boom_area` 谓词圈的两个区域里召唤，debug 全图可用
-- `lib_boom_single` 执行 `raycast/ground`，在落点召唤 `mark3`，应用 `djzc444:damage_half`（`set_damage` 常量 `-0.5`，`add: true`），代码在 `minecraft:damage~{damage:2}` 时没收指示器
+- `lib_boom_single` 执行 `raycast/ground`，在落点召唤 `mark3`，应用 `djzc444:damage_half`（`set_damage` 常量 `-0.5`，`add: true`），带该标签且 `minecraft:damage~{damage:2}` 时没收指示器
 - `mark3` 的 `djzc.time2` 由 `game/time_custom` 每 tick 减，归零后 `lib_boom_marker_damage` 引爆，中心 `144` 点，`14.5` 格处 `10` 点，伤害类型 `minecraft:explosion`
 - 爆炸不分敌我，发射者也不会被自动排除，这点跟雷枪不一样
 - `spawn_at_result` 给新标记加临时标签 `djzc444.mark3_new` 来设倒计时，设完就摘。之前用 `@e[tag=mark3,limit=1,sort=nearest]`，函数是从施法者位置执行的，场上已有旧标记时会挑错，新标记拿不到 `djzc.time2`，被 `time_custom` 减成 `-1` 后下一 tick 就自爆。`lib_boom_marker` 里还留了一行兜底，没拿到倒计时的 `mark3` 补 `200`
@@ -584,17 +592,52 @@ function djzc444:weapon/book_opbook
 
 ### 7.6 统计与其他系统
 
-- `option/scoreboard_*` 把对应统计目标显示到侧边栏，顺手清 `djzc.option`。`1` 总击杀数（`djzc.stat_kill`）、`2` 总阵亡数（`djzc.stat_death`）、`3` CT 击杀数（`djzc.CT`）、`4` T 击杀数（`djzc.T`）、`5` 战斗场次（`djzc.fight`）、`6` 胜利场次（`djzc.fight_win`）、`7` 失败场次（`djzc.fight_lost`）。
+- `option/scoreboard_*` 把对应统计目标显示到侧边栏，顺手清 `djzc.option`。`1` 总击杀数（`djzc.stat_kill`）、`2` 总阵亡数（`djzc.stat_death`）、`3` CT 击杀数（`djzc.CT`）、`4` T 击杀数（`djzc.T`）、`5` 战斗场次（`djzc.fight`）、`6` 胜利场次（`djzc.fight_win`）、`7` 失败场次（`djzc.fight_lost`）、`21` 本局得分（`option/scoreboard_score`，侧边栏显示 `djzc.score`）。
 - `game/death_scoreboard` 处理无归属死亡，T 玩家不是被 CT 击杀就把最近 CT 的 `djzc.CT` 和 `djzc.count_kill` 加 `1`，CT 玩家反过来同理。处理完清 `djzc.count_die1`、`djzc.T_D_by_CT`、`djzc.CT_D_by_T`。
 - `game/music_stop` 停所有玩家声音，`end_custom` 结束后 10 秒调度一次。`game/music_af` 停所有声音并播 `music.dragon`（空战曲）。
 - `tag_clear` 清当前玩家的 `GF`、`AF` 和八个兵种标签，兵种函数发装备前调。
 - `support/mechanic_wolf`、`support/allay_drone`、`support/swarm_drones`、`support/smoke` 是独立的手动支援工具函数，目前主要给开发测试或手动发放用，没接进主 tick 流程。
 - `djzc444:game/lib_anti_gf_wander` 是陆军界外惩罚：对不在本图地面战区内的玩家弹 `djzc.msg.tutorial.area_locked` 并 `damage @s 20`。由各地图的 `unique_second` 按需调用，当前 `djzc888:dz_djzc/unique_second` 用 `x=-486,y=-63,z=-936,dx=320,dy=400,dz=319` 且带 `GF` 标签判定界内。
-- `djzc444:second` 每秒调 `djzc888:second`，后者按 `map djzc.map=1` 转调 `dz_djzc/unique_second`。新增地图要接每秒检测就在这个链上补分支。
+- `djzc444:second` 每秒在 `game=1` 且 `map=1` 时对当前生效阶段点位（A=0、B=0、C=1、D=1）调 `djzc444:score/occupy`（圈内攻防双方每秒得分），并调 `djzc888:second`，后者按 `map djzc.map=1` 转调 `dz_djzc/unique_second`。新增地图要接每秒检测就在这个链上补分支。
 - `game/lib_armor_sync` 是全场扫描，用 `@e[type=#djzc444:can_sync_armor]` 统一选中全部玩家与全部 `mannequin`（含测试假人），看队伍和 `djzc444.armor_team`，不一致才调 `game/lib_armor_sync/ct` 或 `/t`。新发的白板 `quartz` 也会触发一次，装备四个槽对所有可同步实体检查，背包 `container.*` 仅对玩家检查。两个函数用 `item_modifier` 把身上所有带 `trim` 的装备材料改成 `lapis`（CT）或 `redstone`（T）。`all_of` 的参数是物品谓词 `filter` 和目标 `modifier`：装备槽（护甲四格、主手、副手）对玩家和假人都扫，`@s[type=player]` 才继续遍历背包、光标和合成格，盔甲和盾牌共用这一套。发放统一在 `type/armor`，发石英白板；`type/suit` 只负责按兵种挑部位，不再分 CT/T 两套。
 - 为免等满一秒，状态刚变的当刻会主动请求一次 `game/lib_armor_sync`：换队走 `option/do_join_ct`、`option/do_join_t`，发装备走八个 `type/type_*`（都放在加完兵种 tag 之后，否则盾牌会按错兵种换），切和谐模式走 `option/do_harmony`、`option/no_harmony`。请求的是同一个全场函数，不是单人版，一次会把在场所有人刷一遍。`second` 里那次保留作兜底，防漏调和手动给的白板。
 
 - `weapon/shield` 统一发 tv 盾作为白板，`game/lib_armor_sync` 按和谐模式、队伍和 `scj` tag 换盾，盾牌也走 `all_of`，`filter` 是 `minecraft:shield`。和谐模式全员 tv，非和谐 CT 非 scj 换北极星、CT scj 保持 tv、T 换普通。`suit_jzb` 和 `suit_scj` 都只调 `weapon/shield`。
+
+### 7.7 分数制（`djzc.score`）
+
+模块在 `data/djzc444/function/score/`，计分板目标名统一用点分前缀 `djzc.score`。只统计 `game djzc.gameflow=1` 且 `map djzc.map=1` 的冬季战场对局，准备阶段与教程地图 `jc_basic` 不计分、不解锁。
+
+**计分板与常量**
+- `djzc.score`：玩家本局分数，`game/start` 时全体清零，死亡不清；`score/tick` 每 tick 对 `@a` 补 0 确保有分数。对局中玩家列表（list）显示它，统计菜单（`djzc.option=8`）的「本局得分」按钮（`djzc.option=21`）可切到侧边栏。
+- `djzc.score_total`：累计经验，仅展示，结算时累加，不提供数值加成。
+- 得分表与窗口常量存在 `djzc.option` 虚拟玩家上（`score/load` 仅在缺省时写入，可用 `/scoreboard players set <假名> djzc.option <值>` 持久调整）：`#kill`=100、`#kill_ht`=300、`#occupy`=10、`#spot`=10、`#cover`=5、`#respond`=10、`#order`=15、`#point`=10、`#c_cut1`/`#c_cut2`=7/79（0721得分法分界，`score/load` 每次强制写回：1..7→+0占7%、8..79→+7占72%、80..100→+21占21%）、`#c_low`/`#c_mid`/`#c_high`=0/7/21、`#c_hidden`=13、`#c_hidden_rate`=13、`#win_respond`=100、`#win_order`=600、`#win_ciallo`=200（tick）；同目标里还有 `ciallo_reply`（0=参数化0721得分法，1=100%+21）。`score/load` 同时为 `航空兵 djzc.type` 补缺省值 `500`。
+- `djzc.score_state`：全局状态。`#clock` 每 tick +1（`score/tick` 开头），`#msg_id` 消息编号，`#uid` 玩家编号分配器，`#msg_chan`（1=CT 频道、2=T 频道，由消息函数在调用 `score/msg_enemy`/`msg_cover`/`msg_order`/`msg_sos` 前写入）、`#msg_type`（指令类型）、`#ciallo_time`/`#ciallo_team` 最近一次 Ciallo 的时间/阵营（1=CT，2=T），`CT.type`/`CT.time`/`CT.id`/`CT.uid` 与 `T.*` 是两队频道最近一条指令记录（按广播频道写入和读取，不看发送者队伍），以及 `#n`、`#roll`、`#roll2`、`#roll3`、`#diff`、`#reply`、`#ciallo_hidden`、`#sum`、`#gain`、`#before` 等临时值。
+- 每玩家状态：`djzc.score_uid`（首次见到分配的唯一编号，不随开局重置）、`djzc.score_resp`（最近响应过的指令消息编号）、`djzc.score_ord`（待结算指令类型：`3` 冲锋、`4` 撤退、`9-12` 进攻 A-D、`13-16` 防守 A-D）、`djzc.score_ord_time`（到期 `#clock`）。`score/tick` 每 tick 读取上一 tick 的 `djzc.count_die1` 增量，本队有人阵亡时直接重置本队待结算的 3/4 指令的 `score_ord` 与 `score_ord_time`；到期仍存在的 3/4 指令即视为窗口内无阵亡。
+- `storage djzc:score` 宏参数（`score/load` 缺省写入）：`r_spot`=15（发现敌人半径）、`r_cover`=5（我来助你半径）、`r_boom`=15（轰炸标记高威胁半径）、`glow_sec`=3（发光秒数）；`team.ct`=`{team:"CT"}`、`team.t`=`{team:"T"}` 供频道记录/响应宏替换 `$(team)`；`ab.kill`、`ab.kill_ht`、`ab.command` 是动作栏提示的翻译键后缀/兜底文案/颜色参数；`order.hold`=`{gain:"#order"}`、`order.point`=`{gain:"#point"}` 供指令结算宏替换 `$(gain)`；`point` 是 `order_point_tick` 合并点位坐标与指令类型的临时槽。`storage djzc:score_settle xp` 只在结算发经验时临时写入。
+
+**基础得分事件**
+- 击杀敌方玩家：隐藏进度 `djzc444:score/kill_normal`、`djzc444:score/kill_high_threat` 用 `minecraft:player_killed_entity` 监听，条件看被害者身上的隐藏标记进度 `djzc444:score/high_threat`；奖励函数 `score/kill_normal`（`+#kill`）或 `score/kill_high_threat`（总计 `+#kill_ht`，不叠加普通击杀），先 `advancement revoke @s only` 再校验 `game/map/阵营` 后计分。
+- 高威胁标记 `djzc444:score/high_threat` 由 `score/tick` 每 tick 重算（先 `revoke @a` 再授予）：主/副手拿带 `custom_data` 标签 `djzc444.boom_marker` 的轰炸指示器（谓词 `djzc444:select_boom_marker`）；`r_boom` 格内有 `mark3` 轰炸标记（函数内宏行读 `storage djzc:score`）；兵种标签 `ltjd` 或 `bzb`（可在此增删精英兵种标签）；T 方玩家处于当前生效战区圈内（A/B 为 `gameflow=0`，C/D 为 `gameflow=1`，`score/high_threat_point` 宏读 `storage djzc:map` 各点位坐标）。一次击杀只结算一次。
+- 击杀测试假人：`option/test_tool/dummy/killed_credit` 末尾调 `score/kill_normal`，仅对局中且击杀者在 CT/T 时得普通击杀分，不做高威胁判定。
+- 占点：`second` 在 `game=1` 且 `map=1` 时对当前生效阶段点位（A=0、B=0、C=1、D=1）调 `score/occupy` 宏，圈内非旁观 CT 与 T 玩家每秒 +10（`#occupy`）；60 秒=600 分，无衰减、无扣分。
+- 禁止负分，任何事件都不减少 `djzc.score`。
+- 得分反馈：每次得分后给得分者发动作栏提示，`score/actionbar` 按 `storage djzc:score` 的 `ab.kill`（绿色，`djzc.msg.score.actionbar.kill`，`消灭敌人+%1$s`）、`ab.kill_ht`（金色，`djzc.msg.score.actionbar.kill_ht`，`消灭高威胁目标+%1$s`）、`ab.command`（aqua，`djzc.msg.score.actionbar.command`，`合理指挥+%1$s`，步话机计分、占点得分共用）选择文案，数值取 `#gain`（`djzc.score_state`）；得分为 0 的事件（空扫描、空助战、Ciallo 落 +0 且无隐藏/回复等）不发提示。
+
+**步话机得分**（`game/ctmsg/*`、`game/tmsg/*` 在广播后调用 `score/msg_*`；只做地图/阶段/发送者在 CT 或 T 的卫语句，不校验频道，黑客跨频道发言同样计分、同样拿「信息战」进度）
+- 发现敌人（5）：`score/msg_enemy`（宏，`with storage djzc:score`），`r_spot` 格内敌方玩家（非旁观）获得 `glowing` `glow_sec` 秒，每名 +10（`#spot × n`）；同时记录为频道最近指令。
+- 我来助你（7）：`score/msg_cover`（宏，`with storage djzc:score`），`r_cover` 格内其他队友（`distance=0.01..r_cover`，不含自己，非旁观）每名 +5（`#cover × n`）；同时记录为频道最近指令。
+- 赞成/反对（1/2）：`score/msg_respond`（宏，`with storage djzc:score team.ct` 或 `team.t`，由所在消息函数传入），读取对应频道最近一条指令（仅记录类型 `3-7`、`9-16`，不记录 `1/2/8`）：需在 5 秒（100 tick）内、响应者不是原发送者（比对 `djzc.score_uid`）、同一响应者对同一消息只计一次（`djzc.score_resp` 记 `CT.id`/`T.id`），响应者 +10，不限制响应者队伍。
+- 请求支援（6）：`score/msg_sos`，不计分，只清旧指令并记录为频道最近指令。
+- 和我一起冲上去/撤退（3/4）：`score/msg_order`，记录指令类型与 30 秒（600 tick）到期时间；窗口内本队任意玩家阵亡时由 `score/tick` 立即重置本队所有待结算的 3/4 指令（不发分）；到期仍存在的指令由 `score/tick` 调 `order_award` 给发令者 +15（`#order`）并清除状态。
+- 进攻/防守 X 点（9-16）：`score/msg_order` 记录指令类型与 30 秒到期时间；`score/tick` 每 tick 在有待结算点位指令时调 `order_point_tick`，把 `storage djzc:map` 各点位坐标与对应指令类型（A 点 9/13、B 点 10/14、C 点 11/15、D 点 12/16）合并进 `storage djzc:score point` 后调 `order_point` 宏，窗口内该点位圈内出现任意己方玩家（含发令者，非旁观）时由 `order_award` 给发令者 +10（`#point`）并清除状态；到期由 `score/tick` 清除指令且不发分。发出任意新步话机消息都会先清掉自己旧的待结算指令（`score/msg_begin`）。
+- Ciallo（8）：`score/msg_ciallo`，公共频道。基础概率按 0721得分法 `random 1..100`：`1..7`（7%）→+0、`8..79`（72%）→+7、`80..100`（21%）→+21（分界取 `#c_cut1`/`#c_cut2`，得分取 `#c_low`/`#c_mid`/`#c_high`）；若落在 +0 分支，再掷一次 1..100，≤13（`#c_hidden_rate`，约13%）触发隐藏 0d00：+13（`#c_hidden`）且播报文本颜色改为 `#0d0721` 深紫。记录最近 Ciallo 的阵营与 `#clock` 时间：敌方在 10 秒（200 tick）内发 Ciallo 视为回复，默认参数化模式（`ciallo_reply djzc.option=0`）同样按 0721得分法再掷 1..100：7%→+0、72%→+7、21%→+21；备用模式（`ciallo_reply=1`）固定 +21（`#c_high`）。本次 Ciallo 总得分（基础+隐藏+回复）大于 0 时用 `actionbar` 提示。反作弊只看频道/时间/地图，不限制玩家互刷。
+
+**解锁与结算**
+- 解锁：`advancement/detection` 以 `djzc.score >= 航空兵 djzc.type` 发放航空兵解锁进度；阈值缺省 `500`、预设3（鹰击长空）=0、其余预设 500、兵种管理滑块 0..2000 步长 50。`choose_ltjd` 未解锁提示为「分数不足%1$s，无法购买」，`%1$s` 取 `航空兵 djzc.type`（金色下划线）。
+- 结算：`end_ct`/`end_t` 在正常结束路径调 `score/settle`（仅 `game=1` 且 `map=1`）；对每位 CT/T 在线玩家：`djzc.score_total += djzc.score` 先记累计经验，`tellraw` 提示本局得分与累计经验，再由 `settle_one` 写入 `storage djzc:score_settle xp` 并调宏 `score/settle_xp` 执行 `experience add @s <分数> points`（1 分=1 经验点）。管理用书直接调 `game/end_custom` 中止不结算；`end_t` 和 `score/settle` 都有 `game=1` 卫语句防止同 tick 重复结算。
+- 唯有和平无价：`end_ct` 开头调 `score/peace_win`（仅 `map=1`），汇总 CT+T 的 `djzc.score`，总和为 0 时继续执行：全体 CT/T `djzc.fight_win +1`、`advancement revoke @a only djzc444:fight/peace` 后再 `grant @a only`（挑战框体+原版播报），显示金色标题与绿色提示，调 `score/settle` 后 `game/end_custom`；回到 `end_ct` 时因 `game=0` 直接 `return fail`，跳过常规胜负与 `fight_lost`。总和不等于 0 时直接 `return fail`。
+- 高威胁标记与击杀进度都挂在 `djzc444:score/root` 下（隐藏进度无展示），与 `tool/root` 无关；`end_custom` 清待结算指令并撤销高威胁标记。
 
 ## 8. 状态与数据约定
 
@@ -610,6 +653,10 @@ function djzc444:weapon/book_opbook
 | `djzc.prepare`、`djzc.tp`、`djzc.type_choose`、`djzc.ctmsg`、`djzc.tmsg`、`djzc.eula`、`djzc.map`、`djzc.test_dummy` | 玩家输入 trigger | 交互入口，值域见[第 5 节](#5-玩家输入接口trigger) |
 | `djzc.tutorial` | 新手教程阶段 | 普通 dummy。等待态 `1`/`3`/`5`/`7`/`9`，弹窗后偶数 `2`/`4`/`6`/`8`/`10`，按钮 +1 推进；`-1` 主动结束、`-2` 已看过出口结束页。不是玩家 trigger |
 | `djzc.stat_*`、`djzc.count_*`、`djzc.fight*`、`djzc.CT`、`djzc.T`、`djzc.occupy` | 统计数据和对局记录 | 用于统计或展示，写入规则见[7.6](#76-统计与其他系统) |
+| `djzc.score`、`djzc.score_total` | 本局分数（每玩家，开局清零、跨死亡保留）与累计经验（仅展示） | 核心评价与航空兵解锁看 `djzc.score`；对局中 list 显示本局得分，规则见[7.7](#77-分数制djzcscore) |
+| `djzc.option`（分数制常量） | 得分表与窗口常量存在 `djzc.option` 虚拟玩家上：`#kill`、`#kill_ht`、`#occupy`、`#spot`、`#cover`、`#respond`、`#order`、`#point`、`#c_cut1`/`#c_cut2`、`#c_low`/`#c_mid`/`#c_high`、`#c_hidden`、`#c_hidden_rate`、`#win_respond`、`#win_order`、`#win_ciallo`，另有 `ciallo_reply` | 内部配置，缺省值由 `score/load` 写入，可用 `/scoreboard players set <假名> djzc.option <值>` 调整 |
+| `djzc.score_state` | 分数制全局状态：`#clock`、`#msg_id`、`#uid`、`#msg_chan`、`#msg_type`、`#ciallo_time`、`#ciallo_team`、`CT.type`/`CT.time`/`CT.id`/`CT.uid`、`T.type`/`T.time`/`T.id`/`T.uid` 及 `#n`、`#roll`、`#roll2`、`#roll3`、`#diff`、`#reply`、`#ciallo_hidden`、`#sum`、`#gain`、`#before` 等临时值 | 内部状态 |
+| `djzc.score_uid`、`djzc.score_resp`、`djzc.score_ord`、`djzc.score_ord_time` | 每玩家：唯一编号、最近响应消息编号、待结算指令类型/到期时钟 | 内部状态 |
 | `djzc.airport_ct`、`djzc.airport_t` | 机场补给倒计时 | 内部状态，由 `airport_x` 改 |
 | `djzc555.ray_*` | 射线检测参数与运行状态 | 内部状态。含 `ray_dist`、`ray_max`、`ray_type`、`ray_step`、`ray_particle`、`ray_sleep`（每步间隔 tick）、`ray_timer`（运行态倒计时）、`ray_uid`（关联施法者与 marker） |
 | `djzc444.armor_team`、`djzc444.armor_slot` | 护甲纹饰同步状态、遍历槽位的临时计数 | 内部状态。`armor_team` 为 `1` 表示 CT、`2` 表示 T，没分数时下一次同步会扫一次 |
@@ -653,7 +700,9 @@ function djzc444:weapon/book_opbook
 | `djzc:map` | `map_data`、`a_point`…`d_point`、`airport_ct`、`airport_t`、`c1`…`c3`、`d1`…`d3`、`tp_*` | 地图元数据，见[7.1](#71-地图元数据接口djzc888) |
 | `djzc:type_manage` | `jzb`…`bzb`、`*_color`、`*_ini`、`preset1`…`preset8`、`template_preset`、`template_confirm`、`minute`、`second`、`type_choose_body_api`、`type_choose_label_api`、`type_choose_status_bar_api`、`type_manage_body_api`、`type_manage_label_api` | 兵种选择和兵种管理对话框参数与注入片段 |
 | `djzc:api` | `type_choose_api`、`type_manage_api`、`op_api`、`userbook_api`、`tp_system_api`、`map_selection_api`、`test_dummy_api`、`addons`、`addon_slots`、`addon_registered`、`op_body_api`、`op_label_api`、`userbook_body_api`、`userbook_label_api`、`tp_system_body_api`、`tp_system_label_api`、`map_selection_body_api`、`map_selection_label_api`、`type_choose_body_api`、`type_choose_label_api`、`type_choose_status_bar_api`、`type_manage_body_api`、`type_manage_label_api`、`test_dummy_body_api`、`test_dummy_label_api` | 扩展接口与多Addon注入存储。前七项存函数 ID，默认 `djzc999:api/noop`；`addons` 存已注册的 Addon 名字列表，`addon_slots.<name>.<槽位>` 存各 Addon 的原始片段，`addon_registered.<name>` 防重复注册；根级 `<槽位>` 是 `djzc999:api/build` 递归聚合出的最终片段，供对话框入口复制，默认空串。片段以逗号开头，`type_choose_status_bar_api` 追加到状态栏，其余追加到对应 `body`/`actions` 尾部。缺键、空串、`djzc999:api/noop` 都回退核心，仅 `api=1` 生效；`build` 临时键有 `_queue`、`name`、`frag_*` |
-| `djzc444:op` | `boost`、`debug`、`gameflow`、`harmony`、`missile_mode`、`track_type`、`api`、`*_color`、`op_body_api`、`op_label_api` | 管理用书状态栏参数与注入片段。`api` 为 `0` 兼容模式、`1` 扩展模式，`api_color` 对应绿色/黄色 |
+| `djzc:score` | `r_spot`、`r_cover`、`r_boom`、`glow_sec`、`team`、`ab`、`order`、`point` | 分数制宏参数：发现敌人半径（15）、我来助你半径（5）、轰炸标记高威胁半径（15）、发光秒数（3）；`team.ct`/`team.t` 为频道记录/响应宏的 `$(team)` 参数，`ab.kill`/`ab.kill_ht`/`ab.command` 为动作栏提示的 `$(key)`/`$(fallback)`/`$(color)` 参数，`order.hold`/`order.point` 为指令结算宏的 `$(gain)` 参数，`point` 为点位指令检测的临时合并槽。由 `score/load` 缺省写入，供 `score/tick`、`score/occupy`、`score/msg_enemy`、`score/msg_cover`、`score/msg_order`、`score/msg_respond`、`score/order_award`、`score/order_point`、`score/actionbar` 的 `with storage` 调用读取 |
+| `djzc:score_settle` | `xp` | 结算发经验时临时写入的本局分数，供 `score/settle_xp` 宏替换 `experience add @s $(xp) points` |
+| `djzc444:op` | `boost`、`debug`、`gameflow`、`harmony`、`missile_mode`、`track_type`、`api`、`ciallo_reply`、`*_color`、`op_body_api`、`op_label_api` | 管理用书状态栏参数与注入片段。`api` 为 `0` 兼容模式、`1` 扩展模式，`api_color` 对应绿色/黄色；`ciallo_reply` 为 `0` 参数化(0721得分法)、`1` 100%+21，`ciallo_reply_color` 对应绿色/黄色 |
 | `djzc444:rocket` | `x`、`y`、`z`、`caster` | 雷枪爆心坐标的宏来源。`caster` 在 `spawn_mark` 里读，但当前发射链没写，爆炸归属实际由执行上下文承担；每次发射后清理 |
 | `djzc555:raycast` | `result`、`particle` | `result` 装 `hit`、`x`/`y`/`z`、`distance`、`steps`、`uid` 等，读完清理；`particle` 装 `id`、`delta`、`speed`、`count`、`mode`、`viewers`，由 `raycast/particle/*` 预设写入，start 复制到每条射线 marker |
 | `djzc666:flame` | `d`、`uid`、`caster_team` | 喷火器宏来源。`sweep` 每段写 `d`（0.5 的倍数），`step` 用 `with storage` 取；`caster_team` 从 `Team` 复制，无队伍为空串，供 `burn` 做同队豁免 |
@@ -702,7 +751,7 @@ function djzc444:weapon/book_opbook
 | `djzc444:jump_sneak` | 同时按跳跃和潜行，用于垂直机动 |
 | `djzc444:select_fly` | 主手/副手物品带 `fly` 标签 |
 | `djzc444:select_msg` / `select_userbook` / `select_opbook` | 成书物品标签检测 |
-| `djzc444:select_carrot_on_a_stick` | 手持胡萝卜钓竿，现在由计分板路径替代，谓词留着 |
+| `djzc444:select_boom_marker` | 主手或副手（`weapon.*`）拿带 `custom_data` 标签 `djzc444.boom_marker` 的 `carrot_on_a_stick` 轰炸指示器，`score/tick` 用来判定高威胁目标 |
 | `djzc444:select_dummy_spawner` | 主手或副手物品的`custom_data.tags`含`djzc.test_dummy.spawner`，假人召唤器检测 |
 | `djzc444:is_sneaking` | `flags.is_sneaking`，判定玩家为`crouching`姿态（不是潜行按键），假人召唤器模式1复制`crouching`姿态用；爬行时姿态为`swimming`，此谓词为假 |
 | `djzc444:is_fall_flying` | 玩家滑翔状态，假人召唤器模式1复制`fall_flying`姿态用 |
@@ -724,7 +773,8 @@ function djzc444:weapon/book_opbook
 
 | 成就组 | 用途 |
 | --- | --- |
-| `djzc444:fight/*` | 可见战斗统计与武器成就，`root` 在加载和对局开始时授予，`count_*` 记本局击杀/占点。`unusual`「不走寻常路」由 `advancement/detection` 在 B 点先于 A 点被占领时授予当时站在 B 点内的 T 队玩家；`hyw`「何意味……」是隐藏成就，进入 `x=-407..-401,y=41..44,z=-755..-752` 触发。兵种系统 `class` 由 `option/do_choose_type` 打开兵种选择时授予，其下 `class_jzb`、`class_jjs`、`class_fkb`、`class_ltjd`、`class_scj`、`class_yqb`、`class_ggne`、`class_bzb` 8个子成就分别由 `type/type_<兵种>` 在 `lib_armor_sync` 后授予，经典款 `type/type_ggne_classic` 也授予 `class_ggne` |
+| `djzc444:fight/*` | 可见战斗统计与武器成就，`root` 在加载和对局开始时授予，`count_*` 记本局击杀/占点。`unusual`「不走寻常路」由 `advancement/detection` 在 B 点先于 A 点被占领时授予当时站在 B 点内的 T 队玩家；`hyw`「何意味……」是隐藏成就，进入 `x=-407..-401,y=41..44,z=-755..-752` 触发。兵种系统 `class` 由 `option/do_choose_type` 打开兵种选择时授予，其下 `class_jzb`、`class_jjs`、`class_fkb`、`class_ltjd`、`class_scj`、`class_yqb`、`class_ggne`、`class_bzb` 8个子成就分别由 `type/type_<兵种>` 在 `lib_armor_sync` 后授予，经典款 `type/type_ggne_classic` 也授予 `class_ggne`。`peace`「唯有和平无价」是挑战框体成就，`score/peace_win` 先 `revoke @a only` 再 `grant @a only` 以重播 Toast 播报；`infowar`「信息战」由跨频道发言（CT 触达 `tmsg_*` 或 T 触达 `ctmsg_*`）在消息函数里 `grant @s only`，描述为「在信息时代，一枚核弹的作用，或许不敌一名黑客。——《超限战》」 |
+| `djzc444:score/*` | 隐藏分数进度（无 display）：`root`、`high_threat`（高威胁标记，每 tick 由 `score/tick` 重算）、`kill_normal`（击杀非高威胁玩家，奖励 `score/kill_normal` +100）与 `kill_high_threat`（击杀带高威胁标记的玩家，奖励 `score/kill_high_threat` 总计 +300）；测试假人击杀由 `tool/dummy_killed` 奖励里的 `score/kill_normal` 处理 |
 | `djzc444:intro/*` | 增益介绍成就，加载时从 `intro/root` 全部授予 |
 | `djzc444:tool/root`、`tool/hkb`、`tool/cl`、`tool/dummy_interact`、`tool/dummy_killed` | 隐藏工具成就，`hkb` 用于航空兵解锁，`cl` 用于刺雷，`dummy_interact` 由 `minecraft:player_interacted_with_entity` 对 `djzc.test_dummy_hit` 交互实体触发，奖励函数 `option/test_tool/dummy/on_interact` 开头立刻撤销以便重复触发；`dummy_killed` 由 `minecraft:player_killed_entity` 击杀带 `djzc.test_dummy` 标签的 `minecraft:mannequin` 触发，奖励函数 `option/test_tool/dummy/killed_credit` 开头立刻撤销，把击杀者 `UUID` 经 `killed_record` 追加进 `djzc:test_dummy_death` 的 `queue` 队列仅供阵亡播报使用（不查找阵亡假人实体） |
 | `djzc666:tool/*` | 隐藏发射/扫描/喷火触发器。`missile_*` 生成导弹或执行扫描后立刻撤销；`flame_thrower` 走 `minecraft:using_item`，每 tick 对使用中的木炭触发一次，奖励函数 `game/lib_flame_fire` 开头立刻撤销，形成长按持续喷射 |
@@ -734,7 +784,8 @@ function djzc444:weapon/book_opbook
 - 地图相关显示文本统一用 `djzc.map.<地图代码>.*`，例如 `djzc.map.dz_djzc.point_a`、`djzc.map.jc_basic.respawn_sky_ct`。
 - 百科地图页标题和简介用 `djzc.dialog.wiki.map_<地图代码>.title` / `.body1`。
 - 新增地图时一起补 `assets/djzc444/lang/*.json` 里的 `djzc.map.<code>.*` 键，`djzc.dialog.wiki.map_<code>.title` / `.body1` 键，`data/djzc444/dialog/wiki/wiki_map_<code>.json`，`wiki_map.json` 里的页面链接，以及 `djzc888:<code>/main.mcfunction` 和 `unique.mcfunction`。
-- 数据包内 `assets/djzc444/lang/` 提供备用翻译（当前 770 键 × 4 语言），`assets/minecraft/lang/` 另有 43 键 × 4 语言，配套资源包 `赛扬的冬季战场` 的 `assets/djzc444/lang/` 为 770 键 × 4 语言（与数据包逐键一致，仅 `resourcepack.loaded.detect` 文案不同，行尾统一为 LF）。对话框带 `fallback`，完整本地化还是得加载资源包。
+- 数据包内 `assets/djzc444/lang/` 提供备用翻译（当前 787 键 × 4 语言），`assets/minecraft/lang/` 另有 43 键 × 4 语言，配套资源包 `赛扬的冬季战场` 的 `assets/djzc444/lang/` 为 787 键 × 4 语言（与数据包逐键一致，仅 `resourcepack.loaded.detect` 文案不同，行尾统一为 LF）。对话框带 `fallback`，完整本地化还是得加载资源包。
+- 分数制使用的键（数据包与赛扬资源包四语言同步）：`djzc.scoreboard.djzc.score`、`djzc.scoreboard.djzc.score_total`、`djzc.dialog.userbook.stat_score`、`djzc.advancement.peace`、`djzc.advancement.peace.desc`、`djzc.advancement.infowar`、`djzc.advancement.infowar.desc`、`djzc.msg.score.settle`、`djzc.msg.score.total`、`djzc.msg.score.actionbar.kill`、`.kill_ht`、`.command`、`djzc.dialog.op.status_bar.ciallo_reply`、`.0`（参数化(0721得分法)）、`.1`、`djzc.dialog.op.ciallo_reply_param`（Ciallo回复：参数化(0721得分法)）、`djzc.dialog.op.ciallo_reply_full`；`djzc.choose_ltjd.title` 为分数不足提示，`djzc.dialog.type_manage.hkb_limit` 与 `.desc` 为最低分数，`djzc.dialog.wiki.before_play.body17` 描述玩家列表显示分数（与 `wiki_before_play.json` 的 fallback 同步）。数据包内 `assets/djzc444/lang/` 共 787 键 × 4 语言，赛扬资源包同键同步（仅 `resourcepack.loaded.detect` 保持各自文案），雪域龙腾主题包不覆盖这些键。
 - 测试假人新增 66 个键：计分板名 `djzc.scoreboard.test_dummy*` 11 个，播报与提示 `djzc.msg.test_dummy.*` 13 个，对话框 `djzc.dialog.test_dummy.*` 36 个，兵种通用名 `djzc.type_none` 1 个，召唤器道具 `djzc.test_dummy.spawner*` 4 个（含 `.desc1`…`.desc3`），附魔名 `enchantment.djzc.dummy_spawner` 1 个，数据包与赛扬资源包四语言同步；阵亡播报新增 `djzc.msg.test_dummy.death_name`，交互实体镜像用计分板名新增 `djzc.scoreboard.test_dummy_last`、`djzc.scoreboard.test_dummy_max`；控制台合并后新增 `djzc.dialog.test_dummy.status.sel`、`djzc.dialog.test_dummy.status.none`、`djzc.msg.test_dummy.saved_config`，并同步更新 `menu`、`type_tip`、`spawner_apply`、`spawner_body` 与召唤器道具 `.desc1`…`.desc3` 文案；队伍控件新增 `djzc.dialog.test_dummy.team_label`。原 `djzc.msg.test_dummy.right_click` 已移除，交互提示、召唤器道具说明和控制台文案里的左右键改用 `keybind` 组件（`key.use`、`key.attack`）注入按键名。
 - 提示文本新增 4 个键：`djzc.msg.click_frame`（`[ %1$s ]` 点击框）、`djzc.msg.no_api`、`djzc.msg.join_djzc`、`djzc.msg.join_djzc_spectator`，数据包与赛扬资源包四语言同步；`load` 的 boost/debug 提示、`game/end_custom`、`djzc777:tutorial/end` 与 `djzc999:enable` 的可点击文本统一用 `click_frame` 包裹动作标签。
 - API 教程对话框补充 3 个键：`djzc.api.tutorial.doc`（指向开发文档第14节）、`djzc.api.tutorial.quit`（一键关闭示例Addon，继续游戏）、`djzc.api.tutorial.develop`（保持示例Addon开启，开始开发）；`djzc.api.tutorial.body1`…`body4` 已按当前三层架构与六路由槽位更新，数据包与赛扬资源包四语言同步。
@@ -770,6 +821,9 @@ function djzc444:weapon/book_opbook
 - `player_interacted_with_entity`的`entity`条件在1.21.11是`LootContextPredicate`列表，写法为`[{"condition":"minecraft:entity_properties","entity":"this","predicate":{...}}]`，不能直接写实体谓词对象；奖励函数里要立刻`advancement revoke @s only`才能重复触发。
 - 兵种选择链路的`type/armor/*`、`weapon/*`（兵种发给玩家的那些）、`djzc666/weapon/missile_*`、`tag_clear`已统一用`@s`，对玩家行为不变，假人作`@s`时盔甲槽和tag生效，`give @s`、`clear @s`、`tellraw @s`等玩家专属命令静默失败；`weapon/arrow_dgsmzs`、`potion_dqd`、`rocket_hm`仍用`@p`给`buff/*`留着。`game/music_af`按`@s`是否为玩家守卫，假人换兵种不会放龙吼。
 - 假人召唤器左键检测依赖`piercing_weapon={}`组件和自定义附魔`djzc444:dummy_spawner`的`minecraft:post_piercing_attack`效果；原版限制饥饿值大于6时才触发，左键攻击使用主手武器栈，召唤器需放在主手。右键仍走`djzc.r_click6`（`minecraft.used:minecraft.warped_fungus_on_a_stick`）。
+- 分数制的高威胁判定不能直接在被杀瞬间读分数：`player_killed_entity` 的奖励函数拿不到被害者，所以用隐藏进度 `djzc444:score/high_threat` 当被害者身上的动态标记，`kill_normal`/`kill_high_threat` 的实体条件用 `type_specific.type=player` 的 `advancements` 字段区分 `true`/`false`。标记每 tick 先 `revoke @a` 再按条件授予，只维护状态没有奖励，不会重复触发。选择器 `predicate=` 读的是 `predicate/select_boom_marker.json` 这种 `entity_properties` 条件文件；「处于轰炸标记区域」则是在 `score/tick` 里以 `mark3` 为圆心 `@a[distance=..r_boom]` 扫描。
+- 分数制宏参数与常量分开存：数值加减用 `djzc.option` 上的计分板假名（`scoreboard players operation` 直接引用），需要嵌入选择器/命令字面量的半径、发光秒数、频道槽名、提示文案与结算得分键放 `storage djzc:score`，由带 `$` 的宏函数（`tick`、`msg_enemy`、`msg_cover`、`msg_record`、`msg_respond`、`order_award`、`order_point`、`actionbar`、`settle_xp` 等）用 `with storage` 读取；`score/load` 用 `unless score ... matches -2147483648..2147483647` / `unless data` 只补缺省值，不覆盖游戏内调整过的值。
+- 占点和点位指令都用 `storage djzc:map` 的点位框 `x/y/z/dx/dy/dz` 宏（与 `points/x_point` 同源），不要再把坐标写回函数；`score/occupy` 的加减目标带 `gamemode=!spectator`，旁观者不参与得分。结算发经验的 `experience add @s $(xp) points` 必须走 `score/settle_xp` 宏，`$(xp)` 来自 `storage djzc:score_settle xp`，先写 `djzc.score_total` 再发经验。
 - 假人`pose`字段是小写取值`standing`/`crouching`/`swimming`/`fall_flying`/`sleeping`；1.21.11玩家睡觉的NBT字段是`sleeping_pos`（内联方块坐标，原`SleepingX`/`SleepingY`/`SleepingZ`已数据修复迁移），模式1检测到玩家`sleeping_pos`时把`sleeping_pos`复制给假人并设`pose:"sleeping"`，假人读取`sleeping_pos`后由渲染器按床的方向摆出躺姿；爬行没有独立的pose/NBT，`tick`每tick用`anchored eyes`眼高（`distance=..0.6`）检测趴在`swimming`姿态的玩家（再用`is_fall_flying`、`sleeping_pos`排除滑翔和睡觉；水中游泳和爬行都是`swimming`姿态，同样计入`djzc.crawling`映射为`fall_flying`）写入`djzc.crawling`，`spawner_mode1`把它映射为`fall_flying`；`is_sneaking`谓词按`flags.is_sneaking`判定的是`crouching`姿态，爬行时为假，不能用来检测爬行；复制玩家皮肤用`profile`设为`{}`再`profile.id`从玩家`UUID`复制，皮肤是否自动解析需在目标客户端实测。
 - 1.21.11的对话框输入控件放在根级`inputs`数组里，不在`body`里；`body`只放`plain_message`/`item`。`number_range`控件写法为`{"type":"minecraft:number_range","key":"hp","label":{...},"start":10,"end":200,"step":20,"initial":20}`，点击`dynamic/run_command`按钮时模板里的`$(hp)`会被替换成当前值；`step`存在时可选值按`initial + 整数×step`计算。`label_format`可省略，默认`options.generic_value`。把`number_range`写进`body`会报`Unknown registry key ... dialog_body_type: minecraft:number_range`并导致世界加载失败。
 - 测试假人的交互实体由`hitbox_tick`每 tick 核对配对假人：先把`#uid`置`-1`，再`scoreboard players operation #uid djzc.test_dummy_calc = @s djzc.test_dummy_uid`复制交互实体编号（交互实体没有编号分值时操作失败，`#uid`保持`-1`）；`#found`置`0`后遍历`@e[type=mannequin,tag=djzc.test_dummy]`，编号相同的假人把`#found`设为`1`；`#found`仍为`0`时`return run function .../dead_cleanup`进入阵亡处理，否则继续交互框开合。不能在这里用匹配到假人就`return`的写法，否则会跳过同一函数的交互框开合逻辑。假人死亡、被外部命令清除或生成中断后交互实体在下一 tick 自动消失，不再依赖右键`on_interact`清理；`on_interact`发现配对假人已不存在时也调`dead_cleanup`。`dead_cleanup`首次检测只给交互实体加`djzc.test_dummy_dying`并停下，下一 tick 再进`dead_cleanup`时才调`dead_report`：这样留出一 tick 让玩家击杀假人的隐藏成就奖励`killed_credit`把击杀者`UUID`追加进`djzc:test_dummy_death`的`queue`，同时不依赖阵亡假人实体仍然存在。阵亡播报的致命伤害来自交互实体上每 tick 由`health_tick`镜像的`djzc.test_dummy_last`（假人上次生命×10）和`djzc.test_dummy_max`（生命上限），而不是读假人`Health`：`health_tick`只在`#hp_now`大于0且小于`@s djzc.test_dummy_prev`时进`on_hit`，假人生命归零（死亡但尚未被移除）时不按受击播报、也不把`prev`更新为0，等实体移除后由`dead_report`按镜像血量只播报一次，避免两种死亡形态重复播报；`summon_pair`生成时也会给新交互实体预写这两项。交互实体自己用`djzc.test_dummy_prev`存交互框开合状态，镜像生命不能复用该目标。`report_death`的玩家击杀播报经`death_credit_load`取队首到`djzc:test_dummy_hit`的`u0`…`u3`，`death_player_tellraw`用`tellraw`选择器`@a[nbt={UUID:[I;u0,u1,u2,u3]}]`直接按`UUID`匹配在线击杀者并`execute as`到该玩家，攻击者参数写`{selector:"@s[nbt={UUID:[I;...]}]"}`；匹配到才把`#found`置`1`，队列为空或击杀者不在线时`report_death`发`death.attack.generic`。交互实体被左键时`attack`记录（`player`为UUID的4个int、`timestamp`）出现，`hitbox_tick`调用`attack_hint`把UUID存入临时假名分数`#a0`…`#a3`、用`data remove entity @s attack`清掉记录避免每tick重复提示，再让`attack_notify`以各在线玩家`UUID[0..3]`比对`#a0`…`#a3`，匹配到的玩家动作栏显示`djzc.msg.test_dummy.left_click_hint`（`%1$s`用`with`注入`{keybind:"key.use"}`，默认显示按键名「右键」）。

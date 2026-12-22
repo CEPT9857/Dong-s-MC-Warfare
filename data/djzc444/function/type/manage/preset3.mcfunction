@@ -11,7 +11,7 @@ scoreboard players set bzb djzc.type 1
 #通过计分板操作，控制兵种开关
 scoreboard players set 板载兵 djzc.type 1
 scoreboard players set 航空兵 djzc.type 0
-#通过计分板操作，控制板载兵次数限制与航空兵最低击杀数
+#通过计分板操作，控制板载兵次数限制与航空兵解锁所需分数阈值
 
 scoreboard players set preset djzc.type 3
 #通过计分板操作，控制预设

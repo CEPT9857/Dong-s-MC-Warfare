@@ -243,6 +243,28 @@
         },
         {
             "label":{
+                "translate": "djzc.dialog.op.ciallo_reply_param",
+                "fallback": "Ciallo回复：参数化(0721得分法)",
+                "color":"green"
+            },
+            "action": {
+                "type": "run_command",
+                "command": "scoreboard players set ciallo_reply djzc.option 0"
+            }
+        },
+        {
+            "label":{
+                "translate": "djzc.dialog.op.ciallo_reply_full",
+                "fallback": "Ciallo回复：100%+21",
+                "color":"yellow"
+            },
+            "action": {
+                "type": "run_command",
+                "command": "scoreboard players set ciallo_reply djzc.option 1"
+            }
+        },
+        {
+            "label":{
                 "translate": "djzc.api.config.entry",
                 "fallback": "示例Addon设置",
                 "color":"white",

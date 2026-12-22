@@ -6,6 +6,7 @@ execute as @a at @s if score @s djzc.option matches 4 run function djzc444:optio
 execute as @a at @s if score @s djzc.option matches 5 run function djzc444:option/scoreboard_fight
 execute as @a at @s if score @s djzc.option matches 6 run function djzc444:option/scoreboard_fight_win
 execute as @a at @s if score @s djzc.option matches 7 run function djzc444:option/scoreboard_fight_lost
+execute as @a at @s if score @s djzc.option matches 21 run function djzc444:option/scoreboard_score
 
 #阵营选择
 execute if score game djzc.gameflow matches 0 as @a at @s if score @s djzc.option matches 9 run function djzc444:option/do_join_ct

@@ -1,0 +1,28 @@
+{
+    "parent": "djzc444:fight/root",
+    "display": {
+        "icon": {
+            "id": "minecraft:white_tulip"
+        },
+        "title": {
+            "translate": "djzc.advancement.peace",
+            "fallback": "唯有和平无价"
+        },
+        "description": {
+            "translate": "djzc.advancement.peace.desc",
+            "fallback": "时限结束且全场无人得分，全体获胜"
+        },
+        "frame": "challenge",
+        "show_toast": true,
+        "announce_to_chat": true,
+        "hidden": false
+    },
+    "criteria": {
+        "basic": {
+            "trigger": "minecraft:impossible"
+        }
+    },
+    "requirements": [
+        ["basic"]
+    ]
+}

@@ -1,0 +1,1 @@
+$advancement grant @a[team=T,gamemode=!spectator,x=$(x),y=$(y),z=$(z),dx=$(dx),dy=$(dy),dz=$(dz)] only djzc444:score/high_threat

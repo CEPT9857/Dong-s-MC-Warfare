@@ -1,0 +1,1 @@
+$execute if score #gain djzc.score_state matches 1.. run title @s actionbar [{translate:"djzc.msg.score.actionbar.$(key)",fallback:"$(fallback)",color:"$(color)",with:[{score:{name:"#gain",objective:"djzc.score_state"}}]}]

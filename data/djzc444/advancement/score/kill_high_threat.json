@@ -1,0 +1,31 @@
+{
+    "parent": "djzc444:score/root",
+    "criteria": {
+        "killed": {
+            "trigger": "minecraft:player_killed_entity",
+            "conditions": {
+                "entity": [
+                    {
+                        "condition": "minecraft:entity_properties",
+                        "entity": "this",
+                        "predicate": {
+                            "type": "minecraft:player",
+                            "type_specific": {
+                                "type": "player",
+                                "advancements": {
+                                    "djzc444:score/high_threat": true
+                                }
+                            }
+                        }
+                    }
+                ]
+            }
+        }
+    },
+    "rewards": {
+        "function": "djzc444:score/kill_high_threat"
+    },
+    "requirements": [
+        ["killed"]
+    ]
+}

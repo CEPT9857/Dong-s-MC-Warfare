@@ -1,0 +1,11 @@
+{
+    "parent": "djzc444:score/root",
+    "criteria": {
+        "basic": {
+            "trigger": "minecraft:impossible"
+        }
+    },
+    "requirements": [
+        ["basic"]
+    ]
+}

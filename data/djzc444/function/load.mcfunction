@@ -72,6 +72,15 @@ scoreboard objectives add djzc.tmsg trigger
 scoreboard objectives add djzc.occupy dummy
 #占点次数统计
 
+scoreboard objectives add djzc.score dummy {translate:"djzc.scoreboard.djzc.score",fallback:"本局得分"}
+scoreboard objectives add djzc.score_total dummy {translate:"djzc.scoreboard.djzc.score_total",fallback:"累计经验"}
+scoreboard objectives add djzc.score_state dummy
+scoreboard objectives add djzc.score_uid dummy
+scoreboard objectives add djzc.score_resp dummy
+scoreboard objectives add djzc.score_ord dummy
+scoreboard objectives add djzc.score_ord_time dummy
+#分数制计分板（得分表常量并入djzc.option虚拟玩家）
+
 scoreboard objectives add djzc666.track dummy {translate:"djzc666.scoreboard.track",fallback:"导弹向量制导计算"}
 #喷火器系统（djzc666 复杂逻辑武器，统一在 djzc444 初始化）
 scoreboard objectives add djzc666.flame_calc dummy
@@ -85,7 +94,7 @@ data remove storage djzc666:flame caster_team
 scoreboard objectives add djzc.r_click2 minecraft.used:minecraft.egg "r_click_egg"
 scoreboard objectives add djzc.r_click3 minecraft.used:minecraft.blue_egg "r_click_blue_egg"
 scoreboard objectives add djzc.r_click4 minecraft.used:minecraft.brown_egg "r_click_brown_egg"
-scoreboard objectives add djzc.r_click5 minecraft.used:minecraft.carrot_on_a_stick "r_click_carrot_on_a_stick"
+scoreboard objectives add djzc.r_click5 minecraft.used:minecraft.carrot_on_a_stick "r_click_boom_marker"
 scoreboard objectives add djzc.r_click6 minecraft.used:minecraft.warped_fungus_on_a_stick "r_click_warped_fungus_on_a_stick"
 scoreboard objectives add djzc.r_click7 minecraft.used:minecraft.written_book "r_click_written_book"
 #行为检测类计分板
@@ -104,7 +113,6 @@ scoreboard players set 1 djzc.r_click7 1
 #常量设置
 
 scoreboard players set 板载兵 djzc.type 1
-scoreboard players set 航空兵 djzc.type 5
 scoreboard players set 1 djzc.gameflow 1
 #常量设置
 
@@ -155,6 +163,9 @@ team join starter @e[tag=d1]
 team join starter @e[tag=d2]
 team join starter @e[tag=d3]
 #盔甲架入队调色
+
+function djzc444:score/load
+#分数制配置与旧存档阈值迁移
 
 function djzc444:advancement/detection
 #成就检测

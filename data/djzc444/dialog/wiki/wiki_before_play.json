@@ -147,7 +147,7 @@
                     "bold": true
                 },
                 {
-                    "translate":"djzc.boom_rod",
+                    "translate":"djzc.boom_marker",
                     "fallback":"轰炸指示器",
                     "color":"aqua",
                     "italic":true
@@ -209,7 +209,7 @@
                 },
                 {
                 "translate": "djzc.dialog.wiki.before_play.body17",
-                "fallback": "· ——>计分信息：游戏进行时，此处显示玩家的击杀数；游戏未进行时，显示玩家的准备情况"
+                "fallback": "· ——>计分信息：游戏进行时，此处显示玩家的分数；游戏未进行时，显示玩家的准备情况"
                 }
             ],
             "width": 500

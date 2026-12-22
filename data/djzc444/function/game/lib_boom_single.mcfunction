@@ -6,7 +6,7 @@
 function djzc555:raycast/ground
 
 #重置右键分数
-scoreboard players set @s djzc.r_click5 0
+scoreboard players reset @s djzc.r_click5
 #然后发个进度冷静一下
 advancement grant @s only djzc444:fight/wea_boom_marker
 
@@ -14,6 +14,6 @@ advancement grant @s only djzc444:fight/wea_boom_marker
 execute if data storage djzc555:raycast result.x run function djzc555:raycast/spawn_at_result with storage djzc555:raycast result
 
 #扣掉轰炸指示器的耐久（debug模式不扣）
-execute unless score debug djzc.option matches 1 if items entity @s weapon.mainhand minecraft:carrot_on_a_stick run item modify entity @s weapon.mainhand djzc444:damage_half
-execute if items entity @s weapon.mainhand minecraft:carrot_on_a_stick run return fail
-execute unless score debug djzc.option matches 1 run item modify entity @s weapon.offhand djzc444:damage_half
+execute unless score debug djzc.option matches 1 if items entity @s weapon.mainhand minecraft:carrot_on_a_stick[minecraft:custom_data~{tags:["djzc444.boom_marker"]}] run item modify entity @s weapon.mainhand djzc444:damage_half
+execute if items entity @s weapon.mainhand minecraft:carrot_on_a_stick[minecraft:custom_data~{tags:["djzc444.boom_marker"]}] run return fail
+execute unless score debug djzc.option matches 1 if items entity @s weapon.offhand minecraft:carrot_on_a_stick[minecraft:custom_data~{tags:["djzc444.boom_marker"]}] run item modify entity @s weapon.offhand djzc444:damage_half

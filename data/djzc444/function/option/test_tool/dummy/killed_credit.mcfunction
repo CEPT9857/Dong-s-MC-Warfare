@@ -6,3 +6,5 @@ execute store result storage djzc:test_dummy_kill u2 int 1 run data get entity @
 execute store result storage djzc:test_dummy_kill u3 int 1 run data get entity @s UUID[3]
 execute unless data storage djzc:test_dummy_death queue run data modify storage djzc:test_dummy_death queue set value []
 function djzc444:option/test_tool/dummy/killed_record with storage djzc:test_dummy_kill
+#对局中击杀测试假人也计入击杀得分
+function djzc444:score/kill_normal

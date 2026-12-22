@@ -1,5 +1,9 @@
 #修改游戏流程计算器
 scoreboard players set game djzc.gameflow 0
+scoreboard players reset @a djzc.score_ord
+scoreboard players reset @a djzc.score_ord_time
+advancement revoke @a only djzc444:score/high_threat
+#清除分数制待结算指令与高威胁标记
 #善后工作
 effect clear @e[type=minecraft:armor_stand]
 bossbar set djzc_game:time visible false

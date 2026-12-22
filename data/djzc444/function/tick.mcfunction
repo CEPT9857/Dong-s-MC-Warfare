@@ -1,3 +1,6 @@
+function djzc444:score/tick with storage djzc:score
+#分数制：时钟、高威胁标记与步话机指令窗口
+
 execute if score game djzc.gameflow matches 1 run function djzc444:game/time_game
 #游戏主时钟
 function djzc444:game/time_custom
