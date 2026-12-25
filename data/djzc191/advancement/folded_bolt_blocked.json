@@ -1,0 +1,25 @@
+{
+  "parent": "djzc191:qbu201_amr",
+  "display": {
+    "icon": {
+      "id": "minecraft:lever"
+    },
+    "title": {
+      "translate": "advancement.djzc191.folded_bolt_blocked.title",
+      "fallback": "枪栓被挡住了"
+    },
+    "description": {
+      "translate": "advancement.djzc191.folded_bolt_blocked.desc",
+      "fallback": "在枪托折叠状态下试图拉动 QBU-201 的枪栓"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "req": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

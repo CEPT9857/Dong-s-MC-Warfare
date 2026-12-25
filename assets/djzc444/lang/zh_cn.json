@@ -787,5 +787,6 @@
 	"djzc.advancement.infowar.desc": "在信息时代，一枚核弹的作用，或许不敌一名黑客。——《超限战》",
 	"djzc.msg.score.actionbar.kill": "消灭敌人+%1$s",
 	"djzc.msg.score.actionbar.kill_ht": "消灭高威胁目标+%1$s",
-	"djzc.msg.score.actionbar.command": "合理指挥+%1$s"
+	"djzc.msg.score.actionbar.command": "合理指挥+%1$s",
+	"djzc.dialog.op.simulator_191": "191模拟器"
 }

@@ -1,0 +1,36 @@
+{
+  "parent": "djzc191:craft_part_191_bolt",
+  "display": {
+    "icon": {
+      "id": "minecraft:brick",
+      "components": {
+        "minecraft:item_model": "djzc191:part_191_stock"
+      }
+    },
+    "title": {
+      "translate": "advancement.djzc191.craft_part_191_stock.title",
+      "fallback": "191 伸缩托"
+    },
+    "description": {
+      "translate": "advancement.djzc191.craft_part_191_stock.desc",
+      "fallback": "合成 QBZ-191 专用伸缩枪托"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "craft_0": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "djzc191:part_191_stock"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "craft_0"
+    ]
+  ]
+}

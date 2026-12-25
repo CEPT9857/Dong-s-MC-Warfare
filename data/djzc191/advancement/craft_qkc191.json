@@ -1,0 +1,36 @@
+{
+  "parent": "djzc191:craft_qbz191",
+  "display": {
+    "icon": {
+      "id": "minecraft:iron_sword",
+      "components": {
+        "minecraft:item_model": "djzc191:qkc191"
+      }
+    },
+    "title": {
+      "translate": "advancement.djzc191.craft_qkc191.title",
+      "fallback": "近战冷钢"
+    },
+    "description": {
+      "translate": "advancement.djzc191.craft_qkc191.desc",
+      "fallback": "亲手锻造出 QKC-191 制式多用途刺刀"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "craft_0": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "djzc191:qkc191"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "craft_0"
+    ]
+  ]
+}

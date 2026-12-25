@@ -1,0 +1,25 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:flint"
+    },
+    "title": {
+      "translate": "advancement.djzc191.dry_click.title",
+      "fallback": "最响的一声咔哒"
+    },
+    "description": {
+      "translate": "advancement.djzc191.dry_click.desc",
+      "fallback": "世界上最响的声音，是该响的时候没响。"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "djzc191:safety_first"
+}

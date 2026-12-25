@@ -1,0 +1,25 @@
+{
+  "parent": "djzc191:root",
+  "display": {
+    "icon": {
+      "id": "minecraft:iron_bars"
+    },
+    "title": {
+      "translate": "advancement.djzc191.safety_first.title",
+      "fallback": "安全第一"
+    },
+    "description": {
+      "translate": "advancement.djzc191.safety_first.desc",
+      "fallback": "在快慢机处于保险 [0] 档时扣动扳机——条令刻进 DNA 了"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "req": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

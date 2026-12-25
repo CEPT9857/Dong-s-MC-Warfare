@@ -1,0 +1,46 @@
+# 1976 ISA 分段参数表（storage djzc191:const isa.t0..t41，供 sample_env_isa 统一分段插值）
+# 字段：base=该段海拔差起点 dh=y-63(m) / p0=段首气压(Pa，=0.01 hPa) / r0=段首密度(0.1‰ 刻度，10000=1.225 kg/m³) / dp_num·dp_den=气压每米斜率(Pa/m) / dr_num·dr_den=密度每米斜率(0.1‰/m)
+# 分段：t0 地下 dh<=-1（拟合 -127..-1m）/ t1..t11 每 1000m（0..10999m）/ t12..t29 每 500m（11000..19999m）/ t30..t41 每 1000m（20000..31999m）
+# 每段为 1976 ISA 标准值的最小最大直线拟合并做整数系数穷举（四舍五入除法模型）；0..20 km 气压/密度相对误差 <=0.14%，20..32 km 气压 <=0.22%、密度受 0.1‰ 刻度量化限制 <=0.87%
+data modify storage djzc191:const isa.t0 set value {base:0,p0:101324,r0:10000,dp_num:120863,dp_den:10000,dr_num:96446,dr_den:100000}
+data modify storage djzc191:const isa.t1 set value {base:0,p0:101251,r0:9995,dp_num:114429,dp_den:10000,dr_num:92497,dr_den:100000}
+data modify storage djzc191:const isa.t2 set value {base:1000,p0:89806,r0:9070,dp_num:103718,dp_den:10000,dr_num:85793,dr_den:100000}
+data modify storage djzc191:const isa.t3 set value {base:2000,p0:79432,r0:8212,dp_num:93798,dp_den:10000,dr_num:79447,dr_den:100000}
+data modify storage djzc191:const isa.t4 set value {base:3000,p0:70050,r0:7418,dp_num:84619,dp_den:10000,dr_num:73436,dr_den:100000}
+data modify storage djzc191:const isa.t5 set value {base:4000,p0:61586,r0:6683,dp_num:76141,dp_den:10000,dr_num:67740,dr_den:100000}
+data modify storage djzc191:const isa.t6 set value {base:5000,p0:53970,r0:6006,dp_num:68331,dp_den:10000,dr_num:62357,dr_den:100000}
+data modify storage djzc191:const isa.t7 set value {base:6000,p0:47135,r0:5382,dp_num:61146,dp_den:10000,dr_num:57279,dr_den:100000}
+data modify storage djzc191:const isa.t8 set value {base:7000,p0:41018,r0:4809,dp_num:54554,dp_den:10000,dr_num:52494,dr_den:100000}
+data modify storage djzc191:const isa.t9 set value {base:8000,p0:35561,r0:4284,dp_num:48523,dp_den:10000,dr_num:47980,dr_den:100000}
+data modify storage djzc191:const isa.t10 set value {base:9000,p0:30707,r0:3804,dp_num:43018,dp_den:10000,dr_num:43752,dr_den:100000}
+data modify storage djzc191:const isa.t11 set value {base:10000,p0:26404,r0:3367,dp_num:37999,dp_den:10000,dr_num:39807,dr_den:100000}
+data modify storage djzc191:const isa.t12 set value {base:11000,p0:22623,r0:2970,dp_num:34307,dp_den:10000,dr_num:45040,dr_den:100000}
+data modify storage djzc191:const isa.t13 set value {base:11500,p0:20908,r0:2744,dp_num:31713,dp_den:10000,dr_num:41614,dr_den:100000}
+data modify storage djzc191:const isa.t14 set value {base:12000,p0:19323,r0:2536,dp_num:29307,dp_den:10000,dr_num:38455,dr_den:100000}
+data modify storage djzc191:const isa.t15 set value {base:12500,p0:17858,r0:2344,dp_num:27084,dp_den:10000,dr_num:35539,dr_den:100000}
+data modify storage djzc191:const isa.t16 set value {base:13000,p0:16504,r0:2166,dp_num:25030,dp_den:10000,dr_num:32853,dr_den:100000}
+data modify storage djzc191:const isa.t17 set value {base:13500,p0:15253,r0:2002,dp_num:23136,dp_den:10000,dr_num:30358,dr_den:100000}
+data modify storage djzc191:const isa.t18 set value {base:14000,p0:14096,r0:1850,dp_num:21372,dp_den:10000,dr_num:28051,dr_den:100000}
+data modify storage djzc191:const isa.t19 set value {base:14500,p0:13027,r0:1710,dp_num:19748,dp_den:10000,dr_num:25936,dr_den:100000}
+data modify storage djzc191:const isa.t20 set value {base:15000,p0:12040,r0:1580,dp_num:18263,dp_den:10000,dr_num:23958,dr_den:100000}
+data modify storage djzc191:const isa.t21 set value {base:15500,p0:11127,r0:1461,dp_num:16877,dp_den:10000,dr_num:22157,dr_den:100000}
+data modify storage djzc191:const isa.t22 set value {base:16000,p0:10284,r0:1350,dp_num:15602,dp_den:10000,dr_num:20478,dr_den:100000}
+data modify storage djzc191:const isa.t23 set value {base:16500,p0:9504,r0:1247,dp_num:14418,dp_den:10000,dr_num:18910,dr_den:100000}
+data modify storage djzc191:const isa.t24 set value {base:17000,p0:8783,r0:1153,dp_num:13314,dp_den:10000,dr_num:17490,dr_den:100000}
+data modify storage djzc191:const isa.t25 set value {base:17500,p0:8117,r0:1065,dp_num:12303,dp_den:10000,dr_num:16150,dr_den:100000}
+data modify storage djzc191:const isa.t26 set value {base:18000,p0:7502,r0:985,dp_num:11381,dp_den:10000,dr_num:14941,dr_den:100000}
+data modify storage djzc191:const isa.t27 set value {base:18500,p0:6933,r0:910,dp_num:10511,dp_den:10000,dr_num:13803,dr_den:100000}
+data modify storage djzc191:const isa.t28 set value {base:19000,p0:6407,r0:841,dp_num:9709,dp_den:10000,dr_num:12751,dr_den:100000}
+data modify storage djzc191:const isa.t29 set value {base:19500,p0:5922,r0:777,dp_num:8987,dp_den:10000,dr_num:11779,dr_den:100000}
+data modify storage djzc191:const isa.t30 set value {base:20000,p0:5466,r0:718,dp_num:7972,dp_den:10000,dr_num:10477,dr_den:100000}
+data modify storage djzc191:const isa.t31 set value {base:21000,p0:4669,r0:613,dp_num:6815,dp_den:10000,dr_num:8949,dr_den:100000}
+data modify storage djzc191:const isa.t32 set value {base:22000,p0:3988,r0:523,dp_num:5820,dp_den:10000,dr_num:7629,dr_den:100000}
+data modify storage djzc191:const isa.t33 set value {base:23000,p0:3406,r0:447,dp_num:4969,dp_den:10000,dr_num:6515,dr_den:100000}
+data modify storage djzc191:const isa.t34 set value {base:24000,p0:2909,r0:382,dp_num:4243,dp_den:10000,dr_num:5579,dr_den:100000}
+data modify storage djzc191:const isa.t35 set value {base:25000,p0:2485,r0:326,dp_num:3628,dp_den:10000,dr_num:4753,dr_den:100000}
+data modify storage djzc191:const isa.t36 set value {base:26000,p0:2122,r0:279,dp_num:3094,dp_den:10000,dr_num:4072,dr_den:100000}
+data modify storage djzc191:const isa.t37 set value {base:27000,p0:1813,r0:238,dp_num:2650,dp_den:10000,dr_num:3479,dr_den:100000}
+data modify storage djzc191:const isa.t38 set value {base:28000,p0:1548,r0:203,dp_num:2257,dp_den:10000,dr_num:2957,dr_den:100000}
+data modify storage djzc191:const isa.t39 set value {base:29000,p0:1322,r0:174,dp_num:1928,dp_den:10000,dr_num:2540,dr_den:100000}
+data modify storage djzc191:const isa.t40 set value {base:30000,p0:1130,r0:148,dp_num:1656,dp_den:10000,dr_num:2155,dr_den:100000}
+data modify storage djzc191:const isa.t41 set value {base:31000,p0:965,r0:127,dp_num:1412,dp_den:10000,dr_num:1855,dr_den:100000}

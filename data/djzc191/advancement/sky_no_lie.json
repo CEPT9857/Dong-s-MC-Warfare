@@ -1,0 +1,25 @@
+{
+  "parent": "djzc191:newton_approved",
+  "display": {
+    "icon": {
+      "id": "minecraft:feather"
+    },
+    "title": {
+      "translate": "advancement.djzc191.sky_no_lie.title",
+      "fallback": "对空不是谎言"
+    },
+    "description": {
+      "translate": "advancement.djzc191.sky_no_lie.desc",
+      "fallback": "射向天空的子弹终究会回到大地——亲眼见证一颗高抛弹头坠落着弹"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "req": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

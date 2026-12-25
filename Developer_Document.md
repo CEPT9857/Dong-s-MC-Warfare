@@ -8,12 +8,13 @@
 | --- | --- |
 | 数据包 | 冬季战场（Dong's MC Warfare） |
 | 当前文档对象 | 工作区当前代码 |
-| 版本名 | `1.0.7.1-1213`（by CE_PT / GNOD728 / Wuyue 等，含防化装备与 djzc666 喷火器） |
-| Git HEAD | `939df7c`（`### 1.0.7.1-1213-...`）|
+| 版本名 | `1.0.7.2`（含191模拟器整合模块；版本号保持1.0.7.2） |
+| Git HEAD | 本次整合提交（`1.0.7.2-1226-by-CE_PT/Deepseek v4.1 flash`） |
 | Minecraft 版本 | Java 版 1.21.11 |
 | 数据包格式 | `min_format` `94.1`，`max_format` `101.1` |
 | 主要命名空间 | `djzc444` |
-| 相关命名空间 | `djzc555`、`djzc666`、`djzc777`、`djzc888`、`djzc999` |
+| 相关命名空间 | `djzc191`、`djzc555`、`djzc666`、`djzc777`、`djzc888`、`djzc999` |
+| 整合模块 | `djzc191`为191模拟器（QBZ-191/QBU-201枪械与弹道），`djzc555`为冬战旧射线入口与191高精度弹道分段共用的超集库，详见[第15节](#15-191模拟器模块djzc191--djzc555) |
 | 函数目录 | `data/<namespace>/function/` |
 | 函数调用格式 | `function <namespace>:<路径>` |
 | 数据包根目录 | `datapacks/djzc444/` |
@@ -29,18 +30,38 @@ datapacks/djzc444/
 ├── README.md                      面向玩家和维护者的说明
 ├── CHANGELOG.md                   版本更新日志
 ├── Developer_Document.md          这份接口文档
-├── assets/                        数据包自带的备用翻译（四语言）
+├── assets/                        数据包自带的备用翻译（djzc444、djzc777、djzc191、minecraft 四语言）
 └── data/
     ├── minecraft/
     │   └── tags/
     │       ├── function/
-    │       │   ├── load.json      加载时跑的函数清单
-    │       │   └── tick.json      每 tick 跑的函数清单
+    │       │   ├── load.json      加载时跑的函数清单（含 djzc191:load）
+    │       │   └── tick.json      每 tick 跑的函数清单（含 djzc191:tick）
     │       ├── block/
     │       │   └── raycast.json   射线穿透方块清单（定义了，目前没接线）
+    │       ├── damage_type/       伤害类型标签：bypasses_cooldown（冬战两项与 djzc191:gunshot 并集）、bypasses_armor、bypasses_enchantments（后两项供191枪械伤害）
+    │       ├── enchantment/       附魔标签：djzc191:ballistic_protection 的可附魔台/非宝藏/随机战利品/可交易池
+    │       ├── timeline/in_overworld.json  昼夜云高时间轴（djzc191:diurnal_cloud_height）
     │       └── dialog/
     │           ├── quick_actions.json        G 键快捷入口
     │           └── pause_screen_actions.json ESC 暂停菜单入口
+    ├── djzc191/                   191模拟器模块，QBZ-191/QBU-201枪械、外弹道、配件、配装与界面
+    │   ├── advancement/           武器/配件/组装/遥测相关成就（djzc191:*）
+    │   ├── damage_type/           gunshot 伤害类型
+    │   ├── dialog/op_panel.json   191模拟器静态面板（ID：djzc191:op_panel），由管理用书按钮打开
+    │   ├── enchantment/           防弹保护、左键交互、后坐冲量、刺刀突刺附魔
+    │   ├── item_modifier/         配件/弹匣/键位等物品修饰器（kb/ 子目录为旧键位串）
+    │   ├── predicate/             输入、环境与准星判定谓词（env/in_overworld、input/* 等）
+    │   ├── recipe/                枪械零件、弹药、弹匣与防弹附魔书配方（26项）
+    │   ├── tags/                  子弹可穿透/可贯穿方块与实体类型标签（djzc191:*）
+    │   ├── timeline/              昼夜云高时间轴 diurnal_cloud_height
+    │   └── function/
+    │       ├── load.mcfunction    建计分板与常量池、写武器注册表与ISA表、建队与解锁配方，打加载提示
+    │       ├── tick.mcfunction    每 tick 调 player/tick、game/lib_ballistics_tick_all、卧姿孤儿清扫与村民交易
+    │       ├── player/            玩家调度：tick（每tick状态机与触发器）、init（首次初始化）、unlock_recipes（解锁26项配方）
+    │       ├── weapon/            发放入口：give、give_qbu201、give_mag、give_ammo(_127)、give_ballistic_armor(_special)、give_bayonet、give_qbu201_mag
+    │       ├── dialog/            界面宏：show_hud_macro / show_hud_low_macro / show_hud_creative_macro
+    │       └── game/              其余逻辑统一为 lib_<领域>_<名称>.mcfunction 平铺（242个）：lib_animation_*（动画帧）、lib_assembly_*（兵工装配）、lib_attachment_*（刺刀装卸）、lib_ballistics_*（外弹道、ISA大气、发射、弹头推进与命中结算、遥测）、lib_bayonet_*（刺刀动作）、lib_combat_*（伤害、防弹结算与后坐力）、lib_core_*（公共后坐力执行与基础）、lib_gunsmith_*（枪匠台界面）、lib_keybind_*（可自定义键位）、lib_magazine_*（弹匣压弹/退弹）、lib_prone_*（卧姿）、lib_qbu201_*（QBU-201 专属状态机、归零、开镜、枪匠台与说明书）、lib_test_*（手动测试入口）、lib_trigger_*（玩家trigger分发）、lib_weapon_*（注册表、统一持握解析/调度、qbz191与qbu201各自动作）
     ├── djzc444/                   主命名空间，流程、占点、兵种、传送、对话框、武器、统计
     │   ├── advancement/
     │   │   ├── fight/             可见战绩、兵种与武器成就，root 在加载和开局时发，含「唯有和平无价」挑战
@@ -68,26 +89,38 @@ datapacks/djzc444/
     │       ├── tp/                传送目的地处理
     │       ├── type/              兵种选择、配装（含统一护甲发放）、兵种管理预设
     │       └── weapon/            武器、装备、盾牌和成书发放
-    ├── djzc555/                   射线检测
+    ├── djzc555/                   射线检测（冬战旧入口 + 191高精度弹道共用的超集库）
+    │   ├── tags/
+    │   │   ├── block/bullet_passable.json、bullet_penetrable_metal.json、bullet_penetrable_soft.json  枪械子弹可穿透/可贯穿方块
+    │   │   └── entity_type/big_target.json、tall_target.json、wide_target.json、non_living.json  大型目标与不参与弹道命中的实体类型
     │   └── function/
     │       ├── load.mcfunction    建 ray_* 计分板，写默认粒子配置
     │       ├── tick.mcfunction    每 tick 驱动 sleep 模式的射线
     │       └── raycast/
-    │           ├── block.mcfunction         通用方块检测入口
-    │           ├── entity.mcfunction        通用实体检测入口
+    │           ├── block.mcfunction         通用方块检测入口（ray_type=0）
+    │           ├── entity.mcfunction        通用实体检测入口（ray_type=1）
     │           ├── ground.mcfunction        轰炸指示器入口，固定即时 + end_rod
     │           ├── rocket.mcfunction        雷枪入口，固定即时 + campfire_cosy_smoke
     │           ├── spawn_at_result.mcfunction 在落点生成 mark3 并设倒计时
+    │           ├── segment.mcfunction       191枪械外弹道分段入口（ray_type=4），由191弹道每段调用
     │           ├── particle/
     │           │   ├── end_rod.mcfunction              粒子预设，白色末地烛
-    │           │   └── campfire_cosy_smoke.mcfunction   粒子预设，营火烟雾
+    │           │   ├── campfire_cosy_smoke.mcfunction   粒子预设，营火烟雾
+    │           │   └── bullet_tracer.mcfunction         粒子预设，亮金曳光弹
     │           └── internal/
-    │               ├── start.mcfunction    建 marker、复制参数、分即时/异步两条路
+    │               ├── start.mcfunction    建 marker、复制参数、分即时/异步两条路（冬战旧入口用）
     │               ├── step.mcfunction     宏步长前进，调粒子和碰撞检测
+    │               ├── step_segment.mcfunction 64位双精度0.4格分段步进（191分段用）
     │               ├── particle.mcfunction 宏粒子命令，全包唯一一条 particle
-    │               ├── check.mcfunction    方块/实体碰撞判定，sleep 时断递归
-    │               ├── hit.mcfunction      写结果、复制副本、回调、按 UID 清标签
-    │               ├── miss.mcfunction     同上，结果是未命中
+    │               ├── particle_bullet.mcfunction  ray_type=3 曳光节流
+    │               ├── particle_segment.mcfunction ray_type=4 每2步(0.8格)亮金曳光
+    │               ├── check.mcfunction    方块/实体碰撞判定，sleep 时断递归；ray_type 3..4 转 check_bullet
+    │               ├── check_large.mcfunction 大型目标分层采样
+    │               ├── check_bullet.mcfunction 191枪械方块穿透/不可加载保护/空域放行与实体检测调度
+    │               ├── check_bullet_entity.mcfunction 191枪械双dx=0真实AABB实体命中判定（局部盒查询）
+    │               ├── pen_dedup.mcfunction 贯穿单格去重与火花
+    │               ├── hit.mcfunction      写结果（含hit_type、191分段距离换算）、复制副本、回调、按UID清施法者标签
+    │               ├── miss.mcfunction     同上，结果是未命中（含hit_type:"miss"）
     │               ├── store_result.mcfunction   按 uid 把结果写进独立槽（ray_keep=1）
     │               ├── consume_result.mcfunction 按 uid 取出并删除结果槽
     │               ├── tick_one.mcfunction 单条异步射线的每 tick 计时器
@@ -135,7 +168,8 @@ datapacks/djzc444/
 | 命名空间 | 职责 |
 | --- | --- |
 | `djzc444` | 主数据包，流程、占点、兵种、传送、对话框、武器、统计 |
-| `djzc555` | 射线检测。`game/lib_boom_single` 调 `raycast/ground`，`game/lib_rocket_fire` 调 `raycast/rocket`，`raycast/spawn_at_result` 生成落点标记 |
+| `djzc191` | 191模拟器模块：QBZ-191/QBU-201枪械与外弹道、配件与兵工装配、武器注册表与统一调度、枪匠台与键位界面、管理用书中的「191模拟器」面板，详见[第15节](#15-191模拟器模块djzc191--djzc555) |
+| `djzc555` | 射线检测超集库。冬战旧入口：`game/lib_boom_single` 调 `raycast/ground`，`game/lib_rocket_fire` 调 `raycast/rocket`，假人放置调 `raycast/block`，`raycast/spawn_at_result` 生成落点标记；191高精度弹道：191 `game/lib_ballistics_tick_bullet_ray` 调 `raycast/segment`（ray_type=4）并经 `check_bullet`/`check_bullet_entity` 结算 |
 | `djzc666` | 导弹武器、制导、近炸引信、扫描和配置，以及喷火器系统。机场、兵种、管理菜单会调它的函数；喷火器由 `weapon/flame_thrower` 发放，逻辑走隐藏成就 `djzc666:tool/flame_thrower` |
 | `djzc777` | 新手教程，主页 `tutorial/root` 由暂停菜单或各入口直接打开，`tutorial/start` 和 `tutorial/end` 控制实境教程 |
 | `djzc888` | 地图系统，`map_swich` 按 `djzc.map` 选 `dz_djzc` 或 `jc_basic`，地图 `main.mcfunction` 把战区、启动器、机场和传送点写进 `storage djzc:map` |
@@ -178,8 +212,8 @@ datapacks/djzc444/
 
 | 入口 | 注册内容 | 用途 |
 | --- | --- | --- |
-| `minecraft:load` | `djzc444:load`、`djzc555:load`、`djzc666:load`、`djzc777:load`、`djzc888:load`、`djzc999:load` | 初始化计分板、队伍、BossBar、地图元数据，顺带打一条加载提示。加载数据包或 `/reload` 时触发 |
-| `minecraft:tick` | `djzc444:tick`、`djzc444:advancement/detection`、`djzc666:tick`、`djzc888:tick`、`djzc555:tick` | 按标签顺序跑对局逻辑、成就检测、导弹系统、地图选择，以及 sleep 模式射线的每 tick 驱动 |
+| `minecraft:load` | `djzc191:load`、`djzc444:load`、`djzc555:load`、`djzc666:load`、`djzc777:load`、`djzc888:load`、`djzc999:load` | 初始化计分板、队伍、BossBar、地图元数据，顺带打一条加载提示。加载数据包或 `/reload` 时触发 |
+| `minecraft:tick` | `djzc444:tick`、`djzc444:advancement/detection`、`djzc666:tick`、`djzc888:tick`、`djzc555:tick`、`djzc191:tick` | 按标签顺序跑对局逻辑、成就检测、导弹系统、地图选择、sleep 模式射线每 tick 驱动，以及191模拟器玩家调度与弹道推进 |
 
 `djzc444:load` 还干这些。
 
@@ -192,6 +226,8 @@ datapacks/djzc444/
 - 每次加载时补建 `api`、`addon_init` 假名（`scoreboard players add ... 0`），已有存档重载也能正常读到默认值
 - `initialize djzc.option` 不等于 `1` 时，调 `djzc444:initialize` 做首次启动配置，同时初始化 `api`、`addon_init` 假名和 `storage djzc:api` 的默认槽位（`type_choose_api`、`type_manage_api`、`op_api`、`userbook_api`、`tp_system_api`、`map_selection_api`、`test_dummy_api` 为 `djzc999:api/noop`；7个动态对话框的 `<dialog>_body_api`、`<dialog>_label_api` 及 `type_choose_status_bar_api` 为空串）
 - `djzc999:load` 每次加载/重载时向 `@a` 广播 `[djzc999] 冬季战场-API加载成功`，`debug=1` 时下一行追加 `[djzc999] 冬季战场-API示例Addon加载成功`
+- `djzc191:load` 建191模拟器全部计分板与`djzc191.const`常量池，调`game/lib_weapon_registry`写武器注册表、`game/lib_ballistics_const_isa`写42段ISA表，建`djzc191_prone`队伍；给`@a`解锁26项191配方（`unlock_recipes`）；加载/重载时向全服广播一条冬战同款格式的加载提示：`[djzc191] 191模拟器加载成功！`（不再带原191的点击获取按钮，入口统一在管理用书「191模拟器」面板）
+- `djzc191:tick` 在冬战各tick入口之后运行：`execute as @a at @s run djzc191:player/tick`（玩家191状态机、触发器响应、冷却、`game/lib_weapon_tick`统一调度）、`djzc191:game/lib_ballistics_tick_all`（推进所有在飞弹头）、`djzc191:game/lib_prone_sweep_orphans`每20 tick清扫一次卧姿压顶孤儿、`djzc191:game/lib_combat_tick_villager_trades`每40 tick为已生成交易的武器商/图书管理员/盔甲商补充191货架
 
 `djzc444:tick` 的顺序大致是。
 
@@ -338,6 +374,7 @@ function djzc444:weapon/book_opbook
 | `djzc444:op` | 静态管理用书 | `/dialog show @s djzc444:op` |
 | `djzc999:api_tutorial` | djzc.api扩展开发微教程，说明三层结构、七个路由槽位和注入槽位，并提示详见开发文档；按钮为「一键关闭示例Addon，继续游戏」「保持示例Addon开启，开始开发」「返回冬战成员用书」 | `djzc999:initialize`、兵种选择对话框的「示例按钮」或「示例文本」 |
 | `djzc999:op` | 示例Addon设置对话框 | 管理用书动作区最下方的「示例Addon设置」按钮 |
+| `djzc191:op_panel` | 「191模拟器」面板：10个按钮——获取QBZ-191全套、获取QBU-201、获取弹匣、获取弹药、获取防弹全甲、兵工装配、操作说明书、弹道遥测、清除在场弹头、返回管理用书；正文提示「调试与靶场请使用冬战测试假人控制台。」 | 管理用书动作区「191模拟器」按钮（`show_dialog`，位于「示例Addon设置」按钮之前） |
 | `djzc444:wiki/wiki_notice` | 百科全书主页 | 成员用书里的「百科全书」链接 |
 | `djzc444:wiki/wiki_before_play` | 玩前必看 | 百科主页 |
 | `djzc444:wiki/wiki_map` | 地图速览 | 百科主页 |
@@ -392,6 +429,7 @@ function djzc444:weapon/book_opbook
 - `wiki_type_intro` 连到八个 `wiki_type_*`，每页回兵种介绍目录。
 - `wiki_before_play` 和 `wiki_how_to_play` 的正文链接指向 `wiki_map`，退出按钮都回 `wiki_notice`。
 - `userbook` 静态和动态版的正文链接都含百科、统计、地图选择、管理用书，退出按钮进传送系统。
+- 管理用书（`djzc444:op` 静态版与 `op_router`/`op_core`/`op_dialog` 动态版）的动作区都带「191模拟器」按钮，`show_dialog` 打开静态 `djzc191:op_panel`；面板的「返回管理用书」调 `function djzc444:dialog/op_router`，保留扩展模式路由。
 - `tutorial_end` 能结束教程、看进阶占位页或重播教程主页；`tutorial_gui3` 的「兵种选择」按钮直接打开静态 `djzc444:type_choose`。
 
 ### 6.4 快捷入口标签
@@ -499,6 +537,15 @@ function djzc444:weapon/book_opbook
 音效照抄 `lib_fly`，一行 `execute at @s run playsound entity.creeper.primed`，每 tick 一次。
 
 ### 7.4 射线检测、雷枪与轰炸指示器（`djzc555` / `djzc444:game/lib_*`）
+
+合并后的`djzc555`是超集库：冬战旧入口（`block`、`entity`、`ground`、`rocket`、`spawn_at_result`）与191模拟器高精度弹道分段（`segment`，`ray_type=4`）共用同一套计分板、marker字段与`storage djzc555:raycast`。
+
+191高精度弹道分段的关键约定：
+
+- 调用：`game/lib_ballistics_tick_bullet_ray`在起点执行`raycast/segment`，`storage djzc555:raycast seg.steps`为分段步数、`seg.particle`为1时按`particle_segment`每2步(0.8格)生成亮金曳光；`segment`给marker设`ray_type=4`、`ray_step=4`、`ray_sleep=0`、`ray_keep=0`，直接`facing entity @e[tag=djzc555.seg_end] feet`朝向分段终点，再走`step_segment`（0.4格/步）。
+- 检测：`check.mcfunction`在`ray_type`3..4时转`check_bullet`：未加载区块保护、建筑高度外空域放行、`#djzc555:bullet_passable`与开启的门/活板门/栅栏门直接穿透、`#djzc555:bullet_penetrable_soft`（及12.7mm的`bullet_penetrable_metal`）轻质掩体贯穿并调`pen_dedup`单格去重、否则命中方块；随后对`type=!#djzc555:non_living`做16格粗筛并调`check_bullet_entity`双`dx=0`真实AABB判定（候选收尾选择器带`dx=-0.92,dy=-0.92,dz=-0.92`局部盒，排除旁观玩家、DeathTime>0尸体）。
+- 结果：`hit.mcfunction`/`miss.mcfunction`写`result.hit_type`（`miss`/`block`/`entity`），`ray_type`3..4时`result.distance`换算为`(ray_dist+命中补1或0)×ray_step×0.1`格；施法者`djzc555.ray_caster`标签按`#cur_uid djzc555.ray_uid`（`@e`，`ray_type=4`不清理）精确移除，不再依赖`sort=nearest`。
+- 旧入口（`ray_type`0/1/2）仍走`#minecraft:replaceable`与`check_large`原逻辑；`step.mcfunction`对`ray_type=3`不生成宏粒子，对0/1/2与4行为不变。
 
 射线检测有两种跑法。`ray_sleep=0` 是老样子，单 tick 同步递归 `start` → `step` → `check` → `step`，调用完同一 tick 就能读 `storage djzc555:raycast result`。`ray_sleep=N` 会把递归拆开，`check` 在每步末尾 `return 0`，`djzc555:tick` 每 tick 按 `ray_timer` 推进一步，轨迹看得见。sleep 模式下结果延迟产生，后续逻辑挂到 `internal/on_result`，别在调用后立刻读 storage。
 
@@ -658,7 +705,8 @@ function djzc444:weapon/book_opbook
 | `djzc.score_state` | 分数制全局状态：`#clock`、`#msg_id`、`#uid`、`#msg_chan`、`#msg_type`、`#ciallo_time`、`#ciallo_team`、`CT.type`/`CT.time`/`CT.id`/`CT.uid`、`T.type`/`T.time`/`T.id`/`T.uid` 及 `#n`、`#roll`、`#roll2`、`#roll3`、`#diff`、`#reply`、`#ciallo_hidden`、`#sum`、`#gain`、`#before` 等临时值 | 内部状态 |
 | `djzc.score_uid`、`djzc.score_resp`、`djzc.score_ord`、`djzc.score_ord_time` | 每玩家：唯一编号、最近响应消息编号、待结算指令类型/到期时钟 | 内部状态 |
 | `djzc.airport_ct`、`djzc.airport_t` | 机场补给倒计时 | 内部状态，由 `airport_x` 改 |
-| `djzc555.ray_*` | 射线检测参数与运行状态 | 内部状态。含 `ray_dist`、`ray_max`、`ray_type`、`ray_step`、`ray_particle`、`ray_sleep`（每步间隔 tick）、`ray_timer`（运行态倒计时）、`ray_uid`（关联施法者与 marker） |
+| `djzc555.ray_*` | 射线检测参数与运行状态 | 内部状态。含 `ray_dist`、`ray_max`、`ray_type`（0方块/1实体/2方块+实体/3枪械子弹/4枪械分段）、`ray_step`、`ray_particle`、`ray_sleep`（每步间隔 tick）、`ray_timer`（运行态倒计时）、`ray_uid`（关联施法者与 marker，另有`#cur_uid`、`#djzc555_pass`、`#djzc555_y10`、`#pen_has_last`、`#djzc555_pen_count`、`#pen_lx/ly/lz`等临时假名） |
+| `djzc191.*`、`djzc191_*` | 191模拟器模块状态与玩家触发器 | 内部状态与交互入口。计分板全部由`djzc191:load`创建：玩家状态与武器运行态用`djzc191.*`（如`init`、`state`、`frame`、`ammo`、`firemode`、`rpm_cd`、`zero`、`p_zero`等），常量池`djzc191.const`，临时计算`djzc191.tmp`，弹头字段`djzc191.b_*`（`b_vx/vy/vz`、`b_owner`、`b_age`、`b_dist`、`b_water`、`b_cal`、`b_drag_k`、`b_ref_v2`、`b_dmg0`、`b_ap_div`、`b_ap_cap`），`djzc191.p_uid`每玩家唯一编号，`djzc191.telemetry`遥测开关；玩家trigger目标为`djzc191_apply`、`djzc191_gas`、`djzc191_firemode`、`djzc191_inspect`、`djzc191_zero`、`djzc191_bayo`、`djzc191_supp`、`djzc191_grip`、`djzc191_scope`、`djzc191_telemetry`、`djzc191_util`、`djzc191_manual`、`djzc191_kb`、`djzc191_q201_ui`、`djzc191_q201_zm`、`djzc191_asm`，以及`minecraft.custom:minecraft.interact_with_smithing_table`准则的`djzc191.use_smith`；详见[第15节](#15-191模拟器模块djzc191--djzc555) |
 | `djzc444.armor_team`、`djzc444.armor_slot` | 护甲纹饰同步状态、遍历槽位的临时计数 | 内部状态。`armor_team` 为 `1` 表示 CT、`2` 表示 T，没分数时下一次同步会扫一次 |
 | `djzc444.cbrn_slot` | 化学防护面具遍历槽位的临时计数 | 内部状态，由 `lib_chemical_protection_mask_items` 每秒扫描时使用 |
 | `djzc666.track` | 导弹向量制导计算 | 内部状态 |
@@ -704,7 +752,8 @@ function djzc444:weapon/book_opbook
 | `djzc:score_settle` | `xp` | 结算发经验时临时写入的本局分数，供 `score/settle_xp` 宏替换 `experience add @s $(xp) points` |
 | `djzc444:op` | `boost`、`debug`、`gameflow`、`harmony`、`missile_mode`、`track_type`、`api`、`ciallo_reply`、`*_color`、`op_body_api`、`op_label_api` | 管理用书状态栏参数与注入片段。`api` 为 `0` 兼容模式、`1` 扩展模式，`api_color` 对应绿色/黄色；`ciallo_reply` 为 `0` 参数化(0721得分法)、`1` 100%+21，`ciallo_reply_color` 对应绿色/黄色 |
 | `djzc444:rocket` | `x`、`y`、`z`、`caster` | 雷枪爆心坐标的宏来源。`caster` 在 `spawn_mark` 里读，但当前发射链没写，爆炸归属实际由执行上下文承担；每次发射后清理 |
-| `djzc555:raycast` | `result`、`particle` | `result` 装 `hit`、`x`/`y`/`z`、`distance`、`steps`、`uid` 等，读完清理；`particle` 装 `id`、`delta`、`speed`、`count`、`mode`、`viewers`，由 `raycast/particle/*` 预设写入，start 复制到每条射线 marker |
+| `djzc555:raycast` | `result`、`particle`、`seg`、`tmp`、`results` | `result`装`hit`、`hit_type`（`miss`/`block`/`entity`）、`x`/`y`/`z`、`distance`、`steps`、`uid`（命中实体时含`entity`UUID，命中方块时含`block`状态）等，读完清理；`particle`装`id`、`delta`、`speed`、`count`、`mode`、`viewers`，由`raycast/particle/*`预设写入，start/segment复制到每条射线marker；`seg`为191分段参数`{steps,particle}`；`tmp`为consume_result参数/结果槽（`uid`、`slot`）；`results.u<N>`为`ray_keep=1`的结果槽 |
+| `djzc191:*` | 注册表、常量、握持上下文、HUD/界面参数、弹匣与弹道暂存 | 191模拟器模块内部存储，全部位于`djzc191`命名空间：`djzc191:reg`（武器注册表）、`djzc191:const`（ISA与弹道常量）、`djzc191:ui`/`q201_ui`/`kb_ui`/`kb_rec`/`hud`/`lore_tmp`（界面与键位）、`djzc191:hand`/`q201_hand`/`cur`/`kb_slot`（持握与调度）、`djzc191:mag`/`ml`/`qbz_nm`/`q201_z`/`q201_z_args`/`q201_zm_args`/`q201_swap`（弹匣与同步中转）、`djzc191:bal`/`fire_req`/`dmg`/`wt`/`tel`/`qm`/`asm`/`merchant`（弹道、伤害、遥测、装配与交易模板），字段表以191模块两份DEV_GUIDE.md为准 |
 | `djzc666:flame` | `d`、`uid`、`caster_team` | 喷火器宏来源。`sweep` 每段写 `d`（0.5 的倍数），`step` 用 `with storage` 取；`caster_team` 从 `Team` 复制，无队伍为空串，供 `burn` 做同队豁免 |
 | `example:data` | `arr`、`arr_temp` | 只给 `option/test_tool` 开发示例用 |
 | `djzc:test_dummy` | `sel_state`、`uid`、`hi`、`hd`、`hm`、`hp_ini`、`team`、`team_none_ini`、`team_ct_ini`、`team_t_ini`、`team_color`、`head_color`、`chest_color`、`legs_color`、`feet_color`、`mainhand_color`、`offhand_color`、`type`、`spawn_hp`、`spawn_type`、`spawn_x`、`spawn_y`、`spawn_z`、`mode_ini`、`msg_mode`、`template_save_config`、`template_type_0`…`template_type_8`、`test_dummy_body_api`、`test_dummy_label_api` | 测试假人控制台宏参数（含滑块与队伍控件初值、动态命令模板和`api=1`时从`djzc:api`复制的注入片段）与生成宏参数，见[6.2](#62-动态内联对话框) |
@@ -730,6 +779,7 @@ function djzc444:weapon/book_opbook
 | `smoke` | 烟雾弹箭矢 |
 | `shot` | 新星成就检测用的箭矢标记 |
 | `djzc555.ray_marker`、`djzc555.ray_live`、`djzc555.ray_caster`、`djzc555.ray_async` | 射线标记实体、启动期临时标签、施法者标签、sleep 模式标记 |
+| `djzc555.ray_target`、`djzc555.ray_hit_cand`、`djzc555.ray_hit_best`、`djzc555.seg_end`、`djzc191.bullet`、`djzc191.b_start`、`djzc191.shooter`、`djzc191.prone_cap` | 191高精度弹道：`ray_target`为最终命中实体，`ray_hit_cand`/`ray_hit_best`为候选与最近目标，`seg_end`为分段终点实体；`djzc191.bullet`为在飞弹头marker（`tick_all`筛选），`b_start`为分段起点临时锚点，`shooter`为开枪者临时标签（`damage ... by`归属），`prone_cap`为卧姿压顶潜影贝载体 |
 | `djzc666_dir` | 导弹向量制导内部标记 |
 | `flame_hit` | 喷火器本 tick 已结算标记，`lib_flame_fire` 每 tick 开头清空，配合 `tag=!` 让同一目标每 tick 只受一次伤害 |
 | `flame_caster_<uid>` | 喷火器施法者唯一标签，`uid` 由 `djzc666.flame_uid` 分发；`step` 只排除 `flame_caster_<自己>`，多人同时喷火不会互相被排除，`fire` 结束时移除 |
@@ -757,11 +807,14 @@ function djzc444:weapon/book_opbook
 | `djzc444:is_fall_flying` | 玩家滑翔状态，假人召唤器模式1复制`fall_flying`姿态用 |
 | `djzc444:move_0` | 玩家移动速度为 0 |
 | `djzc666:missile_locked` | 导弹锁定状态（发光效果等级 5） |
+| `djzc191:*` | 191模拟器自带谓词（20个）：`djzc191:env/in_overworld`、`in_nether`、`in_end`、`in_lava`、`in_water`、`is_raining`、`is_thundering`（气体积分环境与超高度放行），`djzc191:input/*`（按键组合、消防、脚架与姿势输入），其余为枪械/兵工装配判定，详见模块内`data/djzc191/predicate/` |
 
 ### 8.6 伤害类型、物品修饰器与附魔
 
 - 伤害类型 `djzc444:missile`（导弹）、`djzc444:mine`（地雷）、`djzc444:flame`（喷火器，标签见 `data/minecraft/tags/damage_type/`）、`djzc444:ggne`（神枪贯穿）、`minecraft:explosion`（轰炸指示器、雷枪）。
-- 物品修饰器 `djzc444:damage_half`（`set_damage` 常量 `-0.5`，轰炸指示器）。雷枪已改数量机制，不再有耐久修饰器。
+- 新增伤害类型 `djzc191:gunshot`（191模拟器枪械，位于`bypasses_armor`、`bypasses_enchantments`、`bypasses_cooldown`标签，与冬战`djzc444:flame`、`djzc444:ggne`共用`bypasses_cooldown`并集）；伤害结算、防弹保护附魔减伤与击杀判定由191 `game/lib_combat_apply_gunshot`完成，见[第15节](#15-191模拟器模块djzc191--djzc555)。
+- 物品修饰器 `djzc444:damage_half`（`set_damage` 常量 `-0.5`，轰炸指示器）。雷枪已改数量机制，不再有耐久修饰器。191模块自带`djzc191:*`物品修饰器382个（`kb/`下为旧键位串，弹匣/配件/装配等）。
+- 附魔 `djzc191:ballistic_protection`（GA防弹保护，1-7级，按头5/胸8/腿6/脚4权重折减，5.8mm全额、12.7mm封顶38%）、`djzc191:left_click_action`（左键动作链）、`djzc191:recoil_impulse`（后坐冲量）、`djzc191:bayonet_thrust`（刺刀突刺），定义在`data/djzc191/enchantment/`。
 - 附魔 `djzc444:burstshot`（爆炸开火），最高 1 级，加弩的弹射物数量和散布，与 `#minecraft:exclusive_set/crossbow` 互斥。
 - 附魔 `djzc444:chemical_protection`（化学防护），最高 2 级，只作为防化装备的判定标记（`lib_chemical_protection` 检查 `armor.head`/`chest`/`legs`/`feet` 是否有该附魔），本身不提供数值效果。四件装备在 `type/armor/armor_cbrn_*` 里统一加 2 级。
 - 附魔 `djzc444:ggne_impact`（贯穿），最高1级，只挂在神枪上。三叉戟命中方块走 `hit_block`，`lib_trident_ggne_impact` 用 `on origin` 取投掷者；命中实体走 `post_attack`（投掷命中、近战/突刺命中都算，`affected` 取 `victim`），`lib_trident_ggne_impact_attack` 用 `on attacker` 取攻击者。两条路最后都交给 `lib_trident_ggne_impact_team`，以命中点为圆心对1格内敌方结算 `djzc444:ggne` 伤害，击杀记在攻击者头上。
@@ -778,14 +831,15 @@ function djzc444:weapon/book_opbook
 | `djzc444:intro/*` | 增益介绍成就，加载时从 `intro/root` 全部授予 |
 | `djzc444:tool/root`、`tool/hkb`、`tool/cl`、`tool/dummy_interact`、`tool/dummy_killed` | 隐藏工具成就，`hkb` 用于航空兵解锁，`cl` 用于刺雷，`dummy_interact` 由 `minecraft:player_interacted_with_entity` 对 `djzc.test_dummy_hit` 交互实体触发，奖励函数 `option/test_tool/dummy/on_interact` 开头立刻撤销以便重复触发；`dummy_killed` 由 `minecraft:player_killed_entity` 击杀带 `djzc.test_dummy` 标签的 `minecraft:mannequin` 触发，奖励函数 `option/test_tool/dummy/killed_credit` 开头立刻撤销，把击杀者 `UUID` 经 `killed_record` 追加进 `djzc:test_dummy_death` 的 `queue` 队列仅供阵亡播报使用（不查找阵亡假人实体） |
 | `djzc666:tool/*` | 隐藏发射/扫描/喷火触发器。`missile_*` 生成导弹或执行扫描后立刻撤销；`flame_thrower` 走 `minecraft:using_item`，每 tick 对使用中的木炭触发一次，奖励函数 `game/lib_flame_fire` 开头立刻撤销，形成长按持续喷射 |
+| `djzc191:*` | 191模拟器模块自带成就67个（`weapon/*`枪械与配件、`gunsmith/*`改装、`assembly/*`兵工装配、`telemetry/*`遥测、`root`/`qbu201_amr`/`long_shot`/`qbu201_long_shot`/`point_blank_127`等），定义在`data/djzc191/advancement/`，独立于冬战成就体系；击杀冬战测试假人仍走冬战自己的`djzc444:tool/dummy_killed` |
 
 ### 8.8 翻译键与地图解耦
 
 - 地图相关显示文本统一用 `djzc.map.<地图代码>.*`，例如 `djzc.map.dz_djzc.point_a`、`djzc.map.jc_basic.respawn_sky_ct`。
 - 百科地图页标题和简介用 `djzc.dialog.wiki.map_<地图代码>.title` / `.body1`。
 - 新增地图时一起补 `assets/djzc444/lang/*.json` 里的 `djzc.map.<code>.*` 键，`djzc.dialog.wiki.map_<code>.title` / `.body1` 键，`data/djzc444/dialog/wiki/wiki_map_<code>.json`，`wiki_map.json` 里的页面链接，以及 `djzc888:<code>/main.mcfunction` 和 `unique.mcfunction`。
-- 数据包内 `assets/djzc444/lang/` 提供备用翻译（当前 787 键 × 4 语言），`assets/minecraft/lang/` 另有 43 键 × 4 语言，配套资源包 `赛扬的冬季战场` 的 `assets/djzc444/lang/` 为 787 键 × 4 语言（与数据包逐键一致，仅 `resourcepack.loaded.detect` 文案不同，行尾统一为 LF）。对话框带 `fallback`，完整本地化还是得加载资源包。
-- 分数制使用的键（数据包与赛扬资源包四语言同步）：`djzc.scoreboard.djzc.score`、`djzc.scoreboard.djzc.score_total`、`djzc.dialog.userbook.stat_score`、`djzc.advancement.peace`、`djzc.advancement.peace.desc`、`djzc.advancement.infowar`、`djzc.advancement.infowar.desc`、`djzc.msg.score.settle`、`djzc.msg.score.total`、`djzc.msg.score.actionbar.kill`、`.kill_ht`、`.command`、`djzc.dialog.op.status_bar.ciallo_reply`、`.0`（参数化(0721得分法)）、`.1`、`djzc.dialog.op.ciallo_reply_param`（Ciallo回复：参数化(0721得分法)）、`djzc.dialog.op.ciallo_reply_full`；`djzc.choose_ltjd.title` 为分数不足提示，`djzc.dialog.type_manage.hkb_limit` 与 `.desc` 为最低分数，`djzc.dialog.wiki.before_play.body17` 描述玩家列表显示分数（与 `wiki_before_play.json` 的 fallback 同步）。数据包内 `assets/djzc444/lang/` 共 787 键 × 4 语言，赛扬资源包同键同步（仅 `resourcepack.loaded.detect` 保持各自文案），雪域龙腾主题包不覆盖这些键。
+- 数据包内 `assets/djzc444/lang/` 提供备用翻译（当前 788 键 × 4 语言），`assets/minecraft/lang/` 另有 43 键 × 4 语言，配套资源包 `赛扬的冬季战场` 的 `assets/djzc444/lang/` 为 788 键 × 4 语言（与数据包逐键一致，仅 `resourcepack.loaded.detect` 文案不同，行尾统一为 LF）。对话框带 `fallback`，完整本地化还是得加载资源包。
+- 分数制使用的键（数据包与赛扬资源包四语言同步）：`djzc.scoreboard.djzc.score`、`djzc.scoreboard.djzc.score_total`、`djzc.dialog.userbook.stat_score`、`djzc.advancement.peace`、`djzc.advancement.peace.desc`、`djzc.advancement.infowar`、`djzc.advancement.infowar.desc`、`djzc.msg.score.settle`、`djzc.msg.score.total`、`djzc.msg.score.actionbar.kill`、`.kill_ht`、`.command`、`djzc.dialog.op.status_bar.ciallo_reply`、`.0`（参数化(0721得分法)）、`.1`、`djzc.dialog.op.ciallo_reply_param`（Ciallo回复：参数化(0721得分法)）、`djzc.dialog.op.ciallo_reply_full`；`djzc.choose_ltjd.title` 为分数不足提示，`djzc.dialog.type_manage.hkb_limit` 与 `.desc` 为最低分数，`djzc.dialog.wiki.before_play.body17` 描述玩家列表显示分数（与 `wiki_before_play.json` 的 fallback 同步）。数据包内 `assets/djzc444/lang/` 共 788 键 × 4 语言，赛扬资源包同键同步（仅 `resourcepack.loaded.detect` 保持各自文案），雪域龙腾主题包不覆盖这些键。
 - 测试假人新增 66 个键：计分板名 `djzc.scoreboard.test_dummy*` 11 个，播报与提示 `djzc.msg.test_dummy.*` 13 个，对话框 `djzc.dialog.test_dummy.*` 36 个，兵种通用名 `djzc.type_none` 1 个，召唤器道具 `djzc.test_dummy.spawner*` 4 个（含 `.desc1`…`.desc3`），附魔名 `enchantment.djzc.dummy_spawner` 1 个，数据包与赛扬资源包四语言同步；阵亡播报新增 `djzc.msg.test_dummy.death_name`，交互实体镜像用计分板名新增 `djzc.scoreboard.test_dummy_last`、`djzc.scoreboard.test_dummy_max`；控制台合并后新增 `djzc.dialog.test_dummy.status.sel`、`djzc.dialog.test_dummy.status.none`、`djzc.msg.test_dummy.saved_config`，并同步更新 `menu`、`type_tip`、`spawner_apply`、`spawner_body` 与召唤器道具 `.desc1`…`.desc3` 文案；队伍控件新增 `djzc.dialog.test_dummy.team_label`。原 `djzc.msg.test_dummy.right_click` 已移除，交互提示、召唤器道具说明和控制台文案里的左右键改用 `keybind` 组件（`key.use`、`key.attack`）注入按键名。
 - 提示文本新增 4 个键：`djzc.msg.click_frame`（`[ %1$s ]` 点击框）、`djzc.msg.no_api`、`djzc.msg.join_djzc`、`djzc.msg.join_djzc_spectator`，数据包与赛扬资源包四语言同步；`load` 的 boost/debug 提示、`game/end_custom`、`djzc777:tutorial/end` 与 `djzc999:enable` 的可点击文本统一用 `click_frame` 包裹动作标签。
 - API 教程对话框补充 3 个键：`djzc.api.tutorial.doc`（指向开发文档第14节）、`djzc.api.tutorial.quit`（一键关闭示例Addon，继续游戏）、`djzc.api.tutorial.develop`（保持示例Addon开启，开始开发）；`djzc.api.tutorial.body1`…`body4` 已按当前三层架构与六路由槽位更新，数据包与赛扬资源包四语言同步。
@@ -793,6 +847,7 @@ function djzc444:weapon/book_opbook
 - 化学防护与喷火器新增的键：`djzc.armor_cbrn_helmet` / `_chestplate` / `_leggings` / `_boots`，`djzc.flame_thrower`、`djzc.flame_thrower.desc`。`armor_cbrn_helmet` 在赛扬资源包写「防毒面具」，在雪域龙腾写「FMJ05型防毒面具」，其余三件在两个包都用 FFY03 型号名（`FFY03型防化上衣` / `防化裤` / `防毒胶靴`）。
 - `item.minecraft.iron_leggings`、`item.minecraft.shield` 是原版键（原版语言文件提供），不属于 djzc444 语言体系的缺口，扫描未收录键时要排除 `item.minecraft.*`。
 - 新手教程的翻译从 `djzc777.dialog.*` 改名并入通用体系，现为 `djzc.dialog.*`（教程页专属键），条目仍放在配套资源包的 `assets/djzc777/lang/`（58 键 × 4 语言）。`djzc777.load.msg`、`djzc777.tutorial.start.denied`、`djzc777.tutorial.end.complete` 三个键保留原命名空间不变。教程页 dialog 的 fallback 与 zh_cn 已对齐，改文案时两边一起维护。
+- 191模拟器整合（数据包与赛扬资源包四语言同步）：新增 `djzc.dialog.op.simulator_191`（管理用书「191模拟器」按钮，简中「191模拟器」、英文「191 Simulator」、繁中/香港「191模擬器」），djzc444 语言键数 788 键 × 4 语言；191 模块新增 13 个键：`djzc191.msg.load`（加载提示「191模拟器加载成功！」）、`djzc191.ui.panel.title`（「191模拟器」）、`djzc191.ui.panel.hint`（面板正文提示）、`djzc191.ui.panel.give`、`.qbu201`、`.mag`、`.ammo`、`.armor`、`.asm`、`.manual`、`.telemetry`、`.clear`、`.back`（面板10按钮，合计1+2+10=13个）；资源包 `assets/djzc191/lang/` 为 553 键 × 4 语言，数据包备用 `assets/djzc191/lang/` 为 250 键 × 4 语言（与资源包同名键值逐键一致，原191两语言已补齐四语言）；`djzc555.msg.load` 在两侧资源包与数据包备用中统一取冬战文案（「冬季战场-射线检测系统加载成功」等四语言）；原191加载按钮所用 `djzc191.msg.load.*` 键保留供191独立版使用，整合版不再引用。
 
 ### 8.9 实测注意事项
 
@@ -858,11 +913,12 @@ function djzc444:weapon/book_opbook
 
 ### 9.2 翻译与显示文本
 
-资源包给四种语言，`en_us`、`zh_cn`、`zh_hk`、`zh_tw`，翻译分两个目录。
+资源包给四种语言，`en_us`、`zh_cn`、`zh_hk`、`zh_tw`，翻译按命名空间分目录。
 
 | 目录 | 用途 | 当前键数 |
 | --- | --- | --- |
-| `assets/djzc444/lang/` | 冬战自定义界面、物品/成就文本、死亡提示、步话机及占点字幕，含资源包元数据描述键 `djzc.resourcepack.mcmeta.desc`、靶场引导 `djzc.map.jc_basic.enter` / `.exit` 与标语 `shooting_range_sign`、当前地图 `djzc.msg.what_map_now`、教程区域锁 `djzc.msg.tutorial.area_locked`、成就键、防作弊 `djzc.msg.no_clever` / `.after`、制作名单 `djzc.dialog.wiki.credits.whollowx` / `.model`、防化装备 `djzc.armor_cbrn_*`、喷火器 `djzc.flame_thrower*` | 761 |
+| `assets/djzc444/lang/` | 冬战自定义界面、物品/成就文本、死亡提示、步话机及占点字幕，含资源包元数据描述键 `djzc.resourcepack.mcmeta.desc`、靶场引导 `djzc.map.jc_basic.enter` / `.exit` 与标语 `shooting_range_sign`、当前地图 `djzc.msg.what_map_now`、教程区域锁 `djzc.msg.tutorial.area_locked`、成就键、防作弊 `djzc.msg.no_clever` / `.after`、制作名单 `djzc.dialog.wiki.credits.whollowx` / `.model`、防化装备 `djzc.armor_cbrn_*`、喷火器 `djzc.flame_thrower*`、管理用书「191模拟器」入口 `djzc.dialog.op.simulator_191` | 788 |
+| `assets/djzc191/lang/` | 191模拟器模块物品名、界面、键位提示、死亡消息、成就与声音字幕文本，含 `djzc191.msg.load`、`djzc191.ui.panel.*` 及 `djzc555.msg.load`（统一取冬战文案） | 553 |
 | `assets/minecraft/lang/` | 覆盖原版死亡文本、旗帜图案名称和唱片曲目名称等 Minecraft 翻译键 | 43 |
 | `assets/djzc777/lang/` | 新手教程页文本，键名已并入 `djzc.dialog.*` 通用体系，另有三个保留的 `djzc777.*` 键；备用文本与数据包侧同步 | 58 |
 
@@ -874,6 +930,7 @@ function djzc444:weapon/book_opbook
 - 同名声音事件是整体替换，不会叠加。跟别的资源包一起开，优先级高的 `sounds.json` 可能盖掉冬战映射，得到目标客户端上看实际结果。
 - 资源包格式范围钉在 `75`。升级 Minecraft 或改格式元数据之后，实际加载一遍，验声音、字幕、唱片曲目和各语言文本。
 - 当前 56 个被引用的冬战 OGG 都有对应文件。新增或重命名资源时同步改声音注册表，顺手核路径大小写和拼写。1.0.7 把早期误拼的 `pionts` 改成 `points`，旧文档里的 `pionts` 说明已经作废。
+- 资源包已并入191模拟器的`assets/djzc191/`与`assets/minecraft/textures/misc/spyglass_scope.png`，`pack.mcmeta`保持冬战原样（`min_format`/`max_format`均为`[75,0]`，description仍用`djzc.resourcepack.mcmeta.desc`），不再单独启用191资源包；`djzc444`、`djzc191`、`djzc777`、`minecraft`四个命名空间的语言文件同时生效。
 
 ### 9.4 翻译参考（术语对照）
 
@@ -933,6 +990,24 @@ function djzc444:weapon/book_opbook
 
 - 模型源文件在 `D:\minecraft\冬战 3D美术资产\87式25毫米高炮\`，Blockbench导出的`x/y/z`多轴写法在导入时已归一成Minecraft的单轴`axis`+`angle`，UV和元素坐标未改。
 - `display`保持Blockbench原始导出：只有第一人称、GUI、`head`、`fixed`、`on_shelf`。第三人称和掉落物没有额外缩放，按模型原始尺寸渲染，实际效果不合适再调。
+
+### 9.7 191模拟器资源（`assets/djzc191`）
+
+原191模拟器资源包的`assets/djzc191/`与`assets/minecraft/textures/misc/spyglass_scope.png`已并入赛扬资源包；原191的`pack.mcmeta`、`pack.png`、`README.md`、`DEV_GUIDE.md`不并入，资源包图标仍用冬战`pack.png`，格式声明保持冬战`min_format`/`max_format`均为`[75,0]`。
+
+| 资源 | 数量/位置 | 用途 |
+| --- | --- | --- |
+| `assets/djzc191/font/gunsmith.json` | 1个字体定义 | 枪匠台蓝图字形与PUA图标字形 |
+| `assets/djzc191/items/*.json` | 17个 | `qbz191.json`与`qbu201.json`两个全状态物品模型树（由模型零件与帧模型组合），弹药/弹匣/零件/军刺/刺刀等物品定义 |
+| `assets/djzc191/models/**` | 4699个JSON | QBZ-191、QBU-201帧模型与零件、弹匣、弹药、军刺模型；`parts/_base.json`承载各枪系共用的`ground`/`gui`/`fixed`/`head`/`on_shelf`显示变换，帧模型仅保留变化上下文 |
+| `assets/djzc191/sounds.json` | 51个声音事件 | `weapon.qbz191.*`、`weapon.qbu201.*`、`weapon.mag.*`、`weapon.qkc191.*`、`ui.gunsmith.*`、`prone.*`、`assembly.*`等，事件ID前缀`djzc191:`，引用`assets/djzc191/sounds/`下6个ogg（`weapon/qbz191/`），播放走`playsound djzc191:weapon....` |
+| `assets/djzc191/textures/**` | 35个PNG | 枪械/配件/弹药/军刺贴图与蓝图、瞄准镜遮罩等 |
+| `assets/djzc191/lang/*.json` | 4语言各553键 | 物品名、说明、界面、键位提示、死亡消息、成就与字幕；含`djzc191.msg.load`、`djzc191.ui.panel.*`与统一的`djzc555.msg.load` |
+| `assets/minecraft/textures/misc/spyglass_scope.png` | 1个PNG | 191望远镜类开镜遮罩（原191资源包同名路径） |
+
+- 资源包路径与冬战原有`assets/djzc444`、`assets/djzc777`、`assets/minecraft`无文件重叠；`sounds.json`的新增事件定义在`assets/djzc191/sounds.json`，不改原版`minecraft`声音映射；原版`spyglass_scope.png`由本包覆盖。
+- 191模块的翻译键在资源包四语言`assets/djzc191/lang/`与数据包备用四语言`assets/djzc191/lang/`同名键值逐键一致；数据包备用为250键×4语言，资源包为553键×4语言。`djzc555.msg.load`统一取冬战四语言文案；`djzc191.msg.load`值为「191模拟器加载成功！」。
+- 主题包`冬季战场：雪域龙腾`、`冬季战场：极地潜兵`不含`assets/djzc191`，同时启用时191模拟器资源与文本仍由赛扬资源包提供。
 
 ## 10. 调用示例
 
@@ -1058,3 +1133,24 @@ sleep 模式的结果要等若干 tick，后续逻辑写在 `djzc555:raycast/int
 - 示例 addon 命名空间 `djzc999`：`djzc999:load` 注册在 load 标签，加载/重载时广播 `冬季战场-API加载成功`，`debug=1` 时追加 `冬季战场-API示例Addon加载成功`；`djzc999:initialize` 每次执行都设 `api=1`，仅首次（`addon_init` 不为 `1`）才调用 `djzc999:enable` 开启示例Addon，并设 `debug=1`、`addon_init=1`、弹出 `djzc999:api_tutorial`；已初始化后再次切换扩展模式不会自动启用示例Addon或弹教程；`enable` 把名字 `djzc999` 注册进 `addons`（`addon_registered.djzc999` 防重复），写 `type_choose_api=djzc999:type_choose_api_handler`，向 `addon_slots.djzc999` 的全部 `<dialog>_body_api` 分槽写示例文本、全部 `<dialog>_label_api` 分槽写示例按钮（label/tooltip，点击跳转 `djzc999:api_tutorial`）、`type_choose_status_bar_api` 写状态栏示例文本，并调用 `djzc999:api/build` 刷新聚合；`disable` 将 `type_choose_api` 恢复为 `djzc999:api/noop` 并移除 `addon_slots.djzc999` 后重建；`djzc999:type_choose_api_handler` 提示后调用 `djzc444:dialog/type_choose_core` 显示带「示例按钮」和「示例文本」的兵种选择对话框。`djzc999:api_tutorial` 对话框按当前架构介绍三层结构、七个路由槽位、注入槽位与聚合规则，并明确提示详见开发文档第14节；三个按钮分别执行 `function djzc999:disable`、`dialog clear @s` 和跳转 `djzc444:userbook`。
 - 启用：`function djzc999:initialize`（内部先设 `api=1`）或在管理用书点「切换到扩展模式」；关闭：`scoreboard players set api djzc.option 0` 或在管理用书点「切换到兼容模式」。
 - 多 addon 共享 `djzc:api`，各自用唯一 name 向 `addons` 注册并写 `addon_slots.<name>.*`，冲突自行协调，官组不兜底。
+
+
+## 15. 191模拟器模块（`djzc191` / `djzc555`）
+
+- **模块定位与版本**：191模拟器v64源码整合进冬战1.0.7.2，整合版可见名称统一为「191模拟器」，始终启用、无运行期开关。保留191独立版全部玩法：QBZ-191、QBU-201、配件、兵工装配、弹道遥测、枪匠台、键位面板与说明书。对独立版源码的整合差异只有：`djzc191:load`加载提示改为冬战同款单条tellraw、从191加载提示与三个枪匠台创造工具栏中移除对比靶/百米靶场按钮、新增`djzc191:op_panel`静态面板与管理用书入口、`djzc555`射线库升级为超集合并版、数据包备用语言补齐四语言并统一`djzc555.msg.load`文案。191独立v65在191仓库另行维护；两侧同步点为`data/djzc191`与`data/djzc555`。
+
+- **结构与文案规范**：191模块函数按冬战惯例组织：顶层只保留`load`/`tick`，玩家调度在`player/`，发放入口在`weapon/`，HUD宏在`dialog/`，其余逻辑以`game/lib_<领域>_<名称>.mcfunction`平铺（`anim`→`animation`、`mag`→`magazine`、`attach`→`attachment`，`trigger`下`asm`→`assembly`、`bayo`→`bayonet`、`kb`→`keybind`、`util`→`utility`）；不保留旧顶层函数ID转发。整合版可见文本与代码注释统一为「191模拟器」（英文`191 Simulator`），中文文案去除中英文数字间空格，语言文件统一TAB缩进与尾换行，函数fallback与资源包`zh_cn`对齐，游戏内说明书物理描述按当前1格=1m与1976 ISA 42段实现更正；独立v65同源同步本次规范（中文文案191模拟器、英文文案191Simulation、中文文档品牌191模拟器）。
+- **入口**：
+  - 管理用书动作区新增「191模拟器」按钮（静态`data/djzc444/dialog/op.json`与动态`data/djzc444/function/dialog/op_dialog.mcfunction`两处同步），`show_dialog`到`djzc191:op_panel`。
+  - `djzc191:op_panel`的10个按钮：获取QBZ-191全套（`function djzc191:weapon/give`）、获取QBU-201（`function djzc191:weapon/give_qbu201`）、获取弹匣（`function djzc191:weapon/give_mag`）、获取弹药（`function djzc191:weapon/give_ammo`）、获取防弹全甲（`function djzc191:weapon/give_ballistic_armor`）、兵工装配（`trigger djzc191_asm set 1`）、操作说明书（`trigger djzc191_manual set 1`）、弹道遥测（`trigger djzc191_telemetry set 1`）、清除在场弹头（`function djzc191:game/lib_combat_clear_bullets`）、返回管理用书（`function djzc444:dialog/op_router`）。
+  - 191模块原有玩家输入（`djzc191_*`trigger目标、自定义键位、枪匠台、军械装配、键位/说明书）仍由`djzc191:player/tick`每tick启用与分发，接口不变；原加载提示的点击按钮已取消，功能改由管理用书「191模拟器」面板提供。
+  - 调试工具：整合版以冬战测试假人为主；191的`game/lib_combat_spawn_test_dummies`与`game/lib_combat_spawn_range_targets`函数、`trigger djzc191_util`的3/4分支保留，但加载提示与枪匠台创造工具栏不再提供入口。
+- **与冬战测试假人的交互**：191枪械命中`minecraft:mannequin`假人走191`game/lib_combat_apply_gunshot`→`damage ... djzc191:gunshot by @a[tag=djzc191.shooter]`，冬战假人的`health_tick`每tick比对Health自动播报受击（动作栏实际伤害/剩余HP与头顶血量），击杀时触发隐藏成就`djzc444:tool/dummy_killed`→`killed_credit`记录击杀者并调`djzc444:score/kill_normal`（对局中+100分）与`report_death`阵亡播报；未改动冬战假人代码与191伤害分发。`djzc191:gunshot`带`bypasses_cooldown`标签绕过受击无敌帧，连续命中逐发结算。191伤害按191规则（无视原版护甲/附魔，仅按`djzc191:ballistic_protection`计算减伤），冬战假人按兵种穿戴的冬战装备不提供191防弹减伤。
+- **与冬战计分板/trigger/storage/标签/函数副作用的关系**：191模块使用独立`djzc191.*`/`djzc191_*`计分板与`djzc191:*` storage/标签/谓词/成就/附魔/物品修饰器/配方，与冬战`djzc.*`、`djzc444:*`等重名冲突为零；共享的`djzc555.ray_*`、`djzc555:raycast` storage与`djzc555.ray_*`标签由超集库统一管理。`djzc191:tick`排在冬战各tick入口之后运行。
+- **整合后植入冬战环境的副作用**：
+  - 所有玩家首次被`djzc191:player/tick`初始化时会获得191的26项配方解锁（`djzc191:player/unlock_recipes`）。
+  - `djzc191:game/lib_combat_tick_villager_trades`每40tick扫描已生成交易列表的武器商/图书管理员/盔甲商并追加防弹附魔书、整枪与防弹甲货架（冬战地图C点雪原村庄村民会被注入）。
+  - 191枪械可伤害冬战地图内所有非`#djzc555:non_living`实体（包括村民、干扰弹鸡、悦灵无人机、测试假人等），伤害规则为191公式。
+  - `game/lib_assembly_on_smithing_use`在玩家主/副手持191零件或弹匣进入锻造台时打开兵工装配dialog；未持191物品不触发。
+  - `djzc191_*`trigger目标由`djzc191:player/tick`每tick对全部玩家enable；冬战原trigger目标与菜单不受影响。
+- **版本与维护约定**：整合版冬战版本号保持1.0.7.2；191模块自身版本号以191仓库独立v65为准，整合版未写死191版本号。维护时改`data/djzc555`需同时保留旧入口与分段模式两条链路，并跑冬季整合静态校验与游戏内回归。

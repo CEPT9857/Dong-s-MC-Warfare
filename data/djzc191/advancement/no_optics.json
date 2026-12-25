@@ -1,0 +1,25 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:spyglass"
+    },
+    "title": {
+      "translate": "advancement.djzc191.no_optics.title",
+      "fallback": "MC星不相信光学"
+    },
+    "description": {
+      "translate": "advancement.djzc191.no_optics.desc",
+      "fallback": "就算把腿打断，MC 星也只肯给你两倍镜。"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "djzc191:newton_approved"
+}

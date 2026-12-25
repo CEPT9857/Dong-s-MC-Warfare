@@ -1,0 +1,25 @@
+{
+  "parent": "djzc191:qbu201_no_iron",
+  "display": {
+    "icon": {
+      "id": "minecraft:iron_bars"
+    },
+    "title": {
+      "translate": "advancement.djzc191.bare_rail_purist.title",
+      "fallback": "裸轨真男人"
+    },
+    "description": {
+      "translate": "advancement.djzc191.bare_rail_purist.desc",
+      "fallback": "没有瞄准镜、没有机械照门，光凭一条光秃秃的皮卡汀尼导轨打响 12.7mm。"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

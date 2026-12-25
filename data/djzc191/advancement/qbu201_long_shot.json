@@ -1,0 +1,25 @@
+{
+  "parent": "djzc191:range_check_zero",
+  "display": {
+    "icon": {
+      "id": "minecraft:target"
+    },
+    "title": {
+      "translate": "advancement.djzc191.qbu201_long_shot.title",
+      "fallback": "三百米之外"
+    },
+    "description": {
+      "translate": "advancement.djzc191.qbu201_long_shot.desc",
+      "fallback": "使用 QBU-201 命中 300 米外的实体目标"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

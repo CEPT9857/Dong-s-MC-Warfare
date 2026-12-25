@@ -1,0 +1,47 @@
+{
+  "parent": "djzc191:craft_qbz191_mag",
+  "display": {
+    "icon": {
+      "id": "minecraft:stick",
+      "components": {
+        "minecraft:item_model": "djzc191:qbz191",
+        "minecraft:custom_model_data": {
+          "strings": [
+            "idle",
+            "normal",
+            "safe"
+          ],
+          "flags": [
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        }
+      }
+    },
+    "title": {
+      "translate": "advancement.djzc191.craft_qbz191.title",
+      "fallback": "列装 191"
+    },
+    "description": {
+      "translate": "advancement.djzc191.craft_qbz191.desc",
+      "fallback": "在锻造台兵工装配台中亲手装配出一支 QBZ-191 制式自动步枪"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "assembled": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "assembled"
+    ]
+  ]
+}

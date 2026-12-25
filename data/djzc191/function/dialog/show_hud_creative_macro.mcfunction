@@ -1,0 +1,1 @@
+$title @s actionbar ["",{"translate":"item.djzc191.qbz191","fallback":"QBZ-191","color":"white","bold":true},{"text":"  ∞","color":"aqua"},{"text":"  ·  ","color":"dark_gray"},{"translate":"$(fm_key)","fallback":"$(fm_fb)","color":"$(gas_col)"},{"text":"  ·  ","color":"dark_gray"},{"text":"$(zero_txt)","color":"gray"}]

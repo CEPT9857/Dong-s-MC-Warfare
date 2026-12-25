@@ -1,0 +1,22 @@
+{
+  "description": {
+    "translate": "enchantment.djzc191.ballistic_protection",
+    "fallback": "防弹保护"
+  },
+  "supported_items": "#minecraft:enchantable/armor",
+  "weight": 5,
+  "max_level": 7,
+  "min_cost": {
+    "base": 8,
+    "per_level_above_first": 7
+  },
+  "max_cost": {
+    "base": 20,
+    "per_level_above_first": 7
+  },
+  "anvil_cost": 2,
+  "slots": [
+    "armor"
+  ],
+  "effects": {}
+}

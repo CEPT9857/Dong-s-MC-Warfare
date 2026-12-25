@@ -2,6 +2,9 @@
 #@s = 射线标记实体，位于新的检测位置
 #检测方块碰撞和/或实体碰撞
 
+#枪械子弹模式（类型3）：走独立高精度方块穿透标签与双dx=0真实AABB碰撞箱检测
+execute if score @s djzc555.ray_type matches 3..4 run return run function djzc555:raycast/internal/check_bullet
+
 #方块检测（类型0和2）：检查当前位置是否为可替换方块（空气/水/草等）
 #使用 #minecraft:replaceable 与原轰炸指示器逻辑保持一致
 execute unless score @s djzc555.ray_type matches 1 unless block ~ ~ ~ #minecraft:replaceable run return run function djzc555:raycast/internal/hit

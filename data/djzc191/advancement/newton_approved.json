@@ -1,0 +1,25 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:feather"
+    },
+    "title": {
+      "translate": "advancement.djzc191.newton_approved.title",
+      "fallback": "牛顿的凝视"
+    },
+    "description": {
+      "translate": "advancement.djzc191.newton_approved.desc",
+      "fallback": "弹头初速叠加了你的跑速，牛顿对此表示满意。"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "djzc191:root"
+}

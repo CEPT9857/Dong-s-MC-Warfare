@@ -1,0 +1,25 @@
+{
+  "parent": "djzc191:thin_air",
+  "display": {
+    "icon": {
+      "id": "minecraft:snowball"
+    },
+    "title": {
+      "translate": "advancement.djzc191.high_altitude_snipe.title",
+      "fallback": "雪线以上"
+    },
+    "description": {
+      "translate": "advancement.djzc191.high_altitude_snipe.desc",
+      "fallback": "在 Y=160 以上的稀薄高空命中目标，气压计早就报警了。"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " N ",
+    " G ",
+    " C "
+  ],
+  "key": {
+    "N": "minecraft:iron_nugget",
+    "G": "minecraft:gunpowder",
+    "C": "minecraft:copper_ingot"
+  },
+  "result": {
+    "id": "minecraft:stick",
+    "count": 16,
+    "components": {
+      "minecraft:item_model": "djzc191:ammo_58",
+      "minecraft:max_stack_size": 64,
+      "minecraft:custom_model_data": {
+        "strings": [
+          "idle"
+        ]
+      },
+      "minecraft:custom_data": {
+        "djzc191_ammo58": 1
+      },
+      "minecraft:custom_name": {
+        "translate": "item.djzc191.ammo_58",
+        "fallback": "5.8×42mm 步枪弹",
+        "color": "gold",
+        "bold": false,
+        "italic": false
+      },
+      "minecraft:lore": [
+        {
+          "translate": "lore.djzc191.ammo_58.hint",
+          "fallback": "一手弹匣一手弹药 · %1$s 压弹",
+          "color": "gray",
+          "italic": false,
+          "with": [
+            {
+              "keybind": "key.use",
+              "color": "white"
+            }
+          ]
+        }
+      ],
+      "minecraft:consumable": {
+        "consume_seconds": 999999.0,
+        "animation": "none",
+        "has_consume_particles": false
+      },
+      "minecraft:use_effects": {
+        "can_sprint": true,
+        "speed_multiplier": 1.0,
+        "interact_vibrations": false
+      }
+    }
+  }
+}

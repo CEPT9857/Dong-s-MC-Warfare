@@ -1,0 +1,25 @@
+{
+  "parent": "djzc191:qbu201_amr",
+  "display": {
+    "icon": {
+      "id": "minecraft:spyglass"
+    },
+    "title": {
+      "translate": "advancement.djzc191.make_do_optic.title",
+      "fallback": "算了凑合一下"
+    },
+    "description": {
+      "translate": "advancement.djzc191.make_do_optic.desc",
+      "fallback": "给 12.7mm 反器材步枪装了个 3 倍镜。也不是不能打，就是对面先看见你之前，你得先眯眼找着他。"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

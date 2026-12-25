@@ -1,0 +1,25 @@
+{
+  "parent": "djzc191:he_chenguang",
+  "display": {
+    "icon": {
+      "id": "minecraft:comparator"
+    },
+    "title": {
+      "translate": "advancement.djzc191.default_is_best.title",
+      "fallback": "还得是默认"
+    },
+    "description": {
+      "translate": "advancement.djzc191.default_is_best.desc",
+      "fallback": "折腾了一圈自定义键位，最后还是诚实地按下了恢复默认。"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

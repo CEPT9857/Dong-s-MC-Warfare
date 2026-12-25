@@ -1,0 +1,1 @@
+{"criteria":{"rail_ads":{"trigger":"minecraft:using_item","conditions":{"item":{"predicates":{"minecraft:custom_data":{"djzc191_qbu201":1,"scope":0}}}}}},"rewards":{"function":"djzc191:game/lib_qbu201_on_rail_hold"}}

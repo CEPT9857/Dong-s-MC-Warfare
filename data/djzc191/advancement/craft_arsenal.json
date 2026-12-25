@@ -1,0 +1,25 @@
+{
+  "parent": "djzc191:craft_cnc_parts",
+  "display": {
+    "icon": {
+      "id": "minecraft:crafting_table"
+    },
+    "title": {
+      "translate": "advancement.djzc191.craft_arsenal.title",
+      "fallback": "兵工厂开张"
+    },
+    "description": {
+      "translate": "advancement.djzc191.craft_arsenal.desc",
+      "fallback": "亲手在工作台上装配出第一支 191Simulation 制式枪械。"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "parent": "djzc191:craft_part_191_stock",
+  "display": {
+    "icon": {
+      "id": "minecraft:stick",
+      "components": {
+        "minecraft:item_model": "djzc191:qbz191_mag"
+      }
+    },
+    "title": {
+      "translate": "advancement.djzc191.craft_qbz191_mag.title",
+      "fallback": "聚合物弹匣"
+    },
+    "description": {
+      "translate": "advancement.djzc191.craft_qbz191_mag.desc",
+      "fallback": "合成 5.8mm 30 发专用聚合物弹匣"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "craft_0": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "djzc191:qbz191_mag"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "craft_0"
+    ]
+  ]
+}

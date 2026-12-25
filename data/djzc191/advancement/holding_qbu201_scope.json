@@ -1,0 +1,39 @@
+{
+  "criteria": {
+    "scoping_10x": {
+      "trigger": "minecraft:using_item",
+      "conditions": {
+        "item": {
+          "predicates": {
+            "minecraft:custom_data": {
+              "djzc191_qbu201": 1,
+              "scope": 1
+            }
+          }
+        }
+      }
+    },
+    "scoping_3x": {
+      "trigger": "minecraft:using_item",
+      "conditions": {
+        "item": {
+          "predicates": {
+            "minecraft:custom_data": {
+              "djzc191_qbu201": 1,
+              "scope": 2
+            }
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "scoping_10x",
+      "scoping_3x"
+    ]
+  ],
+  "rewards": {
+    "function": "djzc191:game/lib_qbu201_on_scope_hold"
+  }
+}

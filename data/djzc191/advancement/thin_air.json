@@ -1,0 +1,25 @@
+{
+  "parent": "djzc191:newton_approved",
+  "display": {
+    "icon": {
+      "id": "minecraft:elytra"
+    },
+    "title": {
+      "translate": "advancement.djzc191.thin_air.title",
+      "fallback": "高空稀薄"
+    },
+    "description": {
+      "translate": "advancement.djzc191.thin_air.desc",
+      "fallback": "在气压低于 850 hPa 的高空或末地打出一发超远低阻弹道"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "req": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

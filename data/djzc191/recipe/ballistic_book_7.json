@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "RNR",
+    "OBO",
+    "RNR"
+  ],
+  "key": {
+    "R": "minecraft:resin_brick",
+    "N": "minecraft:netherite_scrap",
+    "O": "minecraft:obsidian",
+    "B": "minecraft:book"
+  },
+  "result": {
+    "id": "minecraft:enchanted_book",
+    "count": 1,
+    "components": {
+      "minecraft:stored_enchantments": {
+        "djzc191:ballistic_protection": 7
+      }
+    }
+  }
+}

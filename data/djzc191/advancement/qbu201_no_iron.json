@@ -1,0 +1,25 @@
+{
+  "parent": "djzc191:qbu201_amr",
+  "display": {
+    "icon": {
+      "id": "minecraft:spyglass"
+    },
+    "title": {
+      "translate": "advancement.djzc191.qbu201_no_iron.title",
+      "fallback": "12.7mm 裸轨硬汉"
+    },
+    "description": {
+      "translate": "advancement.djzc191.qbu201_no_iron.desc",
+      "fallback": "拆掉 QBU-201 的智能加热瞄具——机匣顶上没有机械瞄具，只有光秃秃的皮卡汀尼导轨！"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

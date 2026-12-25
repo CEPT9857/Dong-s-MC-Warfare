@@ -1,0 +1,25 @@
+{
+  "parent": "djzc191:qbu201_amr",
+  "display": {
+    "icon": {
+      "id": "minecraft:spyglass"
+    },
+    "title": {
+      "translate": "advancement.djzc191.smart_heating.title",
+      "fallback": "智能加热！"
+    },
+    "description": {
+      "translate": "advancement.djzc191.smart_heating.desc",
+      "fallback": "“大量的技术发明，在不断刺激人们对新武器心向神往的同时，也迅速消解了每一种武器的神奇。”——《超限战》"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

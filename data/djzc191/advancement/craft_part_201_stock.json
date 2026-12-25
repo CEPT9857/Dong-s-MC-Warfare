@@ -1,0 +1,36 @@
+{
+  "parent": "djzc191:craft_part_201_receiver",
+  "display": {
+    "icon": {
+      "id": "minecraft:brick",
+      "components": {
+        "minecraft:item_model": "djzc191:part_201_stock"
+      }
+    },
+    "title": {
+      "translate": "advancement.djzc191.craft_part_201_stock.title",
+      "fallback": "201 侧折枪托"
+    },
+    "description": {
+      "translate": "advancement.djzc191.craft_part_201_stock.desc",
+      "fallback": "合成 QBU-201 专用侧折战术枪托"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "craft_0": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "djzc191:part_201_stock"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "craft_0"
+    ]
+  ]
+}

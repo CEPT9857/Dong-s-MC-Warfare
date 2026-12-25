@@ -1,0 +1,1 @@
+$title @s actionbar ["",{"text":"QBU-201  ","color":"white","bold":true},{"text":"∞","color":"aqua","bold":true},{"text":"  ·  ","color":"dark_gray"},{"translate":"$(q201_sf_key)","fallback":"$(q201_sf_fb)","color":"$(q201_sf_col)"},{"text":"  ·  ","color":"dark_gray"},{"text":"$(q201_z)","color":"gray"}]

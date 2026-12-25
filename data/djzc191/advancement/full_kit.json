@@ -1,0 +1,25 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:anvil"
+    },
+    "title": {
+      "translate": "advancement.djzc191.full_kit.title",
+      "fallback": "满配强迫症"
+    },
+    "description": {
+      "translate": "advancement.djzc191.full_kit.desc",
+      "fallback": "皮卡汀尼导轨空着一格都浑身难受。"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "djzc191:craft_arsenal"
+}

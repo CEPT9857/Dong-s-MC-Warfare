@@ -11,7 +11,7 @@ scoreboard objectives add djzc555.ray_max dummy
 #最大步数限制
 
 scoreboard objectives add djzc555.ray_type dummy
-#射线类型：0=方块检测 1=实体检测 2=方块+实体检测
+#射线类型：0=方块检测 1=实体检测 2=方块+实体检测 3=枪械高精度子弹检测
 
 scoreboard objectives add djzc555.ray_uid dummy
 #唯一ID，用于关联施法者与标记实体（sleep 模式多射线并存时启用）

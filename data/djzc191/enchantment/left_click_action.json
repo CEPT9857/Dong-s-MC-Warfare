@@ -1,0 +1,35 @@
+{
+  "description": {
+    "translate": "enchantment.djzc191.left_click_action",
+    "fallback": "战术左键联动",
+    "color": "#38BDF8"
+  },
+  "supported_items": [
+    "minecraft:stick",
+    "minecraft:spyglass"
+  ],
+  "weight": 1,
+  "max_level": 1,
+  "min_cost": {
+    "base": 1,
+    "per_level_above_first": 1
+  },
+  "max_cost": {
+    "base": 50,
+    "per_level_above_first": 1
+  },
+  "anvil_cost": 1,
+  "slots": [
+    "hand"
+  ],
+  "effects": {
+    "minecraft:post_piercing_attack": [
+      {
+        "effect": {
+          "type": "minecraft:run_function",
+          "function": "djzc191:game/lib_animation_on_left_click"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "parent": "djzc191:bayonet_charge",
+  "display": {
+    "icon": {
+      "id": "minecraft:iron_sword",
+      "components": {
+        "minecraft:item_model": "djzc191:qkc191"
+      }
+    },
+    "title": {
+      "translate": "advancement.djzc191.bayonet_blood.title",
+      "fallback": "刺刀见红"
+    },
+    "description": {
+      "translate": "advancement.djzc191.bayonet_blood.desc",
+      "fallback": "弹药会打光，电会耗尽，但枪口下那截匕首钢刃永远在线。"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

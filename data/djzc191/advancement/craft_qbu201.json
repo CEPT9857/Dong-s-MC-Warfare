@@ -1,0 +1,46 @@
+{
+  "parent": "djzc191:craft_qbu201_mag",
+  "display": {
+    "icon": {
+      "id": "minecraft:spyglass",
+      "components": {
+        "minecraft:item_model": "djzc191:qbu201",
+        "minecraft:custom_model_data": {
+          "strings": [
+            "idle"
+          ],
+          "flags": [
+            true,
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        }
+      }
+    },
+    "title": {
+      "translate": "advancement.djzc191.craft_qbu201.title",
+      "fallback": "反器材重炮"
+    },
+    "description": {
+      "translate": "advancement.djzc191.craft_qbu201.desc",
+      "fallback": "在锻造台兵工装配台中亲手装配出一支 QBU-201 12.7mm 反器材狙击步枪"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "assembled": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "assembled"
+    ]
+  ]
+}

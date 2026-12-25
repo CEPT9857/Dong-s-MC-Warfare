@@ -1,0 +1,25 @@
+{
+  "parent": "djzc191:qbu201_amr",
+  "display": {
+    "icon": {
+      "id": "minecraft:tnt"
+    },
+    "title": {
+      "translate": "advancement.djzc191.point_blank_127.title",
+      "fallback": "大炮打蚊子"
+    },
+    "description": {
+      "translate": "advancement.djzc191.point_blank_127.desc",
+      "fallback": "在 5 米之内用 12.7×108mm 反器材步枪直接送走一名近身敌人。"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

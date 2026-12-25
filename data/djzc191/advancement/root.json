@@ -1,0 +1,41 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:stick",
+      "components": {
+        "minecraft:item_model": "djzc191:qbz191",
+        "minecraft:custom_model_data": {
+          "strings": [
+            "idle",
+            "normal",
+            "auto"
+          ],
+          "flags": [
+            false,
+            false,
+            false,
+            false
+          ]
+        }
+      }
+    },
+    "title": {
+      "translate": "advancement.djzc191.root.title",
+      "fallback": "191模拟器"
+    },
+    "description": {
+      "translate": "advancement.djzc191.root.desc",
+      "fallback": "忘掉弓箭的抛物线，这里是现代弹道的主场。"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false,
+    "background": "minecraft:gui/advancements/backgrounds/stone"
+  },
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

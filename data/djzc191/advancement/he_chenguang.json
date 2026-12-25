@@ -1,0 +1,25 @@
+{
+  "parent": "djzc191:safety_first",
+  "display": {
+    "icon": {
+      "id": "minecraft:tripwire_hook"
+    },
+    "title": {
+      "translate": "advancement.djzc191.he_chenguang.title",
+      "fallback": "何晨光的枪"
+    },
+    "description": {
+      "translate": "advancement.djzc191.he_chenguang.desc",
+      "fallback": "我不希望敌人捡起我的枪可以随意使用"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

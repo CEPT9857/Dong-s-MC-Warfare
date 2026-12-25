@@ -1,0 +1,159 @@
+{
+  "description": {
+    "translate": "enchantment.djzc191.recoil_impulse",
+    "fallback": "QBZ-191枪机后坐动量",
+    "color": "#F59E0B"
+  },
+  "supported_items": [
+    "minecraft:stick",
+    "minecraft:spyglass"
+  ],
+  "weight": 1,
+  "max_level": 1,
+  "min_cost": {
+    "base": 1,
+    "per_level_above_first": 1
+  },
+  "max_cost": {
+    "base": 50,
+    "per_level_above_first": 1
+  },
+  "anvil_cost": 1,
+  "slots": [
+    "hand"
+  ],
+  "effects": {
+    "minecraft:tick": [
+      {
+        "requirements": {
+          "condition": "minecraft:entity_scores",
+          "entity": "this",
+          "scores": {
+            "djzc191.recoil_kick": 1
+          }
+        },
+        "effect": {
+          "type": "minecraft:apply_impulse",
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "coordinate_scale": [
+            1.0,
+            0.0,
+            1.0
+          ],
+          "magnitude": 0.0035
+        }
+      },
+      {
+        "requirements": {
+          "condition": "minecraft:entity_scores",
+          "entity": "this",
+          "scores": {
+            "djzc191.recoil_kick": 2
+          }
+        },
+        "effect": {
+          "type": "minecraft:apply_impulse",
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "coordinate_scale": [
+            1.0,
+            0.0,
+            1.0
+          ],
+          "magnitude": 0.004
+        }
+      },
+      {
+        "requirements": {
+          "condition": "minecraft:entity_scores",
+          "entity": "this",
+          "scores": {
+            "djzc191.recoil_kick": 3
+          }
+        },
+        "effect": {
+          "type": "minecraft:apply_impulse",
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "coordinate_scale": [
+            1.0,
+            0.0,
+            1.0
+          ],
+          "magnitude": 0.0045
+        }
+      },
+      {
+        "requirements": {
+          "condition": "minecraft:entity_scores",
+          "entity": "this",
+          "scores": {
+            "djzc191.recoil_kick": 4
+          }
+        },
+        "effect": {
+          "type": "minecraft:apply_impulse",
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "coordinate_scale": [
+            1.0,
+            0.0,
+            1.0
+          ],
+          "magnitude": 0.036
+        }
+      },
+      {
+        "requirements": {
+          "condition": "minecraft:entity_scores",
+          "entity": "this",
+          "scores": {
+            "djzc191.recoil_kick": 5
+          }
+        },
+        "effect": {
+          "type": "minecraft:apply_impulse",
+          "direction": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "coordinate_scale": [
+            1.0,
+            0.0,
+            1.0
+          ],
+          "magnitude": 0.02
+        }
+      },
+      {
+        "requirements": {
+          "condition": "minecraft:entity_scores",
+          "entity": "this",
+          "scores": {
+            "djzc191.recoil_kick": {
+              "min": 1
+            }
+          }
+        },
+        "effect": {
+          "type": "minecraft:run_function",
+          "function": "djzc191:game/lib_combat_clear_recoil_kick"
+        }
+      }
+    ]
+  }
+}

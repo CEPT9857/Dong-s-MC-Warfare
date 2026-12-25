@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "RIR",
+    "IBI",
+    "RIR"
+  ],
+  "key": {
+    "R": "minecraft:resin_brick",
+    "I": "minecraft:iron_ingot",
+    "B": "minecraft:book"
+  },
+  "result": {
+    "id": "minecraft:enchanted_book",
+    "count": 1,
+    "components": {
+      "minecraft:stored_enchantments": {
+        "djzc191:ballistic_protection": 4
+      }
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "criteria": {
+    "qkc_hit": {
+      "trigger": "minecraft:player_hurt_entity",
+      "conditions": {
+        "player": {
+          "equipment": {
+            "mainhand": {
+              "predicates": {
+                "minecraft:custom_data": {
+                  "djzc191_bayonet": 1
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "mounted_bayo_hit": {
+      "trigger": "minecraft:player_hurt_entity",
+      "conditions": {
+        "player": {
+          "equipment": {
+            "mainhand": {
+              "predicates": {
+                "minecraft:custom_data": {
+                  "djzc191_gun": 1,
+                  "bayonet": 1
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "qkc_hit",
+      "mounted_bayo_hit"
+    ]
+  ],
+  "rewards": {
+    "function": "djzc191:game/lib_bayonet_on_blood"
+  }
+}

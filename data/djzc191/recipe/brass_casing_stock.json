@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "minecraft:copper_block",
+  "result": {
+    "id": "minecraft:copper_ingot",
+    "count": 9
+  }
+}

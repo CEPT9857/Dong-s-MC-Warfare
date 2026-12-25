@@ -1,0 +1,19 @@
+{
+  "criteria": {
+    "holding": {
+      "trigger": "minecraft:using_item",
+      "conditions": {
+        "item": {
+          "predicates": {
+            "minecraft:custom_data": {
+              "djzc191_gun": 1
+            }
+          }
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "djzc191:game/lib_animation_on_fire_hold"
+  }
+}

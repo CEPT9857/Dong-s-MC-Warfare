@@ -1,0 +1,25 @@
+{
+  "parent": "djzc191:newton_approved",
+  "display": {
+    "icon": {
+      "id": "minecraft:water_bucket"
+    },
+    "title": {
+      "translate": "advancement.djzc191.underwater_drag.title",
+      "fallback": "水下哑火"
+    },
+    "description": {
+      "translate": "advancement.djzc191.underwater_drag.desc",
+      "fallback": "向水体开火，见证流体阻力在几米内吞没高速弹头的动能"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "req": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

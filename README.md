@@ -128,6 +128,12 @@
   - 腐竹再也不用担心玩家到处乱跑了！
 - **防破坏**：所有生存模式玩家进入服务器自动设为冒险模式，无法破坏方块。
 
+#### 8. 191模拟器模块
+- 本版本整合了191模拟器（原191Simulation）：提供QBZ-191自动步枪与QBU-201反器材狙击步枪的完整枪械模拟、配件、兵工装配、弹道遥测与枪匠台
+- 管理员打开**冬战管理用书**，点击动作区的「191模拟器」按钮即可进入191模拟器面板，领取全套装备、弹匣、弹药、防弹全甲，或打开兵工装配、操作说明书与弹道遥测
+- 模型、贴图、音效与翻译已内置于「赛扬的冬季战场v1.0.7」资源包，无需额外启用其他资源包
+- 调试与靶场请使用冬战测试假人控制台；普通玩家请使用对应的冬战兵种与武器
+
 #### 版本规划
 [这是更新日志](CHANGELOG.md)
 
@@ -280,6 +286,12 @@
   - 腐竹再也不用擔心玩家到處亂跑了！
 - **防破壞**：所有生存模式玩家進入伺服器自動設為冒險模式，無法破壞方塊。
 
+#### 8. 191模擬器模組
+- 本版本整合了191模擬器（原191Simulation）：提供QBZ-191自動步槍與QBU-201反器材狙擊步槍的完整槍械模擬、配件、兵工裝配、彈道遙測與槍匠台
+- 管理員開啟**冬戰管理用書**，點擊動作區的「191模擬器」按鈕即可進入191模擬器面板，領取全套裝備、彈匣、彈藥、防彈全甲，或開啟兵工裝配、操作說明書與彈道遙測
+- 模型、貼圖、音效與翻譯已內建於「賽揚的冬季戰場v1.0.7」資源包，無需額外啟用其他資源包
+- 調試與靶場請使用冬戰測試假人控制台；普通玩家請使用對應的冬戰兵種與武器
+
 #### 版本規劃
 [這是更新日誌](CHANGELOG.md)
 
@@ -431,6 +443,12 @@ Using our first map, **Dong's MC Warfare (dz_djzc)**, as an example:
   - When the game ends, it is moved near the team selector.
   - The server owner no longer has to worry about players running all over the place!
 - **Block protection**: all players in Survival mode are automatically set to Adventure mode when they enter the server and cannot break blocks.
+
+#### 8. 191 Simulator Module
+- This version integrates the 191 Simulator (formerly 191Simulation): full firearm simulation for the QBZ-191 assault rifle and QBU-201 anti-materiel sniper rifle, including attachments, ordnance assembly, ballistic telemetry, and the gunsmith workbench
+- Administrators can open the **Dong's MC Warfare Admin Book** and click the "191 Simulator" button in the actions area to open the 191 Simulator panel, claim full kits, magazines, ammo, and ballistic armor, or open ordnance assembly, the field manual, and ballistic telemetry
+- Models, textures, sounds, and translations are bundled in the "CE's MC Warfare v1.0.7" resource pack; no additional resource packs are required
+- Use the Dong's MC Warfare test dummy console for debugging and target practice; regular players should use their class weapons and equipment
 
 #### Version Roadmap
 [This is changelog](CHANGELOG.md)

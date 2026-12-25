@@ -1,0 +1,40 @@
+{
+  "parent": "djzc191:root",
+  "display": {
+    "icon": {
+      "id": "minecraft:resin_brick"
+    },
+    "title": {
+      "translate": "advancement.djzc191.craft_polymer.title",
+      "fallback": "聚合物成形"
+    },
+    "description": {
+      "translate": "advancement.djzc191.craft_polymer.desc",
+      "fallback": "通过合成或高炉烧制获得枪械用聚合物树脂砖"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "craft_0": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "djzc191:polymer_from_resin"
+      }
+    },
+    "craft_1": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "djzc191:resin_brick_blasting"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "craft_0",
+      "craft_1"
+    ]
+  ]
+}

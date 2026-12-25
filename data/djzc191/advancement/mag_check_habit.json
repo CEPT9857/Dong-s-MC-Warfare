@@ -1,0 +1,28 @@
+{
+  "parent": "djzc191:gunsmith_nerd",
+  "display": {
+    "icon": {
+      "id": "minecraft:stick",
+      "components": {
+        "minecraft:item_model": "djzc191:qbz191"
+      }
+    },
+    "title": {
+      "translate": "advancement.djzc191.mag_check_habit.title",
+      "fallback": "强迫症检视"
+    },
+    "description": {
+      "translate": "advancement.djzc191.mag_check_habit.desc",
+      "fallback": "累计检视枪械 10 次。拉一次枪机是战术习惯，拉十次纯属手痒。"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

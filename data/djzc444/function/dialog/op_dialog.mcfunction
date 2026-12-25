@@ -359,6 +359,17 @@ $(op_body_api)\
         },\
         {\
             "label":{\
+                "translate": "djzc.dialog.op.simulator_191",\
+                "fallback": "191模拟器",\
+                "color":"yellow"\
+            },\
+            "action": {\
+                "type": "show_dialog",\
+                "dialog": "djzc191:op_panel"\
+            }\
+        },\
+        {\
+            "label":{\
                 "translate": "djzc.api.config.entry",\
                 "fallback": "示例Addon设置",\
                 "color":"white",\

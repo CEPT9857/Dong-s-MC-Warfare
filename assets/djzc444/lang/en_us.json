@@ -787,5 +787,6 @@
 	"djzc.advancement.infowar.desc": "In the information age, the power of a nuclear bomb may pale beside a single hacker. — War Beyond Limits",
 	"djzc.msg.score.actionbar.kill": "Enemy eliminated +%1$s",
 	"djzc.msg.score.actionbar.kill_ht": "High-threat target eliminated +%1$s",
-	"djzc.msg.score.actionbar.command": "Sound command +%1$s"
+	"djzc.msg.score.actionbar.command": "Sound command +%1$s",
+	"djzc.dialog.op.simulator_191": "191 Simulator"
 }

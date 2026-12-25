@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "III",
+    "C C"
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "C": "minecraft:copper_ingot"
+  },
+  "result": {
+    "id": "minecraft:breeze_rod",
+    "count": 1,
+    "components": {
+      "minecraft:item_model": "djzc191:part_191_barrel",
+      "minecraft:custom_data": {
+        "djzc191_part_191_barrel": 1
+      },
+      "minecraft:custom_name": {
+        "translate": "item.djzc191.part_191_barrel",
+        "fallback": "191 枪管",
+        "color": "yellow",
+        "bold": true,
+        "italic": false
+      },
+      "minecraft:lore": [
+        {
+          "translate": "lore.djzc191.part_191_barrel",
+          "fallback": "20式枪族组件 | 持此右键锻造台打开兵工装配台",
+          "color": "gray",
+          "italic": false
+        }
+      ]
+    }
+  }
+}

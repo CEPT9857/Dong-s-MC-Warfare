@@ -1,0 +1,25 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:target"
+    },
+    "title": {
+      "translate": "advancement.djzc191.long_shot.title",
+      "fallback": "百米快递"
+    },
+    "description": {
+      "translate": "advancement.djzc191.long_shot.desc",
+      "fallback": "重力与空气阻力终于签收了这发远程弹头。"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "djzc191:no_optics"
+}

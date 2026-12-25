@@ -1,0 +1,25 @@
+{
+  "parent": "djzc191:qbu201_amr",
+  "display": {
+    "icon": {
+      "id": "minecraft:target"
+    },
+    "title": {
+      "translate": "advancement.djzc191.range_check_zero.title",
+      "fallback": "表尺归零"
+    },
+    "description": {
+      "translate": "advancement.djzc191.range_check_zero.desc",
+      "fallback": "拧动 QBU-201 连续表尺旋钮，把弹道落点交给物理而不是玄学。"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

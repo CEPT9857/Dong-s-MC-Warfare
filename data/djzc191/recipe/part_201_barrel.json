@@ -1,0 +1,38 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BBB",
+    "CNC"
+  ],
+  "key": {
+    "B": "minecraft:iron_block",
+    "C": "minecraft:copper_ingot",
+    "N": "minecraft:netherite_scrap"
+  },
+  "result": {
+    "id": "minecraft:breeze_rod",
+    "count": 1,
+    "components": {
+      "minecraft:item_model": "djzc191:part_201_barrel",
+      "minecraft:custom_data": {
+        "djzc191_part_201_barrel": 1
+      },
+      "minecraft:custom_name": {
+        "translate": "item.djzc191.part_201_barrel",
+        "fallback": "201 重型枪管",
+        "color": "light_purple",
+        "bold": true,
+        "italic": false
+      },
+      "minecraft:lore": [
+        {
+          "translate": "lore.djzc191.part_201_barrel",
+          "fallback": "20式枪族组件 | 持此右键锻造台打开兵工装配台",
+          "color": "gray",
+          "italic": false
+        }
+      ]
+    }
+  }
+}

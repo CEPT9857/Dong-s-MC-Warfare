@@ -1,0 +1,22 @@
+[
+  {
+    "function": "minecraft:set_custom_data",
+    "tag": "{ctrl_mode:0b}"
+  },
+  {
+    "function": "minecraft:set_components",
+    "components": {
+      "minecraft:piercing_weapon": {
+        "deals_knockback": false,
+        "dismounts": false
+      },
+      "minecraft:attack_range": {
+        "min_reach": 0.0,
+        "max_reach": 0.0,
+        "min_creative_reach": 0.0,
+        "max_creative_reach": 0.0,
+        "hitbox_margin": 0.0
+      }
+    }
+  }
+]

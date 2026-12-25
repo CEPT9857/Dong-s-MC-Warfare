@@ -1,0 +1,36 @@
+{
+  "parent": "djzc191:craft_cnc_parts",
+  "display": {
+    "icon": {
+      "id": "minecraft:stick",
+      "components": {
+        "minecraft:item_model": "djzc191:ammo_127"
+      }
+    },
+    "title": {
+      "translate": "advancement.djzc191.craft_ammo_127.title",
+      "fallback": "大口径弹药线"
+    },
+    "description": {
+      "translate": "advancement.djzc191.craft_ammo_127.desc",
+      "fallback": "亲手合成 12.7×108mm 高精度狙击弹"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "craft_0": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "djzc191:ammo_127"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "craft_0"
+    ]
+  ]
+}

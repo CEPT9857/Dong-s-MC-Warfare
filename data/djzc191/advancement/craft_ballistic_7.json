@@ -1,0 +1,33 @@
+{
+  "parent": "djzc191:craft_ballistic_6",
+  "display": {
+    "icon": {
+      "id": "minecraft:enchanted_book"
+    },
+    "title": {
+      "translate": "advancement.djzc191.craft_ballistic_7.title",
+      "fallback": "七级重甲插板"
+    },
+    "description": {
+      "translate": "advancement.djzc191.craft_ballistic_7.desc",
+      "fallback": "合成「防弹 VII」附魔书，硬抗重型穿甲弹"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "craft_0": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "djzc191:ballistic_book_7"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "craft_0"
+    ]
+  ]
+}

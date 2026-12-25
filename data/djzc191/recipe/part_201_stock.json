@@ -1,0 +1,39 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "RB ",
+    "RI ",
+    "R  "
+  ],
+  "key": {
+    "R": "minecraft:resin_brick",
+    "B": "minecraft:iron_block",
+    "I": "minecraft:iron_ingot"
+  },
+  "result": {
+    "id": "minecraft:brick",
+    "count": 1,
+    "components": {
+      "minecraft:item_model": "djzc191:part_201_stock",
+      "minecraft:custom_data": {
+        "djzc191_part_201_stock": 1
+      },
+      "minecraft:custom_name": {
+        "translate": "item.djzc191.part_201_stock",
+        "fallback": "201 侧折枪托",
+        "color": "light_purple",
+        "bold": true,
+        "italic": false
+      },
+      "minecraft:lore": [
+        {
+          "translate": "lore.djzc191.part_201_stock",
+          "fallback": "20式枪族组件 | 持此右键锻造台打开兵工装配台",
+          "color": "gray",
+          "italic": false
+        }
+      ]
+    }
+  }
+}

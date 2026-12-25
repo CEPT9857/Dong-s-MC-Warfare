@@ -1,0 +1,33 @@
+{
+  "parent": "djzc191:craft_polymer",
+  "display": {
+    "icon": {
+      "id": "minecraft:enchanted_book"
+    },
+    "title": {
+      "translate": "advancement.djzc191.craft_ballistic_1.title",
+      "fallback": "一级软质防弹"
+    },
+    "description": {
+      "translate": "advancement.djzc191.craft_ballistic_1.desc",
+      "fallback": "合成「防弹 I」附魔书"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "craft_0": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "djzc191:ballistic_book_1"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "craft_0"
+    ]
+  ]
+}

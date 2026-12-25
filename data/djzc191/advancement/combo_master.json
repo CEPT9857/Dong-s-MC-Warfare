@@ -1,0 +1,25 @@
+{
+  "parent": "djzc191:he_chenguang",
+  "display": {
+    "icon": {
+      "id": "minecraft:repeater"
+    },
+    "title": {
+      "translate": "advancement.djzc191.combo_master.title",
+      "fallback": "指尖瑜伽大师"
+    },
+    "description": {
+      "translate": "advancement.djzc191.combo_master.desc",
+      "fallback": "为单一动作绑定 5 个及以上的组合键"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

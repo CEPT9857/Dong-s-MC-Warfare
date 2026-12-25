@@ -1,0 +1,114 @@
+{
+  "parent": "djzc191:craft_polymer",
+  "display": {
+    "icon": {
+      "id": "minecraft:smithing_table"
+    },
+    "title": {
+      "translate": "advancement.djzc191.ordnance_guide.title",
+      "fallback": "兵工装配台"
+    },
+    "description": {
+      "translate": "advancement.djzc191.ordnance_guide.desc",
+      "fallback": "在工作台合成 20 式枪族组件与弹匣后，手持任意组件或弹匣右键锻造台即可打开兵工装配台组装整枪"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "craft_part_191_barrel": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "djzc191:part_191_barrel"
+      }
+    },
+    "craft_part_191_handguard": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "djzc191:part_191_handguard"
+      }
+    },
+    "craft_part_191_upper": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "djzc191:part_191_upper"
+      }
+    },
+    "craft_part_191_lower": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "djzc191:part_191_lower"
+      }
+    },
+    "craft_part_191_bolt": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "djzc191:part_191_bolt"
+      }
+    },
+    "craft_part_191_stock": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "djzc191:part_191_stock"
+      }
+    },
+    "craft_part_201_barrel": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "djzc191:part_201_barrel"
+      }
+    },
+    "craft_part_201_bolt": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "djzc191:part_201_bolt"
+      }
+    },
+    "craft_part_201_receiver": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "djzc191:part_201_receiver"
+      }
+    },
+    "craft_part_201_stock": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "djzc191:part_201_stock"
+      }
+    },
+    "craft_qbz191_mag": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "djzc191:qbz191_mag"
+      }
+    },
+    "craft_qbu201_mag": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "djzc191:qbu201_mag"
+      }
+    },
+    "opened_smithing": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "craft_part_191_barrel",
+      "craft_part_191_handguard",
+      "craft_part_191_upper",
+      "craft_part_191_lower",
+      "craft_part_191_bolt",
+      "craft_part_191_stock",
+      "craft_part_201_barrel",
+      "craft_part_201_bolt",
+      "craft_part_201_receiver",
+      "craft_part_201_stock",
+      "craft_qbz191_mag",
+      "craft_qbu201_mag",
+      "opened_smithing"
+    ]
+  ]
+}

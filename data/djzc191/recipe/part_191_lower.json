@@ -1,0 +1,39 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "IBI",
+    "R R",
+    " R "
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "B": "minecraft:iron_block",
+    "R": "minecraft:resin_brick"
+  },
+  "result": {
+    "id": "minecraft:nether_brick",
+    "count": 1,
+    "components": {
+      "minecraft:item_model": "djzc191:part_191_lower",
+      "minecraft:custom_data": {
+        "djzc191_part_191_lower": 1
+      },
+      "minecraft:custom_name": {
+        "translate": "item.djzc191.part_191_lower",
+        "fallback": "191 下机匣(含缓冲管)",
+        "color": "yellow",
+        "bold": true,
+        "italic": false
+      },
+      "minecraft:lore": [
+        {
+          "translate": "lore.djzc191.part_191_lower",
+          "fallback": "20式枪族组件 | 持此右键锻造台打开兵工装配台",
+          "color": "gray",
+          "italic": false
+        }
+      ]
+    }
+  }
+}

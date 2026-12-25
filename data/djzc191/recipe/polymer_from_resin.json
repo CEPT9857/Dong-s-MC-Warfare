@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "RR",
+    "RC"
+  ],
+  "key": {
+    "R": "minecraft:resin_clump",
+    "C": "minecraft:coal"
+  },
+  "result": {
+    "id": "minecraft:resin_brick",
+    "count": 4
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "description": {
+    "translate": "enchantment.djzc191.bayonet_thrust",
+    "fallback": "QKC-191疾风突刺",
+    "color": "#38BDF8"
+  },
+  "supported_items": "minecraft:stick",
+  "weight": 1,
+  "max_level": 1,
+  "min_cost": {
+    "base": 1,
+    "per_level_above_first": 1
+  },
+  "max_cost": {
+    "base": 50,
+    "per_level_above_first": 1
+  },
+  "anvil_cost": 1,
+  "slots": [
+    "mainhand"
+  ],
+  "effects": {
+    "minecraft:post_piercing_attack": [
+      {
+        "effect": {
+          "type": "minecraft:run_function",
+          "function": "djzc191:game/lib_bayonet_on_thrust"
+        }
+      }
+    ]
+  }
+}

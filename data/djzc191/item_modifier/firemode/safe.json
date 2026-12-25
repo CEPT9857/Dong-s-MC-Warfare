@@ -1,0 +1,1 @@
+[{"function":"minecraft:set_custom_model_data","strings":{"values":["safe"],"mode":"replace_section","offset":2,"size":1}},{"function":"minecraft:set_custom_data","tag":"{firemode:0b}"}]

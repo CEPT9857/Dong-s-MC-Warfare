@@ -1,0 +1,43 @@
+{
+  "period_ticks": 24000,
+  "tracks": {
+    "minecraft:visual/cloud_height": {
+      "ease": "in_out_sine",
+      "modifier": "override",
+      "keyframes": [
+        {
+          "ticks": 0,
+          "value": 158.0
+        },
+        {
+          "ticks": 3000,
+          "value": 176.0
+        },
+        {
+          "ticks": 6000,
+          "value": 200.0
+        },
+        {
+          "ticks": 8500,
+          "value": 218.0
+        },
+        {
+          "ticks": 12000,
+          "value": 202.0
+        },
+        {
+          "ticks": 15000,
+          "value": 182.0
+        },
+        {
+          "ticks": 18000,
+          "value": 168.0
+        },
+        {
+          "ticks": 22000,
+          "value": 156.0
+        }
+      ]
+    }
+  }
+}

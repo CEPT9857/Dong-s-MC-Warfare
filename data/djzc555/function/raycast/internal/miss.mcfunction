@@ -3,7 +3,7 @@
 #将未命中结果（含最终位置）写入 storage djzc555:raycast result
 
 #写入未命中结果
-data modify storage djzc555:raycast result set value {hit:0b}
+data modify storage djzc555:raycast result set value {hit:0b,hit_type:"miss"}
 
 #记录最终坐标（保留3位小数精度，用于轰炸等需要终点位置的场景）
 execute store result storage djzc555:raycast result.x double 0.001 run data get entity @s Pos[0] 1000
@@ -12,6 +12,9 @@ execute store result storage djzc555:raycast result.z double 0.001 run data get 
 
 #记录最大距离与步数
 execute store result storage djzc555:raycast result.distance double 0.1 run scoreboard players get @s djzc555.ray_dist
+execute if score @s djzc555.ray_type matches 3..4 run scoreboard players operation #dist djzc555.ray_dist = @s djzc555.ray_dist
+execute if score @s djzc555.ray_type matches 3..4 run scoreboard players operation #dist djzc555.ray_dist *= @s djzc555.ray_step
+execute if score @s djzc555.ray_type matches 3..4 store result storage djzc555:raycast result.distance double 0.1 run scoreboard players get #dist djzc555.ray_dist
 execute store result storage djzc555:raycast result.steps int 1 run scoreboard players get @s djzc555.ray_dist
 execute store result storage djzc555:raycast result.uid int 1 run scoreboard players get @s djzc555.ray_uid
 
@@ -26,7 +29,8 @@ execute if score @s djzc555.ray_keep matches 1.. run function djzc555:raycast/in
 function djzc555:raycast/internal/on_result with entity @s data.result
 
 #按 UID 移除本条射线施法者的标签
-execute as @a[tag=djzc555.ray_caster] if score @s djzc555.ray_uid = @e[tag=djzc555.ray_marker,limit=1,sort=nearest] djzc555.ray_uid run tag @s remove djzc555.ray_caster
+scoreboard players operation #cur_uid djzc555.ray_uid = @s djzc555.ray_uid
+execute unless score @s djzc555.ray_type matches 4 as @e[tag=djzc555.ray_caster] if score @s djzc555.ray_uid = #cur_uid djzc555.ray_uid run tag @s remove djzc555.ray_caster
 
 #清理：清除射线标记实体
 kill @s

@@ -1,0 +1,36 @@
+{
+  "parent": "djzc191:craft_part_191_lower",
+  "display": {
+    "icon": {
+      "id": "minecraft:clock",
+      "components": {
+        "minecraft:item_model": "djzc191:part_191_bolt"
+      }
+    },
+    "title": {
+      "translate": "advancement.djzc191.craft_part_191_bolt.title",
+      "fallback": "191 自动机"
+    },
+    "description": {
+      "translate": "advancement.djzc191.craft_part_191_bolt.desc",
+      "fallback": "合成 QBZ-191 自动机（枪机框与机头组件）"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "craft_0": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "djzc191:part_191_bolt"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "craft_0"
+    ]
+  ]
+}

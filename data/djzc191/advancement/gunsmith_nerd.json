@@ -1,0 +1,25 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:brush"
+    },
+    "title": {
+      "translate": "advancement.djzc191.gunsmith_nerd.title",
+      "fallback": "把玩到包浆"
+    },
+    "description": {
+      "translate": "advancement.djzc191.gunsmith_nerd.desc",
+      "fallback": "一枪未发，先把枪机盘亮了。"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "djzc191:root"
+}

@@ -1,0 +1,25 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:iron_sword"
+    },
+    "title": {
+      "translate": "advancement.djzc191.bayonet_charge.title",
+      "fallback": "七步之内"
+    },
+    "description": {
+      "translate": "advancement.djzc191.bayonet_charge.desc",
+      "fallback": "装上刺刀后枪就不能开火了——但你的刺刀很长。"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "djzc191:root"
+}

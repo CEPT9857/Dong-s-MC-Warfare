@@ -1,0 +1,38 @@
+{
+  "parent": "djzc191:point_blank_127",
+  "display": {
+    "icon": {
+      "id": "minecraft:stick",
+      "components": {
+        "minecraft:item_model": "djzc191:qbu201",
+        "minecraft:custom_model_data": {
+          "strings": [
+            "idle"
+          ],
+          "flags": [
+            true,
+            false,
+            false
+          ]
+        }
+      }
+    },
+    "title": {
+      "translate": "advancement.djzc191.dual_wield_fire.title",
+      "fallback": "双持重火力"
+    },
+    "description": {
+      "translate": "advancement.djzc191.dual_wield_fire.desc",
+      "fallback": "左右手同时手持 QBZ-191 与 QBU-201 并开火射击"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "req": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

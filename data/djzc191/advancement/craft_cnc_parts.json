@@ -1,0 +1,40 @@
+{
+  "parent": "djzc191:craft_polymer",
+  "display": {
+    "icon": {
+      "id": "minecraft:heavy_weighted_pressure_plate"
+    },
+    "title": {
+      "translate": "advancement.djzc191.craft_cnc_parts.title",
+      "fallback": "精密机加"
+    },
+    "description": {
+      "translate": "advancement.djzc191.craft_cnc_parts.desc",
+      "fallback": "在切石机上加工出机匣坯料或黄铜弹壳坯料"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "craft_0": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "djzc191:cnc_receiver_blank"
+      }
+    },
+    "craft_1": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "djzc191:brass_casing_stock"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "craft_0",
+      "craft_1"
+    ]
+  ]
+}

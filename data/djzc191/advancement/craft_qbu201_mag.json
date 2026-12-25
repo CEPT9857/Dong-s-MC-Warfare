@@ -1,0 +1,36 @@
+{
+  "parent": "djzc191:craft_part_201_stock",
+  "display": {
+    "icon": {
+      "id": "minecraft:stick",
+      "components": {
+        "minecraft:item_model": "djzc191:qbu201_mag"
+      }
+    },
+    "title": {
+      "translate": "advancement.djzc191.craft_qbu201_mag.title",
+      "fallback": "重型钢匣"
+    },
+    "description": {
+      "translate": "advancement.djzc191.craft_qbu201_mag.desc",
+      "fallback": "合成 12.7mm 5 发 QBU-201 专用弹匣"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "craft_0": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "djzc191:qbu201_mag"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "craft_0"
+    ]
+  ]
+}
