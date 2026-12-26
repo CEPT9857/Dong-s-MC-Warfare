@@ -1,5 +1,5 @@
 #仅冬季战场对局中判定；时限结束且全场总分为0触发唯有和平无价
-execute unless score map djzc.map matches 1 run return fail
+execute unless score map djzc.map matches 1..100 run return fail
 scoreboard players set #sum djzc.score_state 0
 execute as @a[team=CT] run scoreboard players operation #sum djzc.score_state += @s djzc.score
 execute as @a[team=T] run scoreboard players operation #sum djzc.score_state += @s djzc.score

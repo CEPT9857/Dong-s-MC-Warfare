@@ -32,4 +32,4 @@ $execute if score @s djzc191.tmp matches 351.. run item modify entity @s $(slot)
 
 execute at @s run playsound djzc191:ui.gunsmith.attach player @s ~ ~ ~ 0.75 1.0
 data modify storage djzc191:ui keep_feedback set value 1b
-function djzc191:game/lib_gunsmith_open
+function djzc191:dialog/gunsmith_router

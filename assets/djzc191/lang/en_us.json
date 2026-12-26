@@ -22,7 +22,7 @@
 	"lore.djzc191.armor.set": "Full Set L=16: 3.5 HP per 5.8mm hit",
 	"djzc191.ui.grip.hover": "Toggle tactical grip pod to reduce recoil",
 	"djzc191.ui.bayonet.hover": "Toggle QKC-191 bayonet; disables firing when mounted",
-	"djzc191.msg.load": "191 Simulator loaded successfully!",
+	"djzc191.msg.load": "Dong's MC Warfare - Firearms and Atmosphere Simulation System loaded successfully!",
 	"subtitles.djzc191.weapon.qbz191.fire": "QBZ-191 fires",
 	"subtitles.djzc191.weapon.qbz191.fire_suppressed": "QBZ-191 suppressed shot",
 	"subtitles.djzc191.weapon.qbz191.dry_fire": "QBZ-191 dry fire click",
@@ -234,11 +234,11 @@
 	"djzc191.ui.manual.qbu201.basic5": " to fire · ",
 	"djzc191.ui.manual.qbu201.basic6": " reload (detaches and returns the magazine if no spare) · ",
 	"djzc191.ui.manual.qbu201.basic7": " inspect",
-	"djzc191.ui.manual.qbu201.ballistics": "[Exterior Ballistics & Continuous Zeroing]\n· Dual-substep RK2 midpoint integration (dt = 0.5 tick), shooter Galilean momentum, gravity g = 9.81 m/s² and quadratic air drag\n· 64-bit zero-drift segmented ray (0.4m/step), tracked up to 80s; /trigger djzc191_telemetry toggles hit telemetry\n· 100m–1500m continuous zero knob fits a ballistic quadratic in real time for long-range drop\n· Full-velocity terminal KE damage 48.0 HP, resolved against GA 141-2010 Class 1–7 armor, up to 38% reduction",
-	"djzc191.ui.manual.qbu201.atmos": "[ISA Atmosphere & Fluid Drag]\n· Sea level y=63 = 1013.25 hPa, ρ = 1.225 kg/m³, strict 1:1 real altitude (1 block = 1 m; pressure drops ~11.5 hPa per 100m, density ~0.93%); underground y<63 is denser\n· Biome/weather modifiers: snowy plains ×1.05, jungle/swamp ×1.15, desert ×0.95; rain ρ×1.10, thunder ρ×1.15\n· Entering water (1000 kg/m³) or lava (2800 kg/m³) triggers high-drag deceleration",
+	"djzc191.ui.manual.qbu201.ballistics": "[Exterior Ballistics & Continuous Zeroing]\n· Dual-substep RK2 midpoint integration (dt = 0.5 tick), shooter Galilean momentum, gravity g ≈ 9.8 m/s² and quadratic air drag\n· Segmented raycast (0.4m/step), tracked up to 80s; /trigger djzc191_telemetry toggles hit telemetry\n· 100m–1500m zeroing uses a 29-entry elevation lookup table (50m steps) to compensate long-range drop\n· Full-velocity terminal KE damage 48.0 HP, resolved against GA 141-2010 Class 1–7 armor, up to 38% reduction",
+	"djzc191.ui.manual.qbu201.atmos": "[ISA Atmosphere & Fluid Drag]\n· 1 block = 1 m altitude; the 42-segment fit references the 1976 ISA sea-level standard 1013.25 hPa, ρ = 1.225 kg/m³ and outputs about 1012.5 hPa, ρ ≈ 1.224 kg/m³ at y=63 (pressure drops ~11.5 hPa per 100m, density ~0.93%); underground y<63 is denser\n· Biome/weather modifiers: snowy plains ×1.05, jungle/swamp ×1.15, desert ×0.95; rain ρ×1.10, thunder ρ×1.15\n· Entering water (1000 kg/m³) or lava (2800 kg/m³) triggers high-drag deceleration",
 	"djzc191.ui.manual.qbu201.mag": "[Magazine Loading & Bound Keys]\n· Hold RMB with a 12.7mm magazine and sniper rounds to load one by one; hold RMB with an empty hand to unload; all keys are bound to the gun's NBT",
 	"djzc191.ui.panel.title": "191 Simulator",
-	"djzc191.ui.panel.hint": "Use Dong's MC Warfare test dummies for debugging and target practice.",
+	"djzc191.ui.panel.hint": "Use %1$s for debugging and target practice.",
 	"djzc191.ui.panel.give": "Give QBZ-191 Full Kit",
 	"djzc191.ui.panel.qbu201": "Give QBU-201",
 	"djzc191.ui.panel.mag": "Give Magazines",
@@ -248,5 +248,6 @@
 	"djzc191.ui.panel.manual": "Field Manual",
 	"djzc191.ui.panel.telemetry": "Ballistic Telemetry",
 	"djzc191.ui.panel.clear": "Clear Bullets",
-	"djzc191.ui.panel.back": "Back to Admin Book"
+	"djzc191.ui.panel.back": "Back to Admin Book",
+	"djzc191.msg.combat_denied": "The system rejected your request because the enemy is already at the gate."
 }

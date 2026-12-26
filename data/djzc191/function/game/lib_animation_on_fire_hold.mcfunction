@@ -16,4 +16,7 @@ execute if items entity @s weapon.mainhand *[minecraft:custom_data~{djzc191_gun:
 execute if items entity @s weapon.mainhand *[minecraft:custom_data~{djzc191_gun:1b,ctrl_mode:2b}] if score @s djzc191.ie_auto matches 0 if score #was_rc djzc191.tmp matches 0 run return run function djzc191:game/lib_animation_toggle_aim
 execute if items entity @s weapon.mainhand *[minecraft:custom_data~{djzc191_gun:1b,ctrl_mode:2b}] run return 0
 # 经典模式（或副手持枪）：沿用右键持续连射
+function djzc191:game/lib_keybind_build_hud_strings
+data remove storage djzc191:hand ext_comp
+data modify storage djzc191:hand ext_comp set from storage djzc191:hud ext_comp
 function djzc191:game/lib_animation_on_fire_hold_macro with storage djzc191:hand

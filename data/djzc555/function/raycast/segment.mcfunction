@@ -1,4 +1,4 @@
-# 通用3D分段射线检测超级升级接口 (djzc555 v33：64位双精度 facing 零漂移步进 + 单格贯穿去重)
+# 通用3D分段射线检测接口 (djzc555 v33：双精度实体坐标 facing 分段步进 + 单格贯穿去重)
 # 复用 djzc555:raycast/internal/check_bullet、check_bullet_entity(双dx=0真实AABB)与 #djzc555:bullet_passable
 # 调用约定：在分段起点 P_n 执行，终点实体带标签 djzc555.seg_end，storage djzc555:raycast seg 提供 {steps, particle}
 
@@ -32,7 +32,7 @@ execute if data storage djzc555:raycast particle.count run data modify entity @e
 execute if data storage djzc555:raycast particle.mode run data modify entity @e[tag=djzc555.ray_live,limit=1] data.mode set from storage djzc555:raycast particle.mode
 execute if data storage djzc555:raycast particle.viewers run data modify entity @e[tag=djzc555.ray_live,limit=1] data.viewers set from storage djzc555:raycast particle.viewers
 
-# 以64位双精度直接朝向分段终点 P_{n+1}，零量化误差、零宏步进开销
+# 以实体双精度坐标朝向分段终点 P_{n+1}，避免宏参数步进开销
 execute as @e[tag=djzc555.ray_live,limit=1] at @s facing entity @e[tag=djzc555.seg_end,limit=1] feet run tp @s ~ ~ ~ ~ ~
 execute as @e[tag=djzc555.ray_live,limit=1] at @s run function djzc555:raycast/internal/step_segment
 

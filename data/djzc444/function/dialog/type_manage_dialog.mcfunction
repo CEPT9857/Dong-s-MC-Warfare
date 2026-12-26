@@ -338,6 +338,31 @@ $dialog show @s \
             "end": 2000,\
             "step": 50,\
             "initial": $(hkb_limit_ini) \
+        },\
+        {\
+            "key": "always_191",\
+            "type": "boolean",\
+            "on_false": "0",\
+            "on_true": "1",\
+            "label": [\
+            {\
+            "translate": "djzc.dialog.type_manage.always_191",\
+            "fallback": "人手一把191",\
+            "color":"$(always_191_color)",\
+            "hover_event": {\
+            "action": "show_text",\
+            "value": {\
+                "translate": "djzc.dialog.type_manage.always_191.desc",\
+                "fallback": "启用后，所有兵种在配发装备时额外追加一套QBZ-191全套，含QBZ-191、QKC-191军刺、弹匣与弹药"\
+            }\
+            }\
+        },\
+        {\
+            "translate": "djzc.dialog.type_manage.status_bar.value.$(always_191)",\
+            "color":"$(always_191_color)",\
+        }\
+            ],\
+            "initial": $(always_191_ini) \
         }\
 $(type_manage_body_api)\
     ],\

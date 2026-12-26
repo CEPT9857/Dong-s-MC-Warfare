@@ -205,12 +205,12 @@
     ],
     "exit_action": {
         "label": {
-            "translate": "djzc.dialog.tp_system",
-            "fallback": "点击访问传送系统"
+            "translate": "djzc.dialog.auto_exit_router",
+            "fallback": "智能退出并切换对话框"
         },
         "action": {
                 "type": "run_command",
-                "command": "trigger djzc.option set 16"
+                "command": "trigger djzc.option set 22"
             }
      }
  }

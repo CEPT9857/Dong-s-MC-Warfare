@@ -1,5 +1,5 @@
 execute unless score game djzc.gameflow matches 1 run return fail
-execute unless score map djzc.map matches 1 run return fail
+execute unless score map djzc.map matches 1..100 run return fail
 execute unless entity @s[team=CT] unless entity @s[team=T] run return fail
 function djzc444:score/msg_begin
 #请求支援不计分，只记录为频道最近指令

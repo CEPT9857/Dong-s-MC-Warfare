@@ -44,7 +44,7 @@ execute if score #act_fm djzc191.tmp matches 1 if score @s djzc191.q201_scoping 
 execute if score @s djzc191.q201_scoping matches 1.. if score #act_ext djzc191.tmp matches 1 run function djzc191:game/lib_qbu201_fire
 execute if score @s djzc191.q201_rail_ads matches 1.. if score #act_ext djzc191.tmp matches 1 run function djzc191:game/lib_qbu201_fire
 execute if score #act_rel djzc191.tmp matches 1 run function djzc191:game/lib_qbu201_start_reload
-execute if score #act_gs djzc191.tmp matches 1 run function djzc191:game/lib_qbu201_gunsmith_open
+execute if score #act_gs djzc191.tmp matches 1 run function djzc191:dialog/qbu201_gunsmith_router
 execute if score #act_ins djzc191.tmp matches 1 run function djzc191:game/lib_qbu201_start_inspect
 
 scoreboard players set @s djzc191.ad_held 0

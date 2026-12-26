@@ -23,5 +23,5 @@ function djzc191:game/lib_animation_clear_ads_zoom
 execute at @s run playsound djzc191:ui.gunsmith.bayonet_attach player @s ~ ~ ~ 0.85 1.0
 data modify storage djzc191:ui fb_key set value "djzc191.ui.fb.bayo_on"
 data modify storage djzc191:ui fb_fb set value "已装配QKC-191刺刀"
-data modify storage djzc191:ui fb_col set value "#34D399"
+data modify storage djzc191:ui fb_col set value "green"
 advancement grant @s only djzc191:bayonet_charge

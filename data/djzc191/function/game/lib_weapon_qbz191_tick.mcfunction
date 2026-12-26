@@ -18,7 +18,7 @@ data modify storage djzc191:kb_slot gun_type set value "191"
 function djzc191:game/lib_keybind_check_gun_slot with storage djzc191:kb_slot
 execute if items entity @s weapon.mainhand *[minecraft:custom_data~{djzc191_gun:1b,ctrl_mode:2b}] unless items entity @s weapon.mainhand *[minecraft:custom_data~{bayonet:1b}] run function djzc191:game/lib_animation_tick_ie_leftclick
 execute if score #act_rel djzc191.tmp matches 1 run function djzc191:game/lib_animation_start_reload
-execute if score #act_gs djzc191.tmp matches 1 run function djzc191:game/lib_gunsmith_open
+execute if score #act_gs djzc191.tmp matches 1 run function djzc191:dialog/gunsmith_router
 execute if score #act_ins djzc191.tmp matches 1 run function djzc191:game/lib_animation_start_inspect
 execute if score #act_ext djzc191.tmp matches 1 run function djzc191:game/lib_animation_cycle_firemode
 scoreboard players set @s djzc191.ad_held 0
@@ -41,12 +41,10 @@ execute if score @s djzc191.hud_cd matches ..0 run return 0
 $execute if items entity @s $(slot) *[minecraft:custom_data~{bayonet:1b}] run title @s actionbar ["",{"translate":"djzc191.hud.bayonet_prefix","fallback":"安装了刺刀的","color":"red","bold":false},{"translate":"item.djzc191.qbz191","fallback":"QBZ-191","color":"white","bold":true}]
 $execute if items entity @s $(slot) *[minecraft:custom_data~{bayonet:1b}] run return 0
 
-data modify storage djzc191:hud gas_col set value "green"
-execute if score @s djzc191.gas matches 1 run data modify storage djzc191:hud gas_col set value "aqua"
-execute if score @s djzc191.gas matches 2 run data modify storage djzc191:hud gas_col set value "red"
-
 data modify storage djzc191:hud fm_key set value "djzc191.hud.fm.safe"
 data modify storage djzc191:hud fm_fb set value "保险 [0]"
+data modify storage djzc191:hud fm_col set value "gold"
+execute if score @s djzc191.firemode matches 0 run data modify storage djzc191:hud fm_col set value "red"
 execute if score @s djzc191.firemode matches 2 run data modify storage djzc191:hud fm_key set value "djzc191.hud.fm.auto"
 execute if score @s djzc191.firemode matches 2 run data modify storage djzc191:hud fm_fb set value "全自动 [2]"
 execute if score @s djzc191.firemode matches 1 run data modify storage djzc191:hud fm_key set value "djzc191.hud.fm.semi"

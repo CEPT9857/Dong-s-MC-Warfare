@@ -1,4 +1,4 @@
-# QBU-201 12.7×108mm 栓动反器材狙击开火管线（主手/副手通用 + 无弹匣拦截 + 连续归零二次弹道仰角）
+# QBU-201 12.7×108mm 栓动反器材狙击开火管线（主手/副手通用 + 无弹匣拦截 + 连续归零29档仰角查表）
 scoreboard players set @s djzc191.hud_cd 55
 execute if score @s djzc191.q201_rel matches 1.. run return 0
 execute if score @s djzc191.q201_bolt matches 1.. at @s run playsound djzc191:weapon.qbu201.dry_fire player @s ~ ~ ~ 0.65 1.0
@@ -7,7 +7,7 @@ execute if score @s djzc191.q201_bolt matches 1.. run return 0
 # 保险拦截（新发 QBU-201 默认保险开启）
 $execute if items entity @s $(slot) *[minecraft:custom_data~{safety:1b}] at @s run playsound djzc191:weapon.qbu201.dry_fire player @s ~ ~ ~ 0.75 1.15
 $execute if items entity @s $(slot) *[minecraft:custom_data~{safety:1b}] run scoreboard players set @s djzc191.warn_cd 35
-$execute if items entity @s $(slot) *[minecraft:custom_data~{safety:1b}] run title @s actionbar {"translate":"djzc191.hud.safety_on","fallback":"保险已锁 [0]","color":"gray","bold":true}
+$execute if items entity @s $(slot) *[minecraft:custom_data~{safety:1b}] run title @s actionbar {"translate":"djzc191.hud.safety_on","fallback":"保险已锁[%1$s]","color":"gray","bold":true,"with":[$(fm_comp)]}
 $execute if items entity @s $(slot) *[minecraft:custom_data~{safety:1b}] run return 0
 
 # 枪托折叠挡栓拦截：上一发已击发但枪栓被折叠的枪托挡住，展开枪托后方可拉栓退壳上膛
@@ -42,7 +42,7 @@ execute if score #st_fold_now djzc191.tmp matches 0 run scoreboard players set @
 $execute if score #st_fold_now djzc191.tmp matches 0 run item modify entity @s $(slot) djzc191:q201_frame/bolt_01
 execute if score #st_fold_now djzc191.tmp matches 1 run scoreboard players set @s djzc191.q201_unbolted 1
 execute if score #st_fold_now djzc191.tmp matches 1 run scoreboard players set @s djzc191.warn_cd 40
-execute if score #st_fold_now djzc191.tmp matches 1 run title @s actionbar {"translate":"djzc191.hud.bolt_stock_blocked","fallback":"枪栓被折叠的枪托挡住了","color":"gold","bold":true}
+execute if score #st_fold_now djzc191.tmp matches 1 run title @s actionbar {"translate":"djzc191.hud.bolt_stock_blocked","fallback":"枪栓被折叠的枪托挡住了","color":"red","bold":true}
 execute if score #st_fold_now djzc191.tmp matches 1 run advancement grant @s only djzc191:folded_bolt_blocked
 
 # 12.7mm 双室制退器重炮声效与侧向冲击波
@@ -102,7 +102,7 @@ function djzc191:game/lib_ballistics_spawn_round with storage djzc191:fire_req r
 scoreboard players set #braced djzc191.tmp 0
 execute if score @s djzc191.q201_scoping matches 1.. run scoreboard players set #braced djzc191.tmp 1
 execute if score @s djzc191.q201_rail_ads matches 1.. run scoreboard players set #braced djzc191.tmp 1
-execute if predicate {"condition":"minecraft:entity_properties","entity":"this","predicate":{"type_specific":{"type":"minecraft:player","input":{"sneak":true}}}} run scoreboard players set #braced djzc191.tmp 1
+execute if predicate djzc191:input/key_sneak run scoreboard players set #braced djzc191.tmp 1
 scoreboard players set #is_prone djzc191.tmp 0
 execute if score @s djzc191.prone matches 1 run scoreboard players set #is_prone djzc191.tmp 1
 scoreboard players set #is_mount djzc191.tmp 0

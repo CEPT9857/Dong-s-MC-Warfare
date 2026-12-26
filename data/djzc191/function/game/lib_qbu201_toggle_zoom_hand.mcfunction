@@ -18,4 +18,4 @@ execute if score #zm_cur djzc191.tmp matches 1 run data modify storage djzc191:q
 execute at @s run playsound djzc191:weapon.qbu201.zero_click player @s ~ ~ ~ 0.85 1.15
 function djzc191:game/lib_qbu201_sync_current_hand with storage djzc191:q201_hand
 data modify storage djzc191:q201_ui keep_feedback set value 1b
-function djzc191:game/lib_qbu201_gunsmith_open
+function djzc191:dialog/qbu201_gunsmith_router

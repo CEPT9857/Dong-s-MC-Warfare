@@ -28,6 +28,9 @@ data modify storage djzc:api addon_slots.djzc999.map_selection_label_api set fro
 data modify storage djzc:api addon_slots.djzc999.type_choose_label_api set from storage djzc:api addon_slots.djzc999.op_label_api
 data modify storage djzc:api addon_slots.djzc999.type_manage_label_api set from storage djzc:api addon_slots.djzc999.op_label_api
 data modify storage djzc:api addon_slots.djzc999.test_dummy_label_api set from storage djzc:api addon_slots.djzc999.op_label_api
+data modify storage djzc:api addon_slots.djzc999.djzc191_body_api set from storage djzc:api addon_slots.djzc999.op_body_api
+data modify storage djzc:api addon_slots.djzc999.djzc191_label_api set from storage djzc:api addon_slots.djzc999.op_label_api
+#向djzc191对话框专用槽位注入示例文本与示例按钮
 #在djzc999分槽的label注入示例按钮
 
 data modify storage djzc:api addon_slots.djzc999.type_choose_status_bar_api set value ',{"text":" | "},{"translate":"djzc.api.example_text","fallback":"示例文本","color":"aqua","hover_event":{"action":"show_text","value":{"translate":"djzc.api.example_button.tooltip","fallback":"当你看到这个按钮，说明示例Addon已经启动，它会在冬季战场API影响的各种位置出现，提示你可以修改它"}},"click_event":{"action":"show_dialog","dialog":"djzc999:api_tutorial"}}'

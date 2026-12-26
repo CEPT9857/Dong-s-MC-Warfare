@@ -92,7 +92,13 @@
         {
             "label": {
                 "translate": "djzc.api.tutorial.back",
-                "fallback": "返回冬战成员用书"
+                "fallback": "返回%1$s",
+                "with": [
+                    {
+                        "translate": "djzc.dialog.userbook",
+                        "fallback": "冬战成员用书"
+                    }
+                ]
             },
             "action": {
                 "type": "show_dialog",

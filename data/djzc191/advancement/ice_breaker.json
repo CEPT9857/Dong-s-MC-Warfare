@@ -1,0 +1,25 @@
+{
+  "parent": "djzc191:newton_approved",
+  "display": {
+    "icon": {
+      "id": "minecraft:ice"
+    },
+    "title": {
+      "translate": "advancement.djzc191.ice_breaker.title",
+      "fallback": "薄冰而已"
+    },
+    "description": {
+      "translate": "advancement.djzc191.ice_breaker.desc",
+      "fallback": "子弹穿透冰块继续飞行——薄薄一层冰当然挡不住"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "req": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

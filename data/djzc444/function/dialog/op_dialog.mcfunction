@@ -40,7 +40,13 @@ $dialog show @s \
         "contents": \
         {\
             "translate": "djzc.dialog.tp_system",\
-            "fallback": "点击访问传送系统",\
+            "fallback": "点击访问%1$s",\
+            "with": [\
+                {\
+                    "translate": "djzc.dialog.tp_system.title",\
+                    "fallback": "传送系统"\
+                }\
+            ],\
             "color":"light_purple",\
             "underlined": true,\
             "click_event": {\
@@ -67,12 +73,25 @@ $dialog show @s \
             "underlined": false,\
         },\
         {\
-            "translate":"djzc.dialog.test_dummy.menu",\
+            "translate":"djzc.dialog.test_dummy.title",\
             "fallback": "测试假人控制台",\
             "underlined": true,\
             "click_event": {\
                 "action": "run_command",\
                 "command":"trigger djzc.option set 20"\
+            }\
+        },\
+        {\
+            "text": " | ",\
+            "underlined": false\
+        },\
+        {\
+            "translate":"djzc.dialog.op.simulator_191",\
+            "fallback": "191模拟器",\
+            "underlined": true,\
+            "click_event": {\
+                "action": "run_command",\
+                "command":"function djzc191:dialog/panel_core"\
             }\
         }\
         ]\
@@ -355,17 +374,6 @@ $(op_body_api)\
             "action": {\
                 "type": "run_command",\
                 "command": "scoreboard players set ciallo_reply djzc.option 1"\
-            }\
-        },\
-        {\
-            "label":{\
-                "translate": "djzc.dialog.op.simulator_191",\
-                "fallback": "191模拟器",\
-                "color":"yellow"\
-            },\
-            "action": {\
-                "type": "show_dialog",\
-                "dialog": "djzc191:op_panel"\
             }\
         },\
         {\

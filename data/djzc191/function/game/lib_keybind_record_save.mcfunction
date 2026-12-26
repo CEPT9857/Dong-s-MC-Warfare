@@ -4,8 +4,11 @@ execute if score @s djzc191.kb_rec_mask matches ..0 run data modify storage djzc
 execute if score @s djzc191.kb_rec_mask matches ..0 run data modify storage djzc191:kb_rec rec_fb_key set value "djzc191.ui.kb.rec.need_key"
 execute if score @s djzc191.kb_rec_mask matches ..0 run data modify storage djzc191:kb_rec rec_fb_col set value "#F87171"
 execute if score @s djzc191.kb_rec_mask matches ..0 at @s run playsound djzc191:ui.gunsmith.deny player @s ~ ~ ~ 0.7 1.0
-execute if score @s djzc191.kb_rec_mask matches ..0 run function djzc191:game/lib_keybind_record_prepare
-execute if score @s djzc191.kb_rec_mask matches ..0 run return run function djzc191:game/lib_keybind_record_show_macro with storage djzc191:kb_rec
+execute if score @s djzc191.kb_rec_mask matches ..0 run function djzc191:dialog/keybind_record_core
+function djzc191:game/lib_api_dialog_fetch
+data modify storage djzc191:kb_rec api_body set from storage djzc191:api_dialog body
+data modify storage djzc191:kb_rec api_label set from storage djzc191:api_dialog label
+execute if score @s djzc191.kb_rec_mask matches ..0 run return run function djzc191:dialog/keybind_record_dialog with storage djzc191:kb_rec
 execute unless score @s djzc191.kb_rec_mask matches 1..127 run return 0
 
 execute if score @s djzc191.kb_rec_act matches 1 run data modify storage djzc191:kb_ui field set value "kbm_rel"
@@ -51,4 +54,4 @@ scoreboard players operation #pm djzc191.tmp /= #two djzc191.const
 execute if score #pcnt djzc191.tmp matches 5.. run advancement grant @s only djzc191:combo_master
 function djzc191:game/lib_keybind_update_lore
 
-function djzc191:game/lib_keybind_open
+function djzc191:dialog/keybind_router

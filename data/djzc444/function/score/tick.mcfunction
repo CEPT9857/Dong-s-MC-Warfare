@@ -2,7 +2,7 @@ scoreboard players add #clock djzc.score_state 1
 scoreboard players add @a djzc.score 0
 #仅冬季战场对局中生效
 execute unless score game djzc.gameflow matches 1 run return fail
-execute unless score map djzc.map matches 1 run return fail
+execute unless score map djzc.map matches 1..100 run return fail
 #分配玩家唯一编号
 execute as @a unless score @s djzc.score_uid matches 1.. run function djzc444:score/uid
 #本队有人阵亡时取消本队待结算的冲锋/撤退指令（读取上一tick的deathCount增量）

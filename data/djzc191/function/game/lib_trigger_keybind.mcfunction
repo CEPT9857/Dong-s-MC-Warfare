@@ -1,7 +1,7 @@
 scoreboard players operation #kb_cmd djzc191.tmp = @s djzc191_kb
 scoreboard players set @s djzc191_kb 0
 scoreboard players enable @s djzc191_kb
-execute if score #kb_cmd djzc191.tmp matches 1 run function djzc191:game/lib_keybind_open
+execute if score #kb_cmd djzc191.tmp matches 1 run function djzc191:dialog/keybind_router
 execute if score #kb_cmd djzc191.tmp matches 6 run function djzc191:game/lib_keybind_reset
 execute if score #kb_cmd djzc191.tmp matches 7 run function djzc191:game/lib_keybind_back_to_gunsmith
 execute if score #kb_cmd djzc191.tmp matches 8 run function djzc191:game/lib_keybind_toggle_ctrl_mode
@@ -11,7 +11,7 @@ execute if score #kb_cmd djzc191.tmp matches 12 run scoreboard players set #rec_
 execute if score #kb_cmd djzc191.tmp matches 13 run scoreboard players set #rec_act djzc191.tmp 3
 execute if score #kb_cmd djzc191.tmp matches 14 run scoreboard players set #rec_act djzc191.tmp 4
 execute if score #kb_cmd djzc191.tmp matches 15 run scoreboard players set #rec_act djzc191.tmp 5
-execute if score #kb_cmd djzc191.tmp matches 11..15 run function djzc191:game/lib_keybind_record_start
+execute if score #kb_cmd djzc191.tmp matches 11..15 run function djzc191:dialog/keybind_record_router
 execute if score #kb_cmd djzc191.tmp matches 20 run function djzc191:game/lib_keybind_record_toggle {bit:1}
 execute if score #kb_cmd djzc191.tmp matches 21 run function djzc191:game/lib_keybind_record_toggle {bit:2}
 execute if score #kb_cmd djzc191.tmp matches 22 run function djzc191:game/lib_keybind_record_toggle {bit:4}

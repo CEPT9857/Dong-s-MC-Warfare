@@ -53,7 +53,7 @@ execute if score @s djzc191_grip matches 1.. run function djzc191:game/lib_trigg
 execute if score @s djzc191_scope matches 1.. run function djzc191:game/lib_trigger_scope
 execute if score @s djzc191_telemetry matches 1.. run function djzc191:game/lib_trigger_telemetry
 execute if score @s djzc191_util matches 1.. run function djzc191:game/lib_trigger_utility
-execute if score @s djzc191_manual matches 1.. run function djzc191:game/lib_trigger_manual
+execute if score @s djzc191_manual matches 1.. run function djzc191:dialog/manual_router
 execute if score @s djzc191_kb matches 1.. run function djzc191:game/lib_trigger_keybind
 execute if score @s djzc191_q201_ui matches 1.. run function djzc191:game/lib_trigger_q201_ui
 execute if score @s djzc191_q201_zm matches 1.. run function djzc191:game/lib_trigger_q201_zm

@@ -1,4 +1,4 @@
-# RK2 中点法单子步积分（dt=0.5 tick，全链路对称四舍五入 floorDiv(x+d/2,d)，彻底消除负向floorDiv漂移)
+# RK2 中点法单子步积分（dt=0.5 tick，主要除法用 floorDiv(x+d/2,d) 对称取整，降低负向取整偏置；仍存在定点量化误差）
 # 输入/更新：#vx, #vy, #vz (scale=10000), #rho (0.1‰ 刻度，10000 = 1.225 kg/m³), #g_sub（每 tick 两步：djzc191.const 的 #g_air_a=122 与 #g_air_b=123，合计 245 = 0.0245）
 
 # --- Stage 1: 计算起点速率 |v| (scale=500 -> rdiv(v,20)) ---

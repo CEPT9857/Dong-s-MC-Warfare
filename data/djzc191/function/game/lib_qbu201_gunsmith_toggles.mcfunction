@@ -10,7 +10,7 @@ $execute if items entity @s $(slot) *[minecraft:custom_data~{zoom_mode:1b}] run 
 # 枪托折叠与两脚架展开状态
 data modify storage djzc191:q201_ui st_txt set value "[ 枪托: 展开 ]"
 data modify storage djzc191:q201_ui st_key set value "djzc191.ui.q201.stock.open"
-data modify storage djzc191:q201_ui st_col set value "#34D399"
+data modify storage djzc191:q201_ui st_col set value "green"
 $execute if items entity @s $(slot) *[minecraft:custom_data~{stock_fold:1b}] run data modify storage djzc191:q201_ui st_txt set value "[ 枪托: 折叠 ]"
 $execute if items entity @s $(slot) *[minecraft:custom_data~{stock_fold:1b}] run data modify storage djzc191:q201_ui st_key set value "djzc191.ui.q201.stock.fold"
 $execute if items entity @s $(slot) *[minecraft:custom_data~{stock_fold:1b}] run data modify storage djzc191:q201_ui st_col set value "#FBBF24"
@@ -20,7 +20,7 @@ data modify storage djzc191:q201_ui bp_key set value "djzc191.ui.q201.bipod.fold
 data modify storage djzc191:q201_ui bp_col set value "#94A3B8"
 $execute if items entity @s $(slot) *[minecraft:custom_data~{bipod:1b}] run data modify storage djzc191:q201_ui bp_txt set value "[ 脚架: 展开 ]"
 $execute if items entity @s $(slot) *[minecraft:custom_data~{bipod:1b}] run data modify storage djzc191:q201_ui bp_key set value "djzc191.ui.q201.bipod.open"
-$execute if items entity @s $(slot) *[minecraft:custom_data~{bipod:1b}] run data modify storage djzc191:q201_ui bp_col set value "#34D399"
+$execute if items entity @s $(slot) *[minecraft:custom_data~{bipod:1b}] run data modify storage djzc191:q201_ui bp_col set value "green"
 
 # 底部快慢机控件初始状态（对齐 QBZ-191 single_option: 保险 [0] / 单点 [1]）
 data modify storage djzc191:q201_ui init_sf_0 set value "true"
@@ -30,13 +30,13 @@ $execute if items entity @s $(slot) *[minecraft:custom_data~{safety:1b}] run dat
 
 # 动态后坐系数（对齐 QBZ-191 改枪台：随枪托、两脚架与卧姿状态实时刷新）
 data modify storage djzc191:q201_ui recoil_pct set value "100%"
-data modify storage djzc191:q201_ui recoil_col set value "#34D399"
+data modify storage djzc191:q201_ui recoil_col set value "green"
 $execute if items entity @s $(slot) *[minecraft:custom_data~{bipod:1b}] run data modify storage djzc191:q201_ui recoil_pct set value "85%"
 $execute if items entity @s $(slot) *[minecraft:custom_data~{stock_fold:1b}] run data modify storage djzc191:q201_ui recoil_pct set value "125%"
 $execute if items entity @s $(slot) *[minecraft:custom_data~{stock_fold:1b}] run data modify storage djzc191:q201_ui recoil_col set value "#F87171"
 execute if score @s djzc191.prone matches 1 run data modify storage djzc191:q201_ui recoil_pct set value "55%"
-execute if score @s djzc191.prone matches 1 run data modify storage djzc191:q201_ui recoil_col set value "#34D399"
+execute if score @s djzc191.prone matches 1 run data modify storage djzc191:q201_ui recoil_col set value "green"
 $execute if score @s djzc191.prone matches 1 if items entity @s $(slot) *[minecraft:custom_data~{bipod:1b}] run data modify storage djzc191:q201_ui recoil_pct set value "20%"
-$execute if score @s djzc191.prone matches 1 if items entity @s $(slot) *[minecraft:custom_data~{bipod:1b}] run data modify storage djzc191:q201_ui recoil_col set value "#10B981"
+$execute if score @s djzc191.prone matches 1 if items entity @s $(slot) *[minecraft:custom_data~{bipod:1b}] run data modify storage djzc191:q201_ui recoil_col set value "green"
 $execute if score @s djzc191.prone matches 1 if items entity @s $(slot) *[minecraft:custom_data~{stock_fold:1b}] run data modify storage djzc191:q201_ui recoil_pct set value "85%"
 $execute if score @s djzc191.prone matches 1 if items entity @s $(slot) *[minecraft:custom_data~{stock_fold:1b}] run data modify storage djzc191:q201_ui recoil_col set value "#FBBF24"

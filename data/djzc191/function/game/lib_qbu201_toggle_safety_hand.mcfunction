@@ -7,9 +7,9 @@ execute if score #sf_cur djzc191.tmp matches 1 at @s run playsound djzc191:ui.gu
 execute if score #sf_cur djzc191.tmp matches 0 at @s run playsound djzc191:ui.gunsmith.detach player @s ~ ~ ~ 0.85 0.95
 execute if score #sf_cur djzc191.tmp matches 1 run data modify storage djzc191:q201_ui fb_txt set value "已解除保险：拨杆切换至击发位"
 execute if score #sf_cur djzc191.tmp matches 1 run data modify storage djzc191:q201_ui fb_key set value "djzc191.ui.q201.fb.safety_off"
-execute if score #sf_cur djzc191.tmp matches 1 run data modify storage djzc191:q201_ui fb_col set value "#34D399"
+execute if score #sf_cur djzc191.tmp matches 1 run data modify storage djzc191:q201_ui fb_col set value "green"
 execute if score #sf_cur djzc191.tmp matches 0 run data modify storage djzc191:q201_ui fb_txt set value "已开启保险：拨杆锁定在保险位"
 execute if score #sf_cur djzc191.tmp matches 0 run data modify storage djzc191:q201_ui fb_key set value "djzc191.ui.q201.fb.safety_on"
 execute if score #sf_cur djzc191.tmp matches 0 run data modify storage djzc191:q201_ui fb_col set value "#F87171"
 data modify storage djzc191:q201_ui keep_feedback set value 1b
-function djzc191:game/lib_qbu201_gunsmith_open
+function djzc191:dialog/qbu201_gunsmith_router

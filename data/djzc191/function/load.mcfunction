@@ -44,12 +44,14 @@ scoreboard objectives add djzc191.b_owner dummy
 scoreboard objectives add djzc191.b_age dummy
 scoreboard objectives add djzc191.b_dist dummy
 scoreboard objectives add djzc191.b_water dummy
+scoreboard objectives add djzc191.target_t dummy
 # 定点数运算常量池（供 RK2 中点积分与牛顿开方复用）
 scoreboard players set #cm1 djzc191.tmp -1
 scoreboard players set #c2 djzc191.tmp 2
 scoreboard players set #c10 djzc191.tmp 10
 scoreboard players set #c20 djzc191.tmp 20
 scoreboard players set #c25 djzc191.tmp 25
+scoreboard players set #c32 djzc191.tmp 32
 scoreboard players set #c42 djzc191.tmp 42
 scoreboard players set #c50 djzc191.tmp 50
 scoreboard players set #c100 djzc191.tmp 100
@@ -118,7 +120,7 @@ scoreboard objectives add djzc191.kb_e_ext dummy
 scoreboard objectives add djzc191.kb_e_fm dummy
 
 # 加载提示（与冬战本体同款格式：青蓝前缀 + 绿色文案）
-tellraw @a [{text:"[djzc191] ",color:"aqua"},{translate:"djzc191.msg.load",fallback:"191模拟器加载成功！",color:green}]
+tellraw @a [{text:"[djzc191] ",color:"aqua"},{translate:"djzc191.msg.load",fallback:"冬季战场-枪械与大气模拟系统加载成功！",color:green}]
 
 scoreboard objectives add djzc191.const dummy
 scoreboard players set #two djzc191.const 2
@@ -131,6 +133,8 @@ scoreboard players set #bullet_max_age djzc191.const 1600
 scoreboard players set #water_stall_spd djzc191.const 1500
 # 卧姿孤儿清扫降频计时：load 初始化为 19，使首 tick 即触发一次 sweep_orphans，此后每 20 tick 执行一次
 scoreboard players set #prone_sweep_tick djzc191.const 19
+# 穿戴防弹魔咒成就检查计时：每 20 tick 一次，load 初始化为 19 使首 tick 即检查一次
+scoreboard players set #armor_adv_cd djzc191.const 19
 scoreboard objectives add djzc191.kb_rec_act dummy
 scoreboard objectives add djzc191.kb_rec_mask dummy
 function djzc191:game/lib_weapon_registry

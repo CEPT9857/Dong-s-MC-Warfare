@@ -5,13 +5,13 @@ scoreboard players enable @s djzc191_q201_ui
 execute if score #q201_act djzc191.tmp matches 1 run function djzc191:game/lib_qbu201_toggle_scope
 execute if score #q201_act djzc191.tmp matches 2 run function djzc191:game/lib_qbu201_ui_cycle_zero
 execute if score #q201_act djzc191.tmp matches 3 run function djzc191:game/lib_qbu201_ui_inspect
-execute if score #q201_act djzc191.tmp matches 4 run function djzc191:game/lib_qbu201_manual
-execute if score #q201_act djzc191.tmp matches 5 run function djzc191:game/lib_qbu201_gunsmith_open
-execute if score #q201_act djzc191.tmp matches 6 if entity @s[gamemode=creative] run function djzc191:weapon/give_qbu201_mag
-execute if score #q201_act djzc191.tmp matches 6 if entity @s[gamemode=creative] run function djzc191:weapon/give_qbu201_mag
-execute if score #q201_act djzc191.tmp matches 6 if entity @s[gamemode=creative] run function djzc191:weapon/give_qbu201_mag
-execute if score #q201_act djzc191.tmp matches 6 if entity @s[gamemode=creative] run function djzc191:weapon/give_qbu201_mag
-execute if score #q201_act djzc191.tmp matches 7 if entity @s[gamemode=creative] run function djzc191:weapon/give_ammo_127
+execute if score #q201_act djzc191.tmp matches 4 run function djzc191:dialog/qbu201_manual_core
+execute if score #q201_act djzc191.tmp matches 5 run function djzc191:dialog/qbu201_gunsmith_router
+execute if score #q201_act djzc191.tmp matches 6 if entity @s[gamemode=creative] run function djzc191:weapon/qbu201_mag
+execute if score #q201_act djzc191.tmp matches 6 if entity @s[gamemode=creative] run function djzc191:weapon/qbu201_mag
+execute if score #q201_act djzc191.tmp matches 6 if entity @s[gamemode=creative] run function djzc191:weapon/qbu201_mag
+execute if score #q201_act djzc191.tmp matches 6 if entity @s[gamemode=creative] run function djzc191:weapon/qbu201_mag
+execute if score #q201_act djzc191.tmp matches 7 if entity @s[gamemode=creative] run function djzc191:weapon/ammo_127
 execute if score #q201_act djzc191.tmp matches 8 run dialog clear @s
 execute if score #q201_act djzc191.tmp matches 21 run function djzc191:game/lib_qbu201_toggle_zoom
 execute if score #q201_act djzc191.tmp matches 22 run function djzc191:game/lib_qbu201_toggle_safety

@@ -1,4 +1,4 @@
-# 单发 QBZ-191 弹头每 tick 物理步进与 djzc555 零漂移 64-bit facing 分段射线碰撞检测（主调度）
+# 单发 QBZ-191 弹头每 tick 物理步进与 djzc555 双精度坐标 facing 分段射线碰撞检测（主调度）
 # @s = djzc191.bullet 标记实体，位于当前物理位置 P_n
 
 # 0. 未加载区块保护
@@ -34,7 +34,7 @@ scoreboard players operation @s djzc191.b_vz = #vz djzc191.tmp
 # 4. 线段长度与 0.4m 步进采样步数（#ray_step_500 / #ray_max_steps）
 function djzc191:game/lib_ballistics_tick_bullet_steps
 
-# 5-7. 位移推进、64 位分段射线、贯穿、遥测与命中结算
+# 5-7. 位移推进、分段射线、贯穿、遥测与命中结算
 function djzc191:game/lib_ballistics_tick_bullet_ray
 execute if score #b_hit djzc191.tmp matches 1.. run return run kill @s
 

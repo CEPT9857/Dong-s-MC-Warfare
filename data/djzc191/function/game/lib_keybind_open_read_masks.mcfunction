@@ -27,7 +27,7 @@ function djzc191:game/lib_keybind_format_row {p:"f"}
 
 data modify storage djzc191:kb_ui ctrl_txt set value "右键连射 / 左键开镜"
 data modify storage djzc191:kb_ui ctrl_key set value "djzc191.ui.kb.ctrl.classic"
-data modify storage djzc191:kb_ui ctrl_col set value "#34D399"
+data modify storage djzc191:kb_ui ctrl_col set value "green"
 $execute if items entity @s $(slot) *[minecraft:custom_data~{ctrl_mode:0b}] run data modify storage djzc191:kb_ui ctrl_txt set value "左键开火 / 右键开镜"
 $execute if items entity @s $(slot) *[minecraft:custom_data~{ctrl_mode:0b}] run data modify storage djzc191:kb_ui ctrl_key set value "djzc191.ui.kb.ctrl.left"
 $execute if items entity @s $(slot) *[minecraft:custom_data~{ctrl_mode:0b}] run data modify storage djzc191:kb_ui ctrl_col set value "#FBBF24"

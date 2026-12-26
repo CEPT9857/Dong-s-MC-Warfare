@@ -1,4 +1,5 @@
-# 全武器通用外弹道遥测报告（动态读取武器名、口径、0.1m射程、ms耗时、末速、hPa大气压与消灭状态）
+# 全武器通用外弹道遥测报告（动态读取武器名、口径、0.1m射程、ms耗时、末速、hPa大气压与消灭状态；对局进行中停止播报）
+execute if score #djzc_in_game djzc191.tmp matches 1 run return 0
 execute unless entity @a[tag=djzc191.shooter,scores={djzc191.telemetry=1}] run return 0
 
 execute store result score #hit_d10 djzc191.tmp run data get storage djzc555:raycast result.distance 10

@@ -13,3 +13,6 @@ $scoreboard players set bzb djzc.type $(type_bzb)
 $scoreboard players set 板载兵 djzc.type $(type_bzb_limit)
 $scoreboard players set 航空兵 djzc.type $(type_hkb_limit)
 #根据数值滑块控件参数，控制板载兵次数限制与航空兵解锁所需的分数阈值
+
+$scoreboard players set 人手一把191 djzc.type $(always_191)
+#人手一把191开关：所有兵种发完装备后通过生命周期钩子追加一套QBZ-191全套

@@ -48,5 +48,5 @@ execute if score #alt_y djzc191.tmp matches ..11063 if predicate djzc191:env/in_
 
 execute if score #rho djzc191.tmp matches ..0 run return 0
 
-# 5. 1976 ISA 1:1 真实海拔气压-密度模型（参数表 storage djzc191:const isa.t0..t41）
+# 5. 1976 ISA 1:1 海拔气压-密度模型（42段线性拟合，参数表 storage djzc191:const isa.t0..t41）
 function djzc191:game/lib_ballistics_sample_env_isa

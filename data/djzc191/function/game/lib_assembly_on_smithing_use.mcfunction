@@ -13,5 +13,6 @@ execute if items entity @s weapon.* *[minecraft:item_model="djzc191:part_201_rec
 execute if items entity @s weapon.* *[minecraft:item_model="djzc191:part_201_stock"] run scoreboard players set #asm_hold djzc191.tmp 1
 execute if items entity @s weapon.* *[minecraft:item_model="djzc191:qbz191_mag"] run scoreboard players set #asm_hold djzc191.tmp 1
 execute if items entity @s weapon.* *[minecraft:item_model="djzc191:qbu201_mag"] run scoreboard players set #asm_hold djzc191.tmp 1
+execute if score #asm_hold djzc191.tmp matches 1 if score #djzc_in_game djzc191.tmp matches 1 run return run function djzc191:game/lib_combat_wartime_deny
 execute if score #asm_hold djzc191.tmp matches 1 run advancement grant @s only djzc191:ordnance_guide
-execute if score #asm_hold djzc191.tmp matches 1 run function djzc191:game/lib_assembly_open
+execute if score #asm_hold djzc191.tmp matches 1 run function djzc191:dialog/assembly_core

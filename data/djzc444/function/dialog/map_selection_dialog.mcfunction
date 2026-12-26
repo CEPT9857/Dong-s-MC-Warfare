@@ -74,7 +74,7 @@ $(map_selection_body_api)\
             },\
             "action": {\
                 "type": "run_command",\
-                "command": "trigger djzc.map set 2"\
+                "command": "trigger djzc.map set 101"\
             }\
         }\
 $(map_selection_label_api)\

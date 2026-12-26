@@ -13,3 +13,5 @@ $execute unless data storage djzc:api {frag_type_manage_body_api:""} run data mo
 $execute unless data storage djzc:api {frag_type_manage_label_api:""} run data modify storage djzc:api type_manage_label_api set value '$(type_manage_label_api)$(frag_type_manage_label_api)'
 $execute unless data storage djzc:api {frag_test_dummy_body_api:""} run data modify storage djzc:api test_dummy_body_api set value '$(test_dummy_body_api)$(frag_test_dummy_body_api)'
 $execute unless data storage djzc:api {frag_test_dummy_label_api:""} run data modify storage djzc:api test_dummy_label_api set value '$(test_dummy_label_api)$(frag_test_dummy_label_api)'
+$execute unless data storage djzc:api {frag_djzc191_body_api:""} run data modify storage djzc:api djzc191_body_api set value '$(djzc191_body_api)$(frag_djzc191_body_api)'
+$execute unless data storage djzc:api {frag_djzc191_label_api:""} run data modify storage djzc:api djzc191_label_api set value '$(djzc191_label_api)$(frag_djzc191_label_api)'

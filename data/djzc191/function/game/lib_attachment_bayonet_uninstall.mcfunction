@@ -10,8 +10,8 @@ scoreboard players set @s djzc191.hud_cd 45
 execute if score @s djzc191.state matches 8 run scoreboard players set @s djzc191.frame 0
 execute if score @s djzc191.state matches 8 run scoreboard players set @s djzc191.state 0
 $execute if score @s djzc191.state matches 0 run item modify entity @s $(slot) djzc191:frame/idle
-function djzc191:weapon/give_bayonet
+function djzc191:weapon/qkc191
 execute at @s run playsound djzc191:ui.gunsmith.bayonet_detach player @s ~ ~ ~ 0.85 1.0
 data modify storage djzc191:ui fb_key set value "djzc191.ui.fb.bayo_off"
 data modify storage djzc191:ui fb_fb set value "已拆卸QKC-191刺刀"
-data modify storage djzc191:ui fb_col set value "#34D399"
+data modify storage djzc191:ui fb_col set value "green"

@@ -34,10 +34,10 @@ function djzc444:game/lib_item_frame_fix with storage djzc:map d3
 execute if score game djzc.gameflow matches 1 run bossbar set djzc_game:time visible true
 
 #分数制：有效战区圈内攻防双方每秒得分
-execute if score game djzc.gameflow matches 1 if score map djzc.map matches 1 if score A djzc.gameflow matches 0 run function djzc444:score/occupy with storage djzc:map a_point
-execute if score game djzc.gameflow matches 1 if score map djzc.map matches 1 if score B djzc.gameflow matches 0 run function djzc444:score/occupy with storage djzc:map b_point
-execute if score game djzc.gameflow matches 1 if score map djzc.map matches 1 if score C djzc.gameflow matches 1 run function djzc444:score/occupy with storage djzc:map c_point
-execute if score game djzc.gameflow matches 1 if score map djzc.map matches 1 if score D djzc.gameflow matches 1 run function djzc444:score/occupy with storage djzc:map d_point
+execute if score game djzc.gameflow matches 1 unless score map djzc.map matches 101..200 if score A djzc.gameflow matches 0 run function djzc444:score/occupy with storage djzc:map a_point
+execute if score game djzc.gameflow matches 1 unless score map djzc.map matches 101..200 if score B djzc.gameflow matches 0 run function djzc444:score/occupy with storage djzc:map b_point
+execute if score game djzc.gameflow matches 1 unless score map djzc.map matches 101..200 if score C djzc.gameflow matches 1 run function djzc444:score/occupy with storage djzc:map c_point
+execute if score game djzc.gameflow matches 1 unless score map djzc.map matches 101..200 if score D djzc.gameflow matches 1 run function djzc444:score/occupy with storage djzc:map d_point
 
 #djzc888的second
 function djzc888:second

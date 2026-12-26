@@ -35,6 +35,9 @@ scoreboard players set bzb djzc.type 1
 scoreboard players set preset djzc.type 1
 #复位兵种预设
 
+scoreboard players set 人手一把191 djzc.type 0
+#复位人手一把191开关（默认关闭）
+
 function djzc444:second
 #运行一次second函数，输入初始数值
 
@@ -74,6 +77,8 @@ data modify storage djzc:api type_manage_body_api set value ""
 data modify storage djzc:api type_manage_label_api set value ""
 data modify storage djzc:api test_dummy_body_api set value ""
 data modify storage djzc:api test_dummy_label_api set value ""
+data modify storage djzc:api djzc191_body_api set value ""
+data modify storage djzc:api djzc191_label_api set value ""
 data modify storage djzc:api addons set value []
 data modify storage djzc:api addon_slots set value {}
 data modify storage djzc:api addon_registered set value {}
@@ -83,3 +88,6 @@ tellraw @a {translate:"djzc.msg.initialize",fallback:"检测到该冬季战场�
 
 scoreboard players set initialize djzc.option 1
 #退出初始化状态
+
+function djzc191:game/lib_api_register
+#重新注册191模拟器到冬季战场API（本体常驻，初始化会清空扩展接口分槽）

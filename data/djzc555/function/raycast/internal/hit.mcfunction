@@ -23,6 +23,9 @@ execute store result storage djzc555:raycast result.uid int 1 run scoreboard pla
 execute if score @s djzc555.ray_type matches 1.. if data entity @s data.hit_entity run data modify storage djzc555:raycast result.entity set from entity @s data.hit_entity
 execute if score @s djzc555.ray_type matches 1.. if data entity @s data.hit_entity run data modify storage djzc555:raycast result.hit_type set value "entity"
 
+#分部位判定：枪械弹头（ray_type 3..4）命中实体时计算命中部位并写入result.part
+execute if score @s djzc555.ray_type matches 3..4 if entity @e[tag=djzc555.ray_target,limit=1] as @e[tag=djzc555.ray_target,limit=1] run function djzc555:raycast/internal/check_part
+
 #方块命中：type=0，或type=2/3但没命中实体时写方块状态与hit_type
 execute unless score @s djzc555.ray_type matches 1 unless data entity @s data.hit_entity run data modify storage djzc555:raycast result.block set from block ~ ~ ~
 execute unless score @s djzc555.ray_type matches 1 unless data entity @s data.hit_entity run data modify storage djzc555:raycast result.hit_type set value "block"

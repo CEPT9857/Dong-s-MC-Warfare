@@ -5,12 +5,12 @@
 execute unless score @s djzc191.p_uid matches 1.. run scoreboard players add #next_puid djzc191.p_uid 1
 execute unless score @s djzc191.p_uid matches 1.. run scoreboard players operation @s djzc191.p_uid = #next_puid djzc191.p_uid
 
-# 2. 在精确枪管轴线起点生成带武器元数据的弹头标记实体
+# 2. 在枪管轴线起点生成带武器元数据的弹头标记实体
 kill @e[tag=djzc191.b_spawn]
 kill @e[tag=djzc191.b_vec]
 $execute anchored eyes positioned ^0.0 ^$(sob_y) ^0.25 run summon minecraft:marker ~ ~ ~ {Tags:["djzc191.bullet","djzc191.b_spawn"],data:{wpn:"$(wpn)",cal:"$(cal)"}}
 
-# 3. 应用精确归零仰角四元数并沿枪管轴线前推采样初速矢量 (scale=10000)
+# 3. 应用归零仰角并沿枪管轴线前推采样初速矢量 (scale=10000)
 data modify entity @e[tag=djzc191.b_spawn,limit=1] Rotation set from entity @s Rotation
 $execute as @e[tag=djzc191.b_spawn,limit=1] at @s rotated as @s run tp @s ~ ~ ~ ~ ~$(zero_pitch)
 $execute at @e[tag=djzc191.b_spawn,limit=1] rotated as @e[tag=djzc191.b_spawn,limit=1] positioned ^ ^ ^$(vel_bt) run summon minecraft:marker ~ ~ ~ {Tags:["djzc191.b_vec"]}
@@ -32,7 +32,7 @@ scoreboard players operation #p1x djzc191.tmp += @s djzc191.pvx
 scoreboard players operation #p1y djzc191.tmp += @s djzc191.pvy
 scoreboard players operation #p1z djzc191.tmp += @s djzc191.pvz
 
-# 5. 写入数据驱动弹道与穿甲参数（零硬编码分支）
+# 5. 写入数据驱动弹道与穿甲参数
 scoreboard players operation @e[tag=djzc191.b_spawn,limit=1] djzc191.b_vx = #p1x djzc191.tmp
 scoreboard players operation @e[tag=djzc191.b_spawn,limit=1] djzc191.b_vy = #p1y djzc191.tmp
 scoreboard players operation @e[tag=djzc191.b_spawn,limit=1] djzc191.b_vz = #p1z djzc191.tmp

@@ -1,1 +1,1 @@
-item replace entity @s armor.head with iron_helmet[trim={material:"minecraft:quartz",pattern:"minecraft:wild"},unbreakable={}]
+item replace entity @s armor.head with iron_helmet[trim={material:"minecraft:quartz",pattern:"minecraft:wild"},enchantments={"djzc191:ballistic_protection":2},unbreakable={},custom_data={djzc191_wt_native:1b}]

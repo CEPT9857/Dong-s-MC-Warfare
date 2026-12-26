@@ -17,6 +17,8 @@ data modify storage djzc:api frag_type_manage_body_api set value ""
 data modify storage djzc:api frag_type_manage_label_api set value ""
 data modify storage djzc:api frag_test_dummy_body_api set value ""
 data modify storage djzc:api frag_test_dummy_label_api set value ""
+data modify storage djzc:api frag_djzc191_body_api set value ""
+data modify storage djzc:api frag_djzc191_label_api set value ""
 function djzc999:api/build_gather with storage djzc:api
 function djzc999:api/build_one with storage djzc:api
 #队列还有Addon则继续递归

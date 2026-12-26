@@ -28,9 +28,9 @@ $execute if score #q201_cur_sc djzc191.tmp matches 0 run item modify entity @s $
 execute if score #q201_cur_sc djzc191.tmp matches 0 at @s run playsound djzc191:ui.gunsmith.attach player @s ~ ~ ~ 0.85 1.0
 execute if score #q201_cur_sc djzc191.tmp matches 0 run data modify storage djzc191:q201_ui fb_txt set value "已装回智能加热狙击瞄具"
 execute if score #q201_cur_sc djzc191.tmp matches 0 run data modify storage djzc191:q201_ui fb_key set value "djzc191.ui.q201.fb.scope_smart"
-execute if score #q201_cur_sc djzc191.tmp matches 0 run data modify storage djzc191:q201_ui fb_col set value "#34D399"
+execute if score #q201_cur_sc djzc191.tmp matches 0 run data modify storage djzc191:q201_ui fb_col set value "green"
 
 function djzc191:game/lib_qbu201_sync_current_hand with storage djzc191:q201_hand
 function djzc191:game/lib_keybind_update_lore
 data modify storage djzc191:q201_ui keep_feedback set value 1b
-function djzc191:game/lib_qbu201_gunsmith_open
+function djzc191:dialog/qbu201_gunsmith_router

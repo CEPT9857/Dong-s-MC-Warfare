@@ -12,4 +12,4 @@ $execute if score @s djzc191.zero matches 2 run item modify entity @s $(slot) dj
 $execute if score @s djzc191.zero matches 3 run item modify entity @s $(slot) djzc191:zero/z400
 execute at @s run playsound djzc191:ui.gunsmith.click player @s ~ ~ ~ 0.75 1.35
 data modify storage djzc191:ui keep_feedback set value 1b
-function djzc191:game/lib_gunsmith_open
+function djzc191:dialog/gunsmith_router

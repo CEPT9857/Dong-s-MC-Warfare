@@ -10,7 +10,7 @@
     },
     "description": {
       "translate": "advancement.djzc191.craft_cnc_parts.desc",
-      "fallback": "在切石机上加工出机匣坯料或黄铜弹壳坯料"
+      "fallback": "在切石机上加工出重质测重压力板或铜锭"
     },
     "frame": "task",
     "show_toast": true,

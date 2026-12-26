@@ -9,7 +9,7 @@ $execute if items entity @s $(slot) *[minecraft:custom_data~{suppressor:1b}] run
 scoreboard players set #is_offhand djzc191.tmp 0
 execute if data storage djzc191:hand {slot:"weapon.offhand"} run scoreboard players set #is_offhand djzc191.tmp 1
 
-# 精确 3D 视觉枪口焰
+# 3D 视觉枪口焰
 execute if score @s djzc191.aim_lock matches 1 if score #is_supp djzc191.tmp matches 0 anchored eyes positioned ^0.0 ^-0.075 ^1.18 run function djzc191:game/lib_combat_muzzle_fx
 execute if score @s djzc191.aim_lock matches 1 if score #is_supp djzc191.tmp matches 1 anchored eyes positioned ^0.0 ^-0.075 ^1.38 run function djzc191:game/lib_combat_muzzle_fx
 execute unless score @s djzc191.aim_lock matches 1 if score #is_offhand djzc191.tmp matches 0 if score #is_supp djzc191.tmp matches 0 anchored eyes positioned ^-0.26 ^-0.06 ^1.32 run function djzc191:game/lib_combat_muzzle_fx

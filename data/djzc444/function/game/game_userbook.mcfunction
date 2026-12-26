@@ -1,3 +1,6 @@
+#智能转发对话框
+execute as @a at @s if score @s djzc.option matches 22 run function djzc444:dialog/userbook_auto_exit_router
+
 #计分板显示
 execute as @a at @s if score @s djzc.option matches 1 run function djzc444:option/scoreboard_stat_kill
 execute as @a at @s if score @s djzc.option matches 2 run function djzc444:option/scoreboard_stat_die

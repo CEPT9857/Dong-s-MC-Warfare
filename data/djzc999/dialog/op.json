@@ -58,7 +58,13 @@
         {
             "label": {
                 "translate": "djzc.api.config.back",
-                "fallback": "返回冬战管理用书"
+                "fallback": "返回%1$s",
+                "with": [
+                    {
+                        "translate": "djzc.dialog.op",
+                        "fallback": "冬战管理用书"
+                    }
+                ]
             },
             "action": {
                 "type": "show_dialog",

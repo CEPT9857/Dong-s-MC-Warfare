@@ -22,5 +22,6 @@ execute if score #pen_new djzc555.ray_uid matches 1 run scoreboard players opera
 execute if score #pen_new djzc555.ray_uid matches 1 run scoreboard players operation #pen_ly djzc555.ray_uid = #by djzc555.ray_uid
 execute if score #pen_new djzc555.ray_uid matches 1 run scoreboard players operation #pen_lz djzc555.ray_uid = #bz djzc555.ray_uid
 execute if score #pen_new djzc555.ray_uid matches 1 run scoreboard players set #pen_has_last djzc555.ray_uid 1
+execute if score #pen_new djzc555.ray_uid matches 1 if block ~ ~ ~ #minecraft:ice run scoreboard players set #djzc555_pen_ice djzc555.ray_uid 1
 execute if score #pen_new djzc555.ray_uid matches 1 run particle minecraft:electric_spark ~ ~ ~ 0.04 0.04 0.04 0.02 2 force @a
 execute if score #pen_new djzc555.ray_uid matches 1 run scoreboard players add #djzc555_pen_count djzc555.ray_uid 1

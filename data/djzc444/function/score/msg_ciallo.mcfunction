@@ -1,7 +1,7 @@
 #默认不触发隐藏0d00
 scoreboard players set #ciallo_hidden djzc.score_state 0
 execute unless score game djzc.gameflow matches 1 run return fail
-execute unless score map djzc.map matches 1 run return fail
+execute unless score map djzc.map matches 1..100 run return fail
 execute unless entity @s[team=CT] unless entity @s[team=T] run return fail
 function djzc444:score/msg_begin
 scoreboard players operation #before djzc.score_state = @s djzc.score

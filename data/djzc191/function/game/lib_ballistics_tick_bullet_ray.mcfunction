@@ -1,4 +1,4 @@
-# 5. 在起点 P_n 生成起点临时锚点，再将弹头精确推进至 P_{n+1}
+# 5. 在起点 P_n 生成起点临时锚点，再将弹头推进至 P_{n+1}
 kill @e[tag=djzc191.b_start]
 summon minecraft:marker ~ ~ ~ {Tags:["djzc191.b_start"]}
 
@@ -29,8 +29,11 @@ execute as @a if score @s djzc191.p_uid = #owner_uid djzc191.tmp run tag @s add 
 
 scoreboard players operation #active_cal djzc191.tmp = @s djzc191.b_cal
 scoreboard players set #djzc555_pen_count djzc555.ray_uid 0
+scoreboard players set #djzc555_pen_ice djzc555.ray_uid 0
 execute at @e[tag=djzc191.b_start,limit=1] run function djzc555:raycast/segment
 execute if score #djzc555_pen_count djzc555.ray_uid matches 1.. run function djzc191:game/lib_ballistics_apply_pen_loop
+# 贯穿冰块（冰/浮冰/蓝冰/霜冰）：给射手发放「薄冰而已」成就
+execute if score #djzc555_pen_ice djzc555.ray_uid matches 1.. run advancement grant @a[tag=djzc191.shooter] only djzc191:ice_breaker
 kill @e[tag=djzc191.b_start]
 tag @s remove djzc555.seg_end
 

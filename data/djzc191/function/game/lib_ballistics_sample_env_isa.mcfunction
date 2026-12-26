@@ -1,4 +1,4 @@
-# 1976 ISA 1:1 真实海拔气压-密度模型（dh = y - 63，严格 1 格 = 1 m）：42 段参数表 + 统一分段插值
+# 1976 ISA 1:1 海拔气压-密度模型（dh = y - 63，1 格 = 1 m）：42 段线性拟合参数表 + 统一分段插值
 # 分段：t0 地下(-127..-1m) / t1..t11 每 1000m(0..10999m) / t12..t29 每 500m(11000..19999m) / t30..t41 每 1000m(20000..31999m)，dh>=32000 沿用 t41 外推
 scoreboard players operation #dh djzc191.tmp = #alt_y djzc191.tmp
 scoreboard players remove #dh djzc191.tmp 63

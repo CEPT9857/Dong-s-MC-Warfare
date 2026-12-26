@@ -245,7 +245,7 @@ $(userbook_label_api)\
         },\
         "action": {\
                 "type": "run_command",\
-                "command": "trigger djzc.option set 16"\
+                "command": "trigger djzc.option set 22"\
             }\
      }\
  }

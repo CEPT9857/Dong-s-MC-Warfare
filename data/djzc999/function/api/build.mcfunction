@@ -14,6 +14,8 @@ data modify storage djzc:api type_manage_body_api set value ""
 data modify storage djzc:api type_manage_label_api set value ""
 data modify storage djzc:api test_dummy_body_api set value ""
 data modify storage djzc:api test_dummy_label_api set value ""
+data modify storage djzc:api djzc191_body_api set value ""
+data modify storage djzc:api djzc191_label_api set value ""
 #重置宏临时键
 data modify storage djzc:api name set value ""
 data modify storage djzc:api frag_op_body_api set value ""
@@ -31,6 +33,8 @@ data modify storage djzc:api frag_type_manage_body_api set value ""
 data modify storage djzc:api frag_type_manage_label_api set value ""
 data modify storage djzc:api frag_test_dummy_body_api set value ""
 data modify storage djzc:api frag_test_dummy_label_api set value ""
+data modify storage djzc:api frag_djzc191_body_api set value ""
+data modify storage djzc:api frag_djzc191_label_api set value ""
 #复制Addon名单队列
 data modify storage djzc:api _queue set value []
 execute if data storage djzc:api addons run data modify storage djzc:api _queue set from storage djzc:api addons

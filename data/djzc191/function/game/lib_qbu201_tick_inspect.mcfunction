@@ -92,7 +92,7 @@ execute if score @s djzc191.q201_ins matches 70 at @s run playsound djzc191:weap
 # 枪托折叠时挡住枪栓，检视跳过第 17..34 帧拉栓动作并提示
 $execute if score @s djzc191.q201_ins matches 16 if items entity @s $(slot) *[minecraft:custom_data~{stock_fold:1b}] at @s run playsound djzc191:weapon.qbu201.dry_fire player @s ~ ~ ~ 0.65 1.15
 $execute if score @s djzc191.q201_ins matches 16 if items entity @s $(slot) *[minecraft:custom_data~{stock_fold:1b}] run scoreboard players set @s djzc191.warn_cd 35
-$execute if score @s djzc191.q201_ins matches 16 if items entity @s $(slot) *[minecraft:custom_data~{stock_fold:1b}] run title @s actionbar {"translate":"djzc191.hud.bolt_stock_blocked","fallback":"枪栓被折叠的枪托挡住了","color":"gold","bold":true}
+$execute if score @s djzc191.q201_ins matches 16 if items entity @s $(slot) *[minecraft:custom_data~{stock_fold:1b}] run title @s actionbar {"translate":"djzc191.hud.bolt_stock_blocked","fallback":"枪栓被折叠的枪托挡住了","color":"red","bold":true}
 $execute if score @s djzc191.q201_ins matches 16 if items entity @s $(slot) *[minecraft:custom_data~{stock_fold:1b}] run advancement grant @s only djzc191:folded_bolt_blocked
 $execute if score @s djzc191.q201_ins matches 16 if items entity @s $(slot) *[minecraft:custom_data~{stock_fold:1b}] run scoreboard players set @s djzc191.q201_ins 34
 scoreboard players add @s djzc191.q201_ins 1
