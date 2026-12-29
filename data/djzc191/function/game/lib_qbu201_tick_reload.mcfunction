@@ -1,4 +1,4 @@
-# QBU-201 50 帧 5发弹匣换弹动画调度
+# QBU-201 44 帧 5发弹匣换弹动画调度（换弹只到装匣落定，拉栓上膛由拉栓动作承担）
 $execute if score @s djzc191.q201_rel matches 1 run item modify entity @s $(slot) djzc191:q201_frame/rel_01
 $execute if score @s djzc191.q201_rel matches 2 run item modify entity @s $(slot) djzc191:q201_frame/rel_02
 $execute if score @s djzc191.q201_rel matches 3 run item modify entity @s $(slot) djzc191:q201_frame/rel_03
@@ -43,19 +43,12 @@ $execute if score @s djzc191.q201_rel matches 41 run item modify entity @s $(slo
 $execute if score @s djzc191.q201_rel matches 42 run item modify entity @s $(slot) djzc191:q201_frame/rel_42
 $execute if score @s djzc191.q201_rel matches 43 run item modify entity @s $(slot) djzc191:q201_frame/rel_43
 $execute if score @s djzc191.q201_rel matches 44 run item modify entity @s $(slot) djzc191:q201_frame/rel_44
-$execute if score @s djzc191.q201_rel matches 45 run item modify entity @s $(slot) djzc191:q201_frame/rel_45
-$execute if score @s djzc191.q201_rel matches 46 run item modify entity @s $(slot) djzc191:q201_frame/rel_46
-$execute if score @s djzc191.q201_rel matches 47 run item modify entity @s $(slot) djzc191:q201_frame/rel_47
-$execute if score @s djzc191.q201_rel matches 48 run item modify entity @s $(slot) djzc191:q201_frame/rel_48
-$execute if score @s djzc191.q201_rel matches 49 run item modify entity @s $(slot) djzc191:q201_frame/rel_49
-$execute if score @s djzc191.q201_rel matches 50 run item modify entity @s $(slot) djzc191:q201_frame/rel_50
 execute if score @s djzc191.q201_rel matches 8 at @s run playsound djzc191:weapon.qbu201.mag_out player @s ~ ~ ~ 0.88 1.0
+execute if score @s djzc191.q201_rel matches 8 if score @s djzc191.ch_act matches 2 run function djzc191:game/lib_qbu201_unchamber_mag_out with storage djzc191:q201_hand
 execute if score @s djzc191.q201_rel matches 29 at @s run playsound djzc191:weapon.qbu201.mag_in player @s ~ ~ ~ 0.90 1.0
-execute if score @s djzc191.q201_rel matches 33 at @s run playsound djzc191:weapon.qbu201.bolt_unlock player @s ~ ~ ~ 0.78 1.0
-execute if score @s djzc191.q201_rel matches 36 at @s run playsound djzc191:weapon.qbu201.bolt_pull player @s ~ ~ ~ 0.82 1.0
-execute if score @s djzc191.q201_rel matches 40 at @s run playsound djzc191:weapon.qbu201.bolt_push player @s ~ ~ ~ 0.82 1.0
-execute if score @s djzc191.q201_rel matches 44 at @s run playsound djzc191:weapon.qbu201.bolt_lock player @s ~ ~ ~ 0.88 1.0
-execute if score @s djzc191.q201_rel matches 44 run function djzc191:game/lib_qbu201_finish_reload
+execute if score @s djzc191.q201_rel matches 29 if score @s djzc191.ch_act matches 2 run function djzc191:game/lib_qbu201_unchamber_mag_in
+execute if score @s djzc191.q201_rel matches 44 if score @s djzc191.ch_act matches 2 run function djzc191:game/lib_qbu201_finish_unchamber with storage djzc191:q201_hand
+execute if score @s djzc191.q201_rel matches 44 unless score @s djzc191.ch_act matches 2 run function djzc191:game/lib_qbu201_finish_reload
 scoreboard players add @s djzc191.q201_rel 1
-execute if score @s djzc191.q201_rel matches 51.. run scoreboard players set @s djzc191.q201_rel 0
+execute if score @s djzc191.q201_rel matches 45.. run scoreboard players set @s djzc191.q201_rel 0
 $execute if score @s djzc191.q201_rel matches 0 run item modify entity @s $(slot) djzc191:q201_frame/idle

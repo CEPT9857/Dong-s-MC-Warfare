@@ -9,6 +9,7 @@ $execute if items entity @s $(slot) *[minecraft:custom_data~{bayonet:1b}] run fu
 $execute if items entity @s $(slot) *[minecraft:custom_data~{bayonet:1b}] run return 0
 execute if score @s djzc191.state matches 2 run return 0
 execute if score @s djzc191.state matches 8 run return 0
+execute if score @s djzc191.state matches 9..10 run return 0
 # 0档保险：闭锁禁射并提示
 execute if score @s djzc191.firemode matches 0 if score @s djzc191.semi_lock matches 0 at @s run playsound djzc191:weapon.qbz191.dry_fire player @s ~ ~ ~ 0.7 1.15
 execute if score @s djzc191.firemode matches 0 if score @s djzc191.semi_lock matches 0 run scoreboard players set @s djzc191.warn_cd 35

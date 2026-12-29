@@ -249,5 +249,11 @@
 	"djzc191.ui.panel.telemetry": "彈道遙測",
 	"djzc191.ui.panel.clear": "清除在場彈頭",
 	"djzc191.ui.panel.back": "返回管理用書",
-	"djzc191.msg.combat_denied": "系統拒絕了你的要求，因為敵人已經打到家門口了"
+	"djzc191.msg.combat_denied": "系統拒絕了你的要求，因為敵人已經打到家門口了",
+	"djzc191.hud.safety_locked": "保險已鎖，請先解除保險",
+	"djzc191.hud.chambered": "已上膛",
+	"djzc191.hud.unchambered": "已退膛並上保險",
+	"djzc191.ui.chambered": "[ 膛內: 已上膛 ]",
+	"djzc191.ui.unchambered": "[ 膛內: 未上膛 ]",
+	"djzc191.ui.chamber_toggle.hover": "點擊切換上膛/退膛"
 }

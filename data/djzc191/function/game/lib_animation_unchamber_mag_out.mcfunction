@@ -1,0 +1,5 @@
+# QBZ-191 退膛中段（帧12，with storage djzc191:hand）：膛内那发一律退成1发弹药物品（弹匣余弹不变）；若枪上装有弹匣则卸下并置ch_mag=1供帧29插回，原先无弹匣的不动
+function djzc191:game/lib_magazine_give_one_58
+scoreboard players set @s djzc191.ch_mag 0
+$execute unless items entity @s $(slot) *[minecraft:custom_data~{no_mag:1b}] run scoreboard players set @s djzc191.ch_mag 1
+execute if score @s djzc191.ch_mag matches 1 run function djzc191:game/lib_magazine_nomag_on_macro with storage djzc191:hand

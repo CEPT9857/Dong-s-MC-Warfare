@@ -35,7 +35,8 @@ execute if score @s djzc191.q201_bolt matches 8 at @s run playsound djzc191:weap
 execute if score @s djzc191.q201_bolt matches 13 at @s run playsound djzc191:weapon.qbu201.bolt_pull player @s ~ ~ ~ 0.85 1.0
 execute if score @s djzc191.q201_bolt matches 19 at @s run playsound djzc191:weapon.qbu201.bolt_push player @s ~ ~ ~ 0.85 1.0
 execute if score @s djzc191.q201_bolt matches 26 at @s run playsound djzc191:weapon.qbu201.bolt_lock player @s ~ ~ ~ 0.88 1.0
-execute if score @s djzc191.q201_bolt matches 3..6 run rotate @s ~ ~0.45
+execute if score @s djzc191.q201_bolt matches 3..6 unless score @s djzc191.q201_scoping matches 1.. unless score @s djzc191.q201_rail_ads matches 1.. run rotate @s ~ ~0.45
 scoreboard players add @s djzc191.q201_bolt 1
 execute if score @s djzc191.q201_bolt matches 33.. run scoreboard players set @s djzc191.q201_bolt 0
 $execute if score @s djzc191.q201_bolt matches 0 run item modify entity @s $(slot) djzc191:q201_frame/idle
+execute if score @s djzc191.q201_bolt matches 0 run function djzc191:game/lib_qbu201_finish_bolt with storage djzc191:q201_hand

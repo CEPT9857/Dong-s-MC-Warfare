@@ -52,4 +52,9 @@ scoreboard players set @s djzc191.prone 0
 scoreboard players set @s djzc191.prone_edge 0
 scoreboard players set @s djzc191.q201_mob 0
 scoreboard players set @s djzc191.q201_unbolted 0
-function djzc191:player/unlock_recipes
+scoreboard players set @s djzc191.ammo_disp 30
+scoreboard players set @s djzc191.q201_ammo_disp 5
+scoreboard players set @s djzc191.ch_auto 0
+scoreboard players set @s djzc191.ch_act 0
+scoreboard players set @s djzc191.ch_ui 0
+scoreboard players set @s djzc191.ch_mag 0

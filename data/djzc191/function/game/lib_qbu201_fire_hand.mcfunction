@@ -17,33 +17,39 @@ $execute if items entity @s $(slot) *[minecraft:custom_data~{stock_fold:1b}] if 
 $execute if items entity @s $(slot) *[minecraft:custom_data~{stock_fold:1b}] if score @s djzc191.q201_unbolted matches 1 run advancement grant @s only djzc191:folded_bolt_blocked
 $execute if items entity @s $(slot) *[minecraft:custom_data~{stock_fold:1b}] if score @s djzc191.q201_unbolted matches 1 run return 0
 
-# 无弹匣拦截
-$execute unless entity @s[gamemode=creative] if items entity @s $(slot) *[minecraft:custom_data~{no_mag:1b}] at @s run playsound djzc191:weapon.qbu201.dry_fire player @s ~ ~ ~ 0.85 0.9
-$execute unless entity @s[gamemode=creative] if items entity @s $(slot) *[minecraft:custom_data~{no_mag:1b}] run scoreboard players set @s djzc191.warn_cd 40
-$execute unless entity @s[gamemode=creative] if items entity @s $(slot) *[minecraft:custom_data~{no_mag:1b}] run title @s actionbar {"translate":"djzc191.hud.no_mag_127","fallback":"未装填12.7mm弹匣！","color":"red","bold":true}
-$execute unless entity @s[gamemode=creative] if items entity @s $(slot) *[minecraft:custom_data~{no_mag:1b}] run return 0
+# 无弹匣拦截（已上膛时允许击发膛内最后1发；创造模式同样需要弹匣）
+$execute if items entity @s $(slot) *[minecraft:custom_data~{no_mag:1b}] unless items entity @s $(slot) *[minecraft:custom_data~{chambered:1b}] at @s run playsound djzc191:weapon.qbu201.dry_fire player @s ~ ~ ~ 0.85 0.9
+$execute if items entity @s $(slot) *[minecraft:custom_data~{no_mag:1b}] unless items entity @s $(slot) *[minecraft:custom_data~{chambered:1b}] run scoreboard players set @s djzc191.warn_cd 40
+$execute if items entity @s $(slot) *[minecraft:custom_data~{no_mag:1b}] unless items entity @s $(slot) *[minecraft:custom_data~{chambered:1b}] run title @s actionbar {"translate":"djzc191.hud.no_mag_127","fallback":"未装填12.7mm弹匣！","color":"red","bold":true}
+$execute if items entity @s $(slot) *[minecraft:custom_data~{no_mag:1b}] unless items entity @s $(slot) *[minecraft:custom_data~{chambered:1b}] run return 0
+
+# 未上膛：开火键即拉栓上膛（栓动节奏，上膛完成不自动接发）；弹匣无弹时沿用空仓自动换弹
+$execute unless items entity @s $(slot) *[minecraft:custom_data~{chambered:1b}] unless entity @s[gamemode=creative] if score @s djzc191.q201_ammo matches ..0 at @s run playsound djzc191:weapon.qbu201.dry_fire player @s ~ ~ ~ 0.85 0.9
+$execute unless items entity @s $(slot) *[minecraft:custom_data~{chambered:1b}] unless entity @s[gamemode=creative] if score @s djzc191.q201_ammo matches ..0 run function djzc191:game/lib_qbu201_start_reload
+$execute unless items entity @s $(slot) *[minecraft:custom_data~{chambered:1b}] unless entity @s[gamemode=creative] if score @s djzc191.q201_ammo matches ..0 run return 0
+$execute unless items entity @s $(slot) *[minecraft:custom_data~{chambered:1b}] run function djzc191:game/lib_qbu201_start_chamber_hand with storage djzc191:q201_hand
+$execute unless items entity @s $(slot) *[minecraft:custom_data~{chambered:1b}] run return 0
 
 scoreboard players set @s djzc191.q201_ins 0
 
-# 余弹校验（创造模式无限弹）
-execute unless entity @s[gamemode=creative] if score @s djzc191.q201_ammo matches ..0 at @s run playsound djzc191:weapon.qbu201.dry_fire player @s ~ ~ ~ 0.85 0.9
-execute unless entity @s[gamemode=creative] if score @s djzc191.q201_ammo matches ..0 run function djzc191:game/lib_qbu201_start_reload
-execute unless entity @s[gamemode=creative] if score @s djzc191.q201_ammo matches ..0 run return 0
-execute unless entity @s[gamemode=creative] run scoreboard players remove @s djzc191.q201_ammo 1
+# 击发：膛内弹射出后枪膛转空并记为未上膛（随后的拉栓从弹匣取弹上膛；创造模式∞弹保持上膛且不扣弹）
+execute unless entity @s[gamemode=creative] run function djzc191:game/lib_qbu201_set_chambered_off with storage djzc191:q201_hand
 
 # 风味进度：裸导轨开火
 $execute if items entity @s $(slot) *[minecraft:custom_data~{scope:0b}] if score @s djzc191.q201_rail_ads matches 1.. run advancement grant @s only djzc191:bare_rail_purist
 
-# 启动 32 帧 (1.60s) 12.7mm 后坐 + 拉栓抛壳；若枪托已折叠则挡住枪栓，仅标记待拉栓不执行拉栓动画
+# 12.7mm 后坐抬镜与待拉栓标记：击发后枪膛转空，不自动播放拉栓动画（改由开火键上膛时播放32帧拉栓）；若枪托已折叠则挡住枪栓，仅标记待拉栓
 scoreboard players set #st_fold_now djzc191.tmp 0
 $execute if items entity @s $(slot) *[minecraft:custom_data~{stock_fold:1b}] run scoreboard players set #st_fold_now djzc191.tmp 1
-execute if score #st_fold_now djzc191.tmp matches 0 run scoreboard players set @s djzc191.q201_bolt 1
 execute if score #st_fold_now djzc191.tmp matches 0 run scoreboard players set @s djzc191.q201_unbolted 0
-$execute if score #st_fold_now djzc191.tmp matches 0 run item modify entity @s $(slot) djzc191:q201_frame/bolt_01
 execute if score #st_fold_now djzc191.tmp matches 1 run scoreboard players set @s djzc191.q201_unbolted 1
 execute if score #st_fold_now djzc191.tmp matches 1 run scoreboard players set @s djzc191.warn_cd 40
 execute if score #st_fold_now djzc191.tmp matches 1 run title @s actionbar {"translate":"djzc191.hud.bolt_stock_blocked","fallback":"枪栓被折叠的枪托挡住了","color":"red","bold":true}
 execute if score #st_fold_now djzc191.tmp matches 1 run advancement grant @s only djzc191:folded_bolt_blocked
+execute unless score @s djzc191.q201_scoping matches 1.. unless score @s djzc191.q201_rail_ads matches 1.. run rotate @s ~ ~0.45
+execute unless score @s djzc191.q201_scoping matches 1.. unless score @s djzc191.q201_rail_ads matches 1.. run rotate @s ~ ~0.45
+execute unless score @s djzc191.q201_scoping matches 1.. unless score @s djzc191.q201_rail_ads matches 1.. run rotate @s ~ ~0.45
+execute unless score @s djzc191.q201_scoping matches 1.. unless score @s djzc191.q201_rail_ads matches 1.. run rotate @s ~ ~0.45
 
 # 12.7mm 双室制退器重炮声效与侧向冲击波
 execute at @s run playsound djzc191:weapon.qbu201.fire player @a ~ ~ ~ 1.35 1.0

@@ -1,4 +1,4 @@
-# 每 tick 调度 5.8mm / 12.7mm 弹匣压弹 (ml_mode=1) 与空手退弹 (ml_mode=2)，6 帧循环 = 0.30s/发
+# 每 tick 调度 5.8mm / 12.7mm 弹匣压弹 (ml_mode=1) 与空手退弹 (ml_mode=2)：压弹与退弹同速，5.8mm 20帧=1.00s/发、12.7mm 30帧=1.50s/发
 # 未按住右键：立即复位并解锁 ml_mode
 execute unless score @s djzc191.ml_hold matches 1.. run function djzc191:game/lib_magazine_reset_hand_load
 execute unless score @s djzc191.ml_hold matches 1.. run return 0
@@ -41,10 +41,10 @@ execute unless score @s djzc191.ml_mode matches 1..2 run function djzc191:game/l
 execute unless score @s djzc191.ml_mode matches 1..2 run return 0
 
 # 记录槽位与最大容量
-execute if score #ml_mhand djzc191.tmp matches 1 run data modify storage djzc191:ml mag_slot set value "weapon.mainhand"
-execute if score #ml_mhand djzc191.tmp matches 1 run data modify storage djzc191:ml ammo_slot set value "weapon.offhand"
-execute if score #ml_mhand djzc191.tmp matches 2 run data modify storage djzc191:ml mag_slot set value "weapon.offhand"
-execute if score #ml_mhand djzc191.tmp matches 2 run data modify storage djzc191:ml ammo_slot set value "weapon.mainhand"
+execute if score #ml_mhand djzc191.tmp matches 1 run data modify storage djzc191:ml magazine_slot set value "weapon.mainhand"
+execute if score #ml_mhand djzc191.tmp matches 1 run data modify storage djzc191:ml ammunition_slot set value "weapon.offhand"
+execute if score #ml_mhand djzc191.tmp matches 2 run data modify storage djzc191:ml magazine_slot set value "weapon.offhand"
+execute if score #ml_mhand djzc191.tmp matches 2 run data modify storage djzc191:ml ammunition_slot set value "weapon.mainhand"
 scoreboard players set #ml_max djzc191.tmp 30
 execute if score #ml_cal djzc191.tmp matches 2 run scoreboard players set #ml_max djzc191.tmp 5
 
@@ -67,14 +67,22 @@ execute if score @s djzc191.ml_mode matches 2 if score #ml_dmg djzc191.tmp >= #m
 execute if score @s djzc191.ml_mode matches 2 if score #ml_dmg djzc191.tmp >= #ml_max djzc191.tmp if score #ml_cal djzc191.tmp matches 2 run title @s actionbar {"translate":"djzc191.hud.q201_mag_empty","fallback":"12.7mm弹匣已空 (0/5)","color":"gray"}
 execute if score @s djzc191.ml_mode matches 2 if score #ml_dmg djzc191.tmp >= #ml_max djzc191.tmp run return 0
 
-# 推进 1..6 帧动画
+# 按口径设定帧上限与提交帧（压弹与退弹同速）
+scoreboard players set #ml_max_frame djzc191.tmp 20
+execute if score #ml_cal djzc191.tmp matches 2 run scoreboard players set #ml_max_frame djzc191.tmp 30
+scoreboard players set #ml_commit_frame djzc191.tmp 13
+execute if score #ml_cal djzc191.tmp matches 2 run scoreboard players set #ml_commit_frame djzc191.tmp 20
+
+# 推进 1..#ml_max_frame 帧动画
 scoreboard players add @s djzc191.ml_frame 1
-execute if score @s djzc191.ml_frame matches 7.. run scoreboard players set @s djzc191.ml_frame 1
+scoreboard players operation #ml_over djzc191.tmp = @s djzc191.ml_frame
+scoreboard players operation #ml_over djzc191.tmp -= #ml_max_frame djzc191.tmp
+execute if score #ml_over djzc191.tmp matches 1.. run scoreboard players set @s djzc191.ml_frame 1
 
 # 应用对应压弹或退弹动画帧
 execute if score @s djzc191.ml_mode matches 1 run function djzc191:game/lib_magazine_apply_load_frame with storage djzc191:ml
 execute if score @s djzc191.ml_mode matches 2 run function djzc191:game/lib_magazine_apply_unload_frame with storage djzc191:ml
 
-# 第 4 帧提交 1 发压弹或退弹
-execute if score @s djzc191.ml_mode matches 1 if score @s djzc191.ml_frame matches 4 run function djzc191:game/lib_magazine_commit_one_round with storage djzc191:ml
-execute if score @s djzc191.ml_mode matches 2 if score @s djzc191.ml_frame matches 4 run function djzc191:game/lib_magazine_commit_unload_round with storage djzc191:ml
+# 提交帧提交 1 发压弹或退弹
+execute if score @s djzc191.ml_mode matches 1 if score @s djzc191.ml_frame = #ml_commit_frame djzc191.tmp run function djzc191:game/lib_magazine_commit_one_round with storage djzc191:ml
+execute if score @s djzc191.ml_mode matches 2 if score @s djzc191.ml_frame = #ml_commit_frame djzc191.tmp run function djzc191:game/lib_magazine_commit_unload_round with storage djzc191:ml

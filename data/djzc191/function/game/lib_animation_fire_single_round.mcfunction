@@ -1,17 +1,15 @@
+# 阵亡兜底：死亡界面期间玩家仍在@a中且主手仍持枪，任何未及早退的开火路径一律拦截
+execute store result score #djzc191_hp djzc191.tmp run data get entity @s Health 1000
+execute if score #djzc191_hp djzc191.tmp matches ..0 run return 0
 scoreboard players set @s djzc191.hud_cd 45
-# 单发开火管线：扣弹、播开火帧、更新射速冷却、放声放烟并接入djzc555真实弹道伤害
-$execute unless entity @s[gamemode=creative] if items entity @s $(slot) *[minecraft:custom_data~{no_mag:1b}] at @s run playsound djzc191:weapon.qbz191.dry_fire player @s ~ ~ ~ 0.85 1.0
-$execute unless entity @s[gamemode=creative] if items entity @s $(slot) *[minecraft:custom_data~{no_mag:1b}] run scoreboard players set @s djzc191.burst_rem 0
-$execute unless entity @s[gamemode=creative] if items entity @s $(slot) *[minecraft:custom_data~{no_mag:1b}] run scoreboard players set @s djzc191.ie_auto 0
-$execute unless entity @s[gamemode=creative] if items entity @s $(slot) *[minecraft:custom_data~{no_mag:1b}] run scoreboard players set @s djzc191.warn_cd 40
-$execute unless entity @s[gamemode=creative] if items entity @s $(slot) *[minecraft:custom_data~{no_mag:1b}] run title @s actionbar {"translate":"djzc191.hud.no_mag_58","fallback":"未装填5.8mm弹匣！","color":"red","bold":true}
-$execute unless entity @s[gamemode=creative] if items entity @s $(slot) *[minecraft:custom_data~{no_mag:1b}] run return 0
-execute unless entity @s[gamemode=creative] if score @s djzc191.ammo matches ..0 at @s run playsound djzc191:weapon.qbz191.dry_fire player @s ~ ~ ~ 0.85 1.0
-execute unless entity @s[gamemode=creative] if score @s djzc191.ammo matches ..0 run scoreboard players set @s djzc191.burst_rem 0
-execute unless entity @s[gamemode=creative] if score @s djzc191.ammo matches ..0 run scoreboard players set @s djzc191.ie_auto 0
-execute unless entity @s[gamemode=creative] if score @s djzc191.ammo matches ..0 run function djzc191:game/lib_animation_start_reload
-execute unless entity @s[gamemode=creative] if score @s djzc191.ammo matches ..0 run return 0
-execute unless entity @s[gamemode=creative] run scoreboard players remove @s djzc191.ammo 1
+# 未上膛：开火键先上膛（ch_auto=1 上膛完成后自动续射这一发）；已上膛直接进入击发流程
+scoreboard players set @s djzc191.ch_auto 1
+$execute unless items entity @s $(slot) *[minecraft:custom_data~{chambered:1b}] run function djzc191:game/lib_animation_start_chamber with storage djzc191:hand
+execute unless score @s djzc191.state matches 9 run scoreboard players set @s djzc191.ch_auto 0
+$execute unless items entity @s $(slot) *[minecraft:custom_data~{chambered:1b}] run return 0
+# 单发开火管线：击发膛内弹并由弹匣自动续弹维持上膛（弹药计分板为弹匣余弹，最后一发打出后膛空挂机），播开火帧、更新射速冷却、放声放烟并接入djzc555真实弹道伤害
+execute unless entity @s[gamemode=creative] if score @s djzc191.ammo matches ..0 run function djzc191:game/lib_magazine_chamber_off_macro with storage djzc191:hand
+execute unless entity @s[gamemode=creative] if score @s djzc191.ammo matches 1.. run scoreboard players remove @s djzc191.ammo 1
 execute if score @s djzc191.burst_rem matches 1.. run scoreboard players remove @s djzc191.burst_rem 1
 scoreboard players add @s djzc191.parity 1
 execute if score @s djzc191.parity matches 2.. run scoreboard players set @s djzc191.parity 0

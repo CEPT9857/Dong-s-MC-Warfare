@@ -158,7 +158,14 @@ scoreboard objectives add djzc191.prone_air dummy
 scoreboard objectives add djzc191.prone_jump_edge dummy
 scoreboard objectives add djzc191.q201_mob dummy
 scoreboard objectives add djzc191.q201_unbolted dummy
+# 上膛/未上膛状态与弹药显示：ch_auto=191开火上膛触发标记，ch_act=201拉栓动作类型(0拉栓上膛/1手动上膛/2退膛)，ch_ui=201枪匠台上膛点击即生效标记，ch_mag=退膛已卸弹匣待插回标记，ammo_disp/q201_ammo_disp=弹匣余弹+膛内1发显示值
+scoreboard objectives add djzc191.ammo_disp dummy
+scoreboard objectives add djzc191.q201_ammo_disp dummy
+scoreboard objectives add djzc191.ch_auto dummy
+scoreboard objectives add djzc191.ch_act dummy
+scoreboard objectives add djzc191.ch_ui dummy
+scoreboard objectives add djzc191.ch_mag dummy
+scoreboard objectives add djzc191_chamber trigger
 team add djzc191_prone
 team modify djzc191_prone seeFriendlyInvisibles false
 team modify djzc191_prone collisionRule never
-execute as @a run function djzc191:player/unlock_recipes

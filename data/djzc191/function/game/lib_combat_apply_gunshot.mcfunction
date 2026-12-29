@@ -33,70 +33,10 @@ scoreboard players operation #dmg_100 djzc191.tmp /= #c100 djzc191.tmp
 # 材质固有防弹等级兜底：锁链1级、铁2级、钻石3级、下界合金4级（皮革/金/纸/其他0级）
 # 冬战原版盔甲细分：默认套6级、轻型铁甲5级、纯铁甲2级、防化服铁件1级、纸防毒面具0级、下界合金重装7级
 # 防弹保护附魔1~7级仍按4/8/12/16/24/76/86折算，与材质固有等级取较高者
-scoreboard players set #bp_head djzc191.tmp 0
-scoreboard players set #bp_chest djzc191.tmp 0
-scoreboard players set #bp_legs djzc191.tmp 0
-scoreboard players set #bp_feet djzc191.tmp 0
-execute if items entity @s armor.head minecraft:chainmail_helmet run scoreboard players set #bp_head djzc191.tmp 4
-execute if items entity @s armor.head minecraft:iron_helmet run scoreboard players set #bp_head djzc191.tmp 8
-execute if items entity @s armor.head minecraft:iron_helmet if items entity @s armor.head *[minecraft:enchantments~[{enchantments:"minecraft:protection",levels:{min:1}}]] run scoreboard players set #bp_head djzc191.tmp 12
-scoreboard players set #bp_chem djzc191.tmp 0
-execute if items entity @s armor.head minecraft:iron_helmet store result score #bp_chem djzc191.tmp run data get entity @s equipment.head.components."minecraft:enchantments"."djzc444:chemical_protection" 1
-execute if items entity @s armor.head minecraft:iron_helmet if score #bp_chem djzc191.tmp matches 1.. run scoreboard players set #bp_head djzc191.tmp 4
-execute if items entity @s armor.head minecraft:diamond_helmet run scoreboard players set #bp_head djzc191.tmp 12
-execute if items entity @s armor.head minecraft:netherite_helmet run scoreboard players set #bp_head djzc191.tmp 16
-execute if items entity @s armor.head *[minecraft:enchantments~[{enchantments:"djzc191:ballistic_protection",levels:{min:1}}]] if score #bp_head djzc191.tmp matches ..3 run scoreboard players set #bp_head djzc191.tmp 4
-execute if items entity @s armor.head *[minecraft:enchantments~[{enchantments:"djzc191:ballistic_protection",levels:{min:2}}]] if score #bp_head djzc191.tmp matches ..7 run scoreboard players set #bp_head djzc191.tmp 8
-execute if items entity @s armor.head *[minecraft:enchantments~[{enchantments:"djzc191:ballistic_protection",levels:{min:3}}]] if score #bp_head djzc191.tmp matches ..11 run scoreboard players set #bp_head djzc191.tmp 12
-execute if items entity @s armor.head *[minecraft:enchantments~[{enchantments:"djzc191:ballistic_protection",levels:{min:4}}]] if score #bp_head djzc191.tmp matches ..15 run scoreboard players set #bp_head djzc191.tmp 16
-execute if items entity @s armor.head *[minecraft:enchantments~[{enchantments:"djzc191:ballistic_protection",levels:{min:5}}]] if score #bp_head djzc191.tmp matches ..23 run scoreboard players set #bp_head djzc191.tmp 24
-execute if items entity @s armor.head *[minecraft:enchantments~[{enchantments:"djzc191:ballistic_protection",levels:{min:6}}]] if score #bp_head djzc191.tmp matches ..75 run scoreboard players set #bp_head djzc191.tmp 76
-execute if items entity @s armor.head *[minecraft:enchantments~[{enchantments:"djzc191:ballistic_protection",levels:{min:7}}]] if score #bp_head djzc191.tmp matches ..85 run scoreboard players set #bp_head djzc191.tmp 86
-execute if items entity @s armor.chest minecraft:chainmail_chestplate run scoreboard players set #bp_chest djzc191.tmp 4
-execute if items entity @s armor.chest minecraft:iron_chestplate run scoreboard players set #bp_chest djzc191.tmp 8
-execute if items entity @s armor.chest minecraft:iron_chestplate if items entity @s armor.chest *[minecraft:enchantments~[{enchantments:"minecraft:protection",levels:{min:1}}]] run scoreboard players set #bp_chest djzc191.tmp 12
-scoreboard players set #bp_chem djzc191.tmp 0
-execute if items entity @s armor.chest minecraft:iron_chestplate store result score #bp_chem djzc191.tmp run data get entity @s equipment.chest.components."minecraft:enchantments"."djzc444:chemical_protection" 1
-execute if items entity @s armor.chest minecraft:iron_chestplate if score #bp_chem djzc191.tmp matches 1.. run scoreboard players set #bp_chest djzc191.tmp 4
-execute if items entity @s armor.chest minecraft:diamond_chestplate run scoreboard players set #bp_chest djzc191.tmp 12
-execute if items entity @s armor.chest minecraft:netherite_chestplate run scoreboard players set #bp_chest djzc191.tmp 16
-execute if items entity @s armor.chest *[minecraft:enchantments~[{enchantments:"djzc191:ballistic_protection",levels:{min:1}}]] if score #bp_chest djzc191.tmp matches ..3 run scoreboard players set #bp_chest djzc191.tmp 4
-execute if items entity @s armor.chest *[minecraft:enchantments~[{enchantments:"djzc191:ballistic_protection",levels:{min:2}}]] if score #bp_chest djzc191.tmp matches ..7 run scoreboard players set #bp_chest djzc191.tmp 8
-execute if items entity @s armor.chest *[minecraft:enchantments~[{enchantments:"djzc191:ballistic_protection",levels:{min:3}}]] if score #bp_chest djzc191.tmp matches ..11 run scoreboard players set #bp_chest djzc191.tmp 12
-execute if items entity @s armor.chest *[minecraft:enchantments~[{enchantments:"djzc191:ballistic_protection",levels:{min:4}}]] if score #bp_chest djzc191.tmp matches ..15 run scoreboard players set #bp_chest djzc191.tmp 16
-execute if items entity @s armor.chest *[minecraft:enchantments~[{enchantments:"djzc191:ballistic_protection",levels:{min:5}}]] if score #bp_chest djzc191.tmp matches ..23 run scoreboard players set #bp_chest djzc191.tmp 24
-execute if items entity @s armor.chest *[minecraft:enchantments~[{enchantments:"djzc191:ballistic_protection",levels:{min:6}}]] if score #bp_chest djzc191.tmp matches ..75 run scoreboard players set #bp_chest djzc191.tmp 76
-execute if items entity @s armor.chest *[minecraft:enchantments~[{enchantments:"djzc191:ballistic_protection",levels:{min:7}}]] if score #bp_chest djzc191.tmp matches ..85 run scoreboard players set #bp_chest djzc191.tmp 86
-execute if items entity @s armor.legs minecraft:chainmail_leggings run scoreboard players set #bp_legs djzc191.tmp 4
-execute if items entity @s armor.legs minecraft:iron_leggings run scoreboard players set #bp_legs djzc191.tmp 8
-execute if items entity @s armor.legs minecraft:iron_leggings if items entity @s armor.legs *[minecraft:enchantments~[{enchantments:"minecraft:protection",levels:{min:1}}]] run scoreboard players set #bp_legs djzc191.tmp 12
-scoreboard players set #bp_chem djzc191.tmp 0
-execute if items entity @s armor.legs minecraft:iron_leggings store result score #bp_chem djzc191.tmp run data get entity @s equipment.legs.components."minecraft:enchantments"."djzc444:chemical_protection" 1
-execute if items entity @s armor.legs minecraft:iron_leggings if score #bp_chem djzc191.tmp matches 1.. run scoreboard players set #bp_legs djzc191.tmp 4
-execute if items entity @s armor.legs minecraft:diamond_leggings run scoreboard players set #bp_legs djzc191.tmp 12
-execute if items entity @s armor.legs minecraft:netherite_leggings run scoreboard players set #bp_legs djzc191.tmp 16
-execute if items entity @s armor.legs *[minecraft:enchantments~[{enchantments:"djzc191:ballistic_protection",levels:{min:1}}]] if score #bp_legs djzc191.tmp matches ..3 run scoreboard players set #bp_legs djzc191.tmp 4
-execute if items entity @s armor.legs *[minecraft:enchantments~[{enchantments:"djzc191:ballistic_protection",levels:{min:2}}]] if score #bp_legs djzc191.tmp matches ..7 run scoreboard players set #bp_legs djzc191.tmp 8
-execute if items entity @s armor.legs *[minecraft:enchantments~[{enchantments:"djzc191:ballistic_protection",levels:{min:3}}]] if score #bp_legs djzc191.tmp matches ..11 run scoreboard players set #bp_legs djzc191.tmp 12
-execute if items entity @s armor.legs *[minecraft:enchantments~[{enchantments:"djzc191:ballistic_protection",levels:{min:4}}]] if score #bp_legs djzc191.tmp matches ..15 run scoreboard players set #bp_legs djzc191.tmp 16
-execute if items entity @s armor.legs *[minecraft:enchantments~[{enchantments:"djzc191:ballistic_protection",levels:{min:5}}]] if score #bp_legs djzc191.tmp matches ..23 run scoreboard players set #bp_legs djzc191.tmp 24
-execute if items entity @s armor.legs *[minecraft:enchantments~[{enchantments:"djzc191:ballistic_protection",levels:{min:6}}]] if score #bp_legs djzc191.tmp matches ..75 run scoreboard players set #bp_legs djzc191.tmp 76
-execute if items entity @s armor.legs *[minecraft:enchantments~[{enchantments:"djzc191:ballistic_protection",levels:{min:7}}]] if score #bp_legs djzc191.tmp matches ..85 run scoreboard players set #bp_legs djzc191.tmp 86
-execute if items entity @s armor.feet minecraft:chainmail_boots run scoreboard players set #bp_feet djzc191.tmp 4
-execute if items entity @s armor.feet minecraft:iron_boots run scoreboard players set #bp_feet djzc191.tmp 8
-execute if items entity @s armor.feet minecraft:iron_boots if items entity @s armor.feet *[minecraft:enchantments~[{enchantments:"minecraft:protection",levels:{min:1}}]] run scoreboard players set #bp_feet djzc191.tmp 12
-scoreboard players set #bp_chem djzc191.tmp 0
-execute if items entity @s armor.feet minecraft:iron_boots store result score #bp_chem djzc191.tmp run data get entity @s equipment.feet.components."minecraft:enchantments"."djzc444:chemical_protection" 1
-execute if items entity @s armor.feet minecraft:iron_boots if score #bp_chem djzc191.tmp matches 1.. run scoreboard players set #bp_feet djzc191.tmp 4
-execute if items entity @s armor.feet minecraft:diamond_boots run scoreboard players set #bp_feet djzc191.tmp 12
-execute if items entity @s armor.feet minecraft:netherite_boots run scoreboard players set #bp_feet djzc191.tmp 16
-execute if items entity @s armor.feet *[minecraft:enchantments~[{enchantments:"djzc191:ballistic_protection",levels:{min:1}}]] if score #bp_feet djzc191.tmp matches ..3 run scoreboard players set #bp_feet djzc191.tmp 4
-execute if items entity @s armor.feet *[minecraft:enchantments~[{enchantments:"djzc191:ballistic_protection",levels:{min:2}}]] if score #bp_feet djzc191.tmp matches ..7 run scoreboard players set #bp_feet djzc191.tmp 8
-execute if items entity @s armor.feet *[minecraft:enchantments~[{enchantments:"djzc191:ballistic_protection",levels:{min:3}}]] if score #bp_feet djzc191.tmp matches ..11 run scoreboard players set #bp_feet djzc191.tmp 12
-execute if items entity @s armor.feet *[minecraft:enchantments~[{enchantments:"djzc191:ballistic_protection",levels:{min:4}}]] if score #bp_feet djzc191.tmp matches ..15 run scoreboard players set #bp_feet djzc191.tmp 16
-execute if items entity @s armor.feet *[minecraft:enchantments~[{enchantments:"djzc191:ballistic_protection",levels:{min:5}}]] if score #bp_feet djzc191.tmp matches ..23 run scoreboard players set #bp_feet djzc191.tmp 24
-execute if items entity @s armor.feet *[minecraft:enchantments~[{enchantments:"djzc191:ballistic_protection",levels:{min:6}}]] if score #bp_feet djzc191.tmp matches ..75 run scoreboard players set #bp_feet djzc191.tmp 76
-execute if items entity @s armor.feet *[minecraft:enchantments~[{enchantments:"djzc191:ballistic_protection",levels:{min:7}}]] if score #bp_feet djzc191.tmp matches ..85 run scoreboard players set #bp_feet djzc191.tmp 86
+function djzc191:game/lib_combat_bp_slot {slot:"head",piece:"helmet",out:"#bp_head"}
+function djzc191:game/lib_combat_bp_slot {slot:"chest",piece:"chestplate",out:"#bp_chest"}
+function djzc191:game/lib_combat_bp_slot {slot:"legs",piece:"leggings",out:"#bp_legs"}
+function djzc191:game/lib_combat_bp_slot {slot:"feet",piece:"boots",out:"#bp_feet"}
 
 scoreboard players set #c4 djzc191.tmp 4
 scoreboard players set #c6 djzc191.tmp 6

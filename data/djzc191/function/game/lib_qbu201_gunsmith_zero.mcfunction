@@ -9,4 +9,4 @@ $execute if items entity @s $(slot) *[minecraft:custom_data~{zero:4b}] run score
 scoreboard players set #z_m_raw djzc191.tmp 0
 $execute store result score #z_m_raw djzc191.tmp run data get entity @s $(nbt_path).components."minecraft:custom_data".zero_m 1
 execute if score #z_m_raw djzc191.tmp matches 100..1500 run scoreboard players operation #z_m djzc191.tmp = #z_m_raw djzc191.tmp
-execute store result storage djzc191:q201_ui z_init int 1 run scoreboard players get #z_m djzc191.tmp
+execute store result storage djzc191:q201_ui initial_zero_range int 1 run scoreboard players get #z_m djzc191.tmp

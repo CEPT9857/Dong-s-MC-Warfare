@@ -3,6 +3,7 @@
 #把命中点相对实体脚底的高度写入result.part："head"/"body"/"legs"
 #仅对#djzc555:humanoid与#djzc555:big_target判定，其余实体不写part（按躯干100%，护甲沿用全身加权）
 #阈值单位0.001格：命中高度dy >= 头阈值判头，dy < 腿阈值判腿，其余为躯干
+#玩家与假人的睡觉/滑翔/爬行姿态由check_part_lying按身体长轴判定，命中后不再走下方垂直阈值
 
 execute store result score #part_dy djzc555.ray_uid run data get storage djzc555:raycast result.y 1000
 execute store result score #part_feet djzc555.ray_uid run data get entity @s Pos[1] 1000
@@ -12,6 +13,12 @@ scoreboard players set #part_ok djzc555.ray_uid 0
 execute if entity @s[type=#djzc555:humanoid] run scoreboard players set #part_ok djzc555.ray_uid 1
 execute if entity @s[type=#djzc555:big_target] run scoreboard players set #part_ok djzc555.ray_uid 1
 execute if score #part_ok djzc555.ray_uid matches 0 run return 0
+
+#玩家/假人躺平姿态（睡觉/滑翔/爬行）：由check_part_lying按身体长轴判部位并写好result.part，不再走下方垂直阈值
+scoreboard players set #part_lying djzc555.ray_uid 0
+execute if entity @s[type=minecraft:player] run function djzc555:raycast/internal/check_part_lying
+execute if entity @s[type=minecraft:mannequin] run function djzc555:raycast/internal/check_part_lying
+execute if score #part_lying djzc555.ray_uid matches 1 run return 0
 
 #标准人形阈值：头≥1.45格、腿<0.75格
 scoreboard players set #part_head djzc555.ray_uid 1450

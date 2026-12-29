@@ -37,8 +37,8 @@ $data modify storage djzc191:kb_slot nbt_path set value "$(nbt_path)"
 data modify storage djzc191:kb_slot gun_type set value "201"
 function djzc191:game/lib_keybind_check_gun_slot with storage djzc191:kb_slot
 
-# 快慢机快捷键（kbm_fm，默认 Shift+S+A+D）：非开镜/非导轨瞄准时切换保险
-execute if score #act_fm djzc191.tmp matches 1 if score @s djzc191.q201_scoping matches ..0 if score @s djzc191.q201_rail_ads matches ..0 run function djzc191:game/lib_qbu201_toggle_safety_key with storage djzc191:q201_hand
+# 快慢机快捷键（kbm_fm，默认 Shift+S+A+D）：开镜/导轨瞄准时也可切换保险
+execute if score #act_fm djzc191.tmp matches 1 run function djzc191:game/lib_qbu201_toggle_safety_key with storage djzc191:q201_hand
 
 # 镜内/导轨击发（响应 kbm_ext，默认 Ctrl）
 execute if score @s djzc191.q201_scoping matches 1.. if score #act_ext djzc191.tmp matches 1 run function djzc191:game/lib_qbu201_fire
@@ -95,10 +95,19 @@ $execute if items entity @s $(slot) *[minecraft:custom_data~{safety:1b}] run dat
 $execute if items entity @s $(slot) *[minecraft:custom_data~{safety:1b}] run data modify storage djzc191:hud q201_sf_badge set value "[0]"
 
 function djzc191:game/lib_keybind_build_hud_strings
-execute if score @s djzc191.q201_scoping matches 1.. if entity @s[gamemode=creative] run return run function djzc191:game/lib_qbu201_hud_scope_creative with storage djzc191:hud
-execute if score @s djzc191.q201_scoping matches 1.. unless entity @s[gamemode=creative] run return run function djzc191:game/lib_qbu201_hud_scope_survival with storage djzc191:hud
-execute if score @s djzc191.q201_rail_ads matches 1.. if entity @s[gamemode=creative] run return run function djzc191:game/lib_qbu201_hud_rail_creative with storage djzc191:hud
-execute if score @s djzc191.q201_rail_ads matches 1.. unless entity @s[gamemode=creative] run return run function djzc191:game/lib_qbu201_hud_rail_survival with storage djzc191:hud
-execute if entity @s[gamemode=creative] run return run function djzc191:game/lib_qbu201_hud_creative with storage djzc191:hud
-execute unless entity @s[gamemode=creative] if score @s djzc191.q201_ammo matches ..1 run return run function djzc191:game/lib_qbu201_hud_survival_low with storage djzc191:hud
-execute unless entity @s[gamemode=creative] run function djzc191:game/lib_qbu201_hud_survival with storage djzc191:hud
+$data modify storage djzc191:hud hud_title set from storage djzc191:reg wpn.$(id).hud_title
+execute if score @s djzc191.q201_scoping matches 1.. run function djzc191:game/lib_qbu201_hud_aim_scope_macro with storage djzc191:hud
+execute unless score @s djzc191.q201_scoping matches 1.. if score @s djzc191.q201_rail_ads matches 1.. run function djzc191:game/lib_qbu201_hud_aim_rail_macro with storage djzc191:hud
+execute if score @s djzc191.q201_scoping matches ..0 if score @s djzc191.q201_rail_ads matches ..0 run function djzc191:game/lib_qbu201_hud_sf_macro with storage djzc191:hud
+# 弹药显示=弹匣余弹+膛内1发；创造模式显示∞；生存模式低弹量(<=1)才浮现换弹键位提示
+scoreboard players operation @s djzc191.q201_ammo_disp = @s djzc191.q201_ammo
+$execute if items entity @s $(slot) *[minecraft:custom_data~{chambered:1b}] run scoreboard players add @s djzc191.q201_ammo_disp 1
+data modify storage djzc191:hud hud_hint set value {text:""}
+data modify storage djzc191:hud hud_ammo set value {text:"∞",color:"aqua"}
+execute unless entity @s[gamemode=creative] run data modify storage djzc191:hud hud_ammo set value {score:{name:"@s",objective:"djzc191.q201_ammo_disp"},color:"gold",bold:true,extra:[{text:"/5",color:"dark_gray",bold:false}]}
+# 未上膛时弹药量改 gray（未激活态）；低弹 red 覆盖
+$execute unless entity @s[gamemode=creative] unless items entity @s $(slot) *[minecraft:custom_data~{chambered:1b}] run data modify storage djzc191:hud hud_ammo.color set value "gray"
+execute unless entity @s[gamemode=creative] if score @s djzc191.q201_ammo_disp matches ..1 run data modify storage djzc191:hud hud_ammo.color set value "red"
+execute unless entity @s[gamemode=creative] if score @s djzc191.q201_ammo_disp matches ..1 run data modify storage djzc191:hud hud_hint set value {translate:"djzc191.hud.reload_hint",fallback:"[%1$s] 换弹",color:"yellow",with:[]}
+execute unless entity @s[gamemode=creative] if score @s djzc191.q201_ammo_disp matches ..1 run data modify storage djzc191:hud hud_hint.with append from storage djzc191:hud rel_comp
+function djzc191:game/lib_weapon_hud_macro with storage djzc191:hud

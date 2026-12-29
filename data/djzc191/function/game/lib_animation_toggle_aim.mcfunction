@@ -2,6 +2,7 @@ scoreboard players set @s djzc191.hud_cd 45
 # 切换开镜/腰射状态（退出开镜时立即清除移速修饰符，绝不卡死移速）
 execute if score @s djzc191.state matches 2 run return 0
 execute if score @s djzc191.state matches 8 run return 0
+execute if score @s djzc191.state matches 9..10 run return 0
 scoreboard players set @s djzc191.tmp 0
 execute if score @s djzc191.aim_lock matches 1 run scoreboard players set @s djzc191.tmp 888
 execute if score @s djzc191.tmp matches 888 run scoreboard players set @s djzc191.aim_lock 0

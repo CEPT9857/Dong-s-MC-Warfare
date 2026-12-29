@@ -51,4 +51,4 @@ $execute if items entity @s $(slot) *[minecraft:custom_data~{ctrl_mode:0b}] run 
 $execute if items entity @s $(slot) *[minecraft:custom_data~{ctrl_mode:0b}] run data modify storage djzc191:kb_ui cm_i0 set value "true"
 $execute if items entity @s $(slot) *[minecraft:custom_data~{ctrl_mode:2b}] run data modify storage djzc191:kb_ui cm_i1 set value "false"
 $execute if items entity @s $(slot) *[minecraft:custom_data~{ctrl_mode:2b}] run data modify storage djzc191:kb_ui cm_i2 set value "true"
-data modify storage djzc191:kb_ui cm_tpl set value "/trigger djzc191_kb set $(cm)"
+data modify storage djzc191:kb_ui command_template set value "/trigger djzc191_kb set $(cm)"

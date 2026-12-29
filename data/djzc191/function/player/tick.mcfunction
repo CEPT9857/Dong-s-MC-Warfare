@@ -1,3 +1,6 @@
+# 阵亡玩家立即停火清理并跳过本tick全部持枪调度（死亡界面期间玩家仍在@a中且主手仍持枪，重生后恢复）
+execute store result score #djzc191_hp djzc191.tmp run data get entity @s Health 1000
+execute if score #djzc191_hp djzc191.tmp matches ..0 run return run function djzc191:game/lib_animation_on_death
 function djzc191:game/lib_combat_tick_armor_weight
 function djzc191:game/lib_prone_tick
 function djzc191:game/lib_qbu201_tick_mobility
@@ -42,15 +45,16 @@ scoreboard players enable @s djzc191_kb
 scoreboard players enable @s djzc191_q201_ui
 scoreboard players enable @s djzc191_q201_zm
 scoreboard players enable @s djzc191_asm
-execute if score @s djzc191_apply matches 1.. run function djzc191:game/lib_trigger_apply
-execute if score @s djzc191_gas matches 1.. run function djzc191:game/lib_trigger_gas
+scoreboard players enable @s djzc191_chamber
+execute if score @s djzc191_apply matches 1.. run function djzc191:game/lib_trigger_attachment {objective:"djzc191_apply",handler:"lib_attachment_apply_macro"}
+execute if score @s djzc191_gas matches 1.. run function djzc191:game/lib_trigger_attachment {objective:"djzc191_gas",handler:"lib_attachment_cycle_gas_macro"}
 execute if score @s djzc191_firemode matches 1.. run function djzc191:game/lib_trigger_firemode
 execute if score @s djzc191_inspect matches 1.. run function djzc191:game/lib_trigger_inspect
-execute if score @s djzc191_zero matches 1.. run function djzc191:game/lib_trigger_zero
-execute if score @s djzc191_bayo matches 1.. run function djzc191:game/lib_trigger_bayonet
-execute if score @s djzc191_supp matches 1.. run function djzc191:game/lib_trigger_supp
-execute if score @s djzc191_grip matches 1.. run function djzc191:game/lib_trigger_grip
-execute if score @s djzc191_scope matches 1.. run function djzc191:game/lib_trigger_scope
+execute if score @s djzc191_zero matches 1.. run function djzc191:game/lib_trigger_attachment {objective:"djzc191_zero",handler:"lib_attachment_cycle_zero_macro"}
+execute if score @s djzc191_bayo matches 1.. run function djzc191:game/lib_trigger_attachment {objective:"djzc191_bayo",handler:"lib_attachment_toggle_bayo_macro"}
+execute if score @s djzc191_supp matches 1.. run function djzc191:game/lib_trigger_attachment {objective:"djzc191_supp",handler:"lib_attachment_toggle_supp_macro"}
+execute if score @s djzc191_grip matches 1.. run function djzc191:game/lib_trigger_attachment {objective:"djzc191_grip",handler:"lib_attachment_toggle_grip_macro"}
+execute if score @s djzc191_scope matches 1.. run function djzc191:game/lib_trigger_attachment {objective:"djzc191_scope",handler:"lib_attachment_toggle_scope_macro"}
 execute if score @s djzc191_telemetry matches 1.. run function djzc191:game/lib_trigger_telemetry
 execute if score @s djzc191_util matches 1.. run function djzc191:game/lib_trigger_utility
 execute if score @s djzc191_manual matches 1.. run function djzc191:dialog/manual_router
@@ -58,6 +62,7 @@ execute if score @s djzc191_kb matches 1.. run function djzc191:game/lib_trigger
 execute if score @s djzc191_q201_ui matches 1.. run function djzc191:game/lib_trigger_q201_ui
 execute if score @s djzc191_q201_zm matches 1.. run function djzc191:game/lib_trigger_q201_zm
 execute if score @s djzc191_asm matches 1.. run function djzc191:game/lib_trigger_assembly
+execute if score @s djzc191_chamber matches 1.. run function djzc191:game/lib_trigger_chamber
 execute if score @s djzc191.use_smith matches 1.. run function djzc191:game/lib_assembly_on_smithing_use
 
 # 3. 冷却递减

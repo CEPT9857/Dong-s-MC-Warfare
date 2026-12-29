@@ -1,6 +1,5 @@
 # 统一弹匣扫描宏（with storage djzc191:reg wpn.<id>）：另一只手(副手/主手)优先 → 背包余弹多者优先 → 空弹匣兜底
-execute unless data storage djzc191:reg wpn.qbz191{gun_flag:"djzc191_gun",mag_flag:"djzc191_mag",mag_size:30} run return 0
-execute unless data storage djzc191:reg wpn.qbu201{gun_flag:"djzc191_qbu201",mag_flag:"djzc191_qbu201_mag",mag_size:5} run return 0
+$execute unless data storage djzc191:reg wpn.$(id){gun_flag:"$(gun_flag)",mag_flag:"$(mag_flag)",mag_size:$(mag_size)} run return 0
 scoreboard players set #mag_found djzc191.tmp 0
 scoreboard players set #mag_best_rem djzc191.tmp -1
 scoreboard players set #hand_is_main djzc191.tmp 0

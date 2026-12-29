@@ -25,5 +25,5 @@ execute if score #ie_is_auto djzc191.tmp matches 0 run scoreboard players set @s
 execute if score #ie_fired djzc191.tmp matches 1 if score #ie_is_auto djzc191.tmp matches 0 run function djzc191:game/lib_animation_on_left_fire
 
 # 持续全自动扫射驱动（按 750/800 RPM 连续击发，状态栏明确提示停火方式）
-execute if score @s djzc191.ie_auto matches 1 if score @s djzc191.rpm_cd matches ..0 unless score @s djzc191.state matches 2 unless score @s djzc191.state matches 8 run function djzc191:game/lib_animation_fire_single_round with storage djzc191:hand
+execute if score @s djzc191.ie_auto matches 1 if score @s djzc191.rpm_cd matches ..0 unless score @s djzc191.state matches 2 unless score @s djzc191.state matches 8 unless score @s djzc191.state matches 9 unless score @s djzc191.state matches 10 run function djzc191:game/lib_animation_fire_single_round with storage djzc191:hand
 execute if score @s djzc191.ie_auto matches 1 run title @s actionbar ["",{"translate":"djzc191.hud.ie_auto_scan","fallback":"● 全自动扫射中 ","color":"red","bold":true},{"translate":"djzc191.hud.ie_auto_stop","fallback":"[再次左键 / 右键 停火]","color":"yellow"}]

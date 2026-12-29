@@ -25,21 +25,11 @@ $execute if score @s djzc191.frame matches 24 run item modify entity @s $(slot) 
 $execute if score @s djzc191.frame matches 25 run item modify entity @s $(slot) djzc191:frame/reload_25
 $execute if score @s djzc191.frame matches 26 run item modify entity @s $(slot) djzc191:frame/reload_26
 $execute if score @s djzc191.frame matches 27 run item modify entity @s $(slot) djzc191:frame/reload_27
-$execute if score @s djzc191.frame matches 28 run item modify entity @s $(slot) djzc191:frame/reload_28
-$execute if score @s djzc191.frame matches 29 run item modify entity @s $(slot) djzc191:frame/reload_29
-$execute if score @s djzc191.frame matches 30 run item modify entity @s $(slot) djzc191:frame/reload_30
-$execute if score @s djzc191.frame matches 31 run item modify entity @s $(slot) djzc191:frame/reload_31
-$execute if score @s djzc191.frame matches 32 run item modify entity @s $(slot) djzc191:frame/reload_32
-$execute if score @s djzc191.frame matches 33 run item modify entity @s $(slot) djzc191:frame/reload_33
-$execute if score @s djzc191.frame matches 34 run item modify entity @s $(slot) djzc191:frame/reload_34
-$execute if score @s djzc191.frame matches 35 run item modify entity @s $(slot) djzc191:frame/reload_35
-$execute if score @s djzc191.frame matches 36 run item modify entity @s $(slot) djzc191:frame/reload_36
 execute if score @s djzc191.frame matches 6 run playsound djzc191:weapon.qbz191.reload.mag_out player @s ~ ~ ~ 0.85 1.0
 execute if score @s djzc191.frame matches 23 run playsound djzc191:weapon.qbz191.reload.mag_in player @s ~ ~ ~ 0.85 1.0
-execute if score @s djzc191.frame matches 28 run playsound djzc191:weapon.qbz191.bolt_pull player @s ~ ~ ~ 0.8 1.0
-execute if score @s djzc191.frame matches 31 run playsound djzc191:weapon.qbz191.bolt_release player @s ~ ~ ~ 0.8 1.0
-execute if score @s djzc191.frame matches 31 run function djzc191:game/lib_magazine_commit_reload
+# 换弹只到装匣：第27帧完成装匣落定并收尾回空闲（拉栓上膛改由拉栓上膛动作承担）
+execute if score @s djzc191.frame matches 27 run function djzc191:game/lib_magazine_commit_reload
 scoreboard players add @s djzc191.frame 1
-execute if score @s djzc191.frame matches 37.. run scoreboard players set @s djzc191.state 0
-execute if score @s djzc191.frame matches 37.. run scoreboard players set @s djzc191.frame 0
+execute if score @s djzc191.frame matches 28.. run scoreboard players set @s djzc191.state 0
+execute if score @s djzc191.frame matches 28.. run scoreboard players set @s djzc191.frame 0
 $execute if score @s djzc191.state matches 0 run item modify entity @s $(slot) djzc191:frame/idle

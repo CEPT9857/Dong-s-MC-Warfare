@@ -1,0 +1,42 @@
+{
+  "criteria": {
+    "unlock": {
+      "trigger": "minecraft:tick"
+    }
+  },
+  "requirements": [
+    [
+      "unlock"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "djzc191:ammo_127",
+      "djzc191:ammo_58",
+      "djzc191:ballistic_book_1",
+      "djzc191:ballistic_book_2",
+      "djzc191:ballistic_book_3",
+      "djzc191:ballistic_book_4",
+      "djzc191:ballistic_book_5",
+      "djzc191:ballistic_book_6",
+      "djzc191:ballistic_book_7",
+      "djzc191:brass_casing_stock",
+      "djzc191:cnc_receiver_blank",
+      "djzc191:part_191_barrel",
+      "djzc191:part_191_bolt",
+      "djzc191:part_191_handguard",
+      "djzc191:part_191_lower",
+      "djzc191:part_191_stock",
+      "djzc191:part_191_upper",
+      "djzc191:part_201_barrel",
+      "djzc191:part_201_bolt",
+      "djzc191:part_201_receiver",
+      "djzc191:part_201_stock",
+      "djzc191:polymer_from_resin",
+      "djzc191:qbu201_mag",
+      "djzc191:qbz191_mag",
+      "djzc191:qkc191",
+      "djzc191:resin_brick_blasting"
+    ]
+  }
+}

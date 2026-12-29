@@ -249,5 +249,11 @@
 	"djzc191.ui.panel.telemetry": "Ballistic Telemetry",
 	"djzc191.ui.panel.clear": "Clear Bullets",
 	"djzc191.ui.panel.back": "Back to Admin Book",
-	"djzc191.msg.combat_denied": "The system rejected your request because the enemy is already at the gate."
+	"djzc191.msg.combat_denied": "The system rejected your request because the enemy is already at the gate.",
+	"djzc191.hud.safety_locked": "Safety is on, disengage it first",
+	"djzc191.hud.chambered": "Chambered",
+	"djzc191.hud.unchambered": "Unchambered and safety on",
+	"djzc191.ui.chambered": "[ Chamber: Loaded ]",
+	"djzc191.ui.unchambered": "[ Chamber: Empty ]",
+	"djzc191.ui.chamber_toggle.hover": "Click to toggle chamber / unchamber"
 }
