@@ -29,5 +29,5 @@ scoreboard players add d_tip djzc.time2 1
 execute if score d_tip djzc.time2 matches 1001 run scoreboard players set d_tip djzc.time2 0
 execute as @a[x=-424,y=18,z=-759,dx=6,dy=2,dz=-6,team=T] if score @s djzc.tutorial matches 9 run function djzc777:tutorial/d_wait
 #限时结束仍未占领D点（阶段0..9）的玩家，弹回教程主页重来；tag 防重复弹窗
-execute if score 分 djzc.time < 0 djzc.time3 as @a[tag=!tutorial_timeout] if score @s djzc.tutorial matches 0..9 run dialog show @s djzc777:tutorial/root
-execute if score 分 djzc.time < 0 djzc.time3 as @a[tag=!tutorial_timeout] if score @s djzc.tutorial matches 0..9 run tag @s add tutorial_timeout
+execute if score 分 djzc.time < #0 djzc.time as @a[tag=!tutorial_timeout] if score @s djzc.tutorial matches 0..9 run dialog show @s djzc777:tutorial/root
+execute if score 分 djzc.time < #0 djzc.time as @a[tag=!tutorial_timeout] if score @s djzc.tutorial matches 0..9 run tag @s add tutorial_timeout

@@ -5,7 +5,7 @@ $scoreboard players set $(NAME) djzc.gameflow $(gameflow)
 execute as @a[team=T] at @s run playsound entity.player.levelup music @s ~ ~ ~ 1000
 execute as @a[team=CT] at @s run playsound entity.ender_dragon.growl music @s ~ ~ ~ 1000
 #音效
-$scoreboard players set T_S$(NAME) djzc.time3 60
+$scoreboard players set T_S$(NAME) djzc.point 60
 $execute as @a[x=$(x),y=$(y),z=$(z),dx=$(dx),dy=$(dy),dz=$(dz),team=T] at @s run scoreboard players add @s djzc.occupy 1
 
 function djzc444:game/game_flow with storage djzc:map map_data

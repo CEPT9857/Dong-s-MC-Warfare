@@ -368,7 +368,7 @@ $(op_body_api)\
         {\
             "label":{\
                 "translate": "djzc.dialog.op.ciallo_reply_full",\
-                "fallback": "Ciallo回复：100%+21",\
+                "fallback": "Ciallo回复：100%%+21",\
                 "color":"yellow"\
             },\
             "action": {\

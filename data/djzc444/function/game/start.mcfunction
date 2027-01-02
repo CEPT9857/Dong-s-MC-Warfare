@@ -15,6 +15,7 @@ tp @a[team=T] -397 30 -809
 
 bossbar set djzc_game:time visible true
 bossbar set djzc_game:time value 900
+function djzc444:game/time_display
 
 scoreboard players reset @a djzc.CT
 scoreboard players reset @a djzc.T

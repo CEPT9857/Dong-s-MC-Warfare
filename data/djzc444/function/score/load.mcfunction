@@ -2,6 +2,7 @@
 execute unless score #kill djzc.option matches -2147483648..2147483647 run scoreboard players set #kill djzc.option 100
 execute unless score #kill_ht djzc.option matches -2147483648..2147483647 run scoreboard players set #kill_ht djzc.option 300
 execute unless score #occupy djzc.option matches -2147483648..2147483647 run scoreboard players set #occupy djzc.option 10
+execute unless score #starter djzc.option matches -2147483648..2147483647 run scoreboard players set #starter djzc.option 150
 execute unless score #spot djzc.option matches -2147483648..2147483647 run scoreboard players set #spot djzc.option 10
 execute unless score #cover djzc.option matches -2147483648..2147483647 run scoreboard players set #cover djzc.option 5
 execute unless score #respond djzc.option matches -2147483648..2147483647 run scoreboard players set #respond djzc.option 10
@@ -30,6 +31,11 @@ execute unless data storage djzc:score r_boom run data modify storage djzc:score
 execute unless data storage djzc:score glow_sec run data modify storage djzc:score glow_sec set value 3
 execute unless data storage djzc:score team run data modify storage djzc:score team set value {ct:{team:"CT"},t:{team:"T"}}
 execute unless data storage djzc:score ab run data modify storage djzc:score ab set value {kill:{key:"kill",fallback:"消灭敌人+%1$s",color:"green"},kill_ht:{key:"kill_ht",fallback:"消灭高威胁目标+%1$s",color:"gold"},command:{key:"command",fallback:"合理指挥+%1$s",color:"aqua"}}
+#占点动作栏按阵营细分（T进攻、CT防守），data merge 补键兼容旧存档
+data merge storage djzc:score {ab:{occupy_ct:{a:{key:"occupy_ct_a",fallback:"防守A点+%1$s",color:"aqua"},b:{key:"occupy_ct_b",fallback:"防守B点+%1$s",color:"aqua"},c:{key:"occupy_ct_c",fallback:"防守C点+%1$s",color:"aqua"},d:{key:"occupy_ct_d",fallback:"防守D点+%1$s",color:"aqua"}}}}
+data merge storage djzc:score {ab:{occupy_t:{a:{key:"occupy_t_a",fallback:"进攻A点+%1$s",color:"aqua"},b:{key:"occupy_t_b",fallback:"进攻B点+%1$s",color:"aqua"},c:{key:"occupy_t_c",fallback:"进攻C点+%1$s",color:"aqua"},d:{key:"occupy_t_d",fallback:"进攻D点+%1$s",color:"aqua"}}}}
+#激活启动器动作栏参数，兼容旧存档
+data merge storage djzc:score {ab:{starter:{c1:{key:"starter_c1",fallback:"激活启动器[C1]+%1$s",color:"aqua"},c2:{key:"starter_c2",fallback:"激活启动器[C2]+%1$s",color:"aqua"},c3:{key:"starter_c3",fallback:"激活启动器[C3]+%1$s",color:"aqua"},d1:{key:"starter_d1",fallback:"激活启动器[D1]+%1$s",color:"aqua"},d2:{key:"starter_d2",fallback:"激活启动器[D2]+%1$s",color:"aqua"},d3:{key:"starter_d3",fallback:"激活启动器[D3]+%1$s",color:"aqua"}}}}
 execute unless data storage djzc:score order run data modify storage djzc:score order set value {hold:{gain:"#order"},point:{gain:"#point"}}
 #全局状态缺省
 scoreboard players add #clock djzc.score_state 0

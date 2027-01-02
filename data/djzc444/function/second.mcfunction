@@ -2,13 +2,8 @@
 kill @e[type=minecraft:item,tag=]
 #清理没有tag的掉落物，兼顾防止互换装备的游戏机制和数据包开发的客观需要
 
-#把时间塞进命令存储，在对话框里可以调用
-execute store result storage djzc:game minute int 1 run scoreboard players get 分 djzc.time
-execute store result storage djzc:game second int 1 run scoreboard players get 秒 djzc.time
-#时间的存储
-execute store result storage djzc:type_manage minute int 1 run scoreboard players get 分 djzc.time
-execute store result storage djzc:type_manage second int 1 run scoreboard players get 秒 djzc.time
-#兵种管理系统的存储
+#把标准分秒塞进命令存储，供对话框与剩余时间 BossBar 标题调用
+function djzc444:game/time_display
 
 #机场补给系统
 execute as @a run function djzc444:points/airport_x with storage djzc:map airport_ct

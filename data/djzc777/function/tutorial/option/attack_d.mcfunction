@@ -4,5 +4,5 @@ execute unless score map djzc.map matches 101..200 as @s run return run function
 scoreboard players reset @s djzc.option
 scoreboard players set @s djzc.tmsg 12
 #一键占领C点，T_SC 倒计时归零
-scoreboard players set T_SC djzc.time3 0
+scoreboard players set T_SC djzc.point 0
 function djzc777:tutorial/advance

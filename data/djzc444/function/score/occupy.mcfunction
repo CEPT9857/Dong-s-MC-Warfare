@@ -2,5 +2,5 @@
 $scoreboard players operation @a[team=CT,gamemode=!spectator,x=$(x),y=$(y),z=$(z),dx=$(dx),dy=$(dy),dz=$(dz)] djzc.score += #occupy djzc.option
 $scoreboard players operation @a[team=T,gamemode=!spectator,x=$(x),y=$(y),z=$(z),dx=$(dx),dy=$(dy),dz=$(dz)] djzc.score += #occupy djzc.option
 scoreboard players operation #gain djzc.score_state = #occupy djzc.option
-$execute as @a[team=CT,gamemode=!spectator,x=$(x),y=$(y),z=$(z),dx=$(dx),dy=$(dy),dz=$(dz)] run function djzc444:score/actionbar with storage djzc:score ab.command
-$execute as @a[team=T,gamemode=!spectator,x=$(x),y=$(y),z=$(z),dx=$(dx),dy=$(dy),dz=$(dz)] run function djzc444:score/actionbar with storage djzc:score ab.command
+$execute as @a[team=CT,gamemode=!spectator,x=$(x),y=$(y),z=$(z),dx=$(dx),dy=$(dy),dz=$(dz)] run function djzc444:score/actionbar with storage djzc:score ab.occupy_ct.$(name)
+$execute as @a[team=T,gamemode=!spectator,x=$(x),y=$(y),z=$(z),dx=$(dx),dy=$(dy),dz=$(dz)] run function djzc444:score/actionbar with storage djzc:score ab.occupy_t.$(name)

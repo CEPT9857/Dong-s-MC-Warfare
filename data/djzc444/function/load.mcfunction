@@ -23,8 +23,14 @@ scoreboard objectives add djzc.gameflow dummy {translate:"djzc.scoreboard.gamefl
 
 scoreboard objectives add djzc.time dummy {translate:"djzc.scoreboard.time",fallback:"剩余时间"}
 scoreboard objectives add djzc.time2 dummy {translate:"djzc.scoreboard.time2",fallback:"常驻时钟"}
-scoreboard objectives add djzc.time3 dummy {translate:"djzc.scoreboard.time3",fallback:"时间计算"}
-#初始时钟
+scoreboard objectives add djzc.point dummy
+#占点状态（#数字常量与对局时钟共用 djzc.time）
+scoreboard players set #0 djzc.time 0
+scoreboard players set #15 djzc.time 15
+scoreboard players set #60 djzc.time 60
+scoreboard players set #1000 djzc.time 1000
+scoreboard players set #1040 djzc.time 1040
+#加载时即建好 #数字常量池，防止首次初始化时 second 早于 time_initialize 触发除零
 scoreboard objectives add djzc.airport_ct dummy {translate:"djzc.scoreboard.airport_ct",fallback:"CT机场计时"}
 scoreboard objectives add djzc.airport_t dummy {translate:"djzc.scoreboard.airport_t",fallback:"T机场计时"}
 #机场计时
